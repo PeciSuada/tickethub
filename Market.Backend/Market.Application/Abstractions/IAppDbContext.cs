@@ -9,6 +9,7 @@ public interface IAppDbContext
     DbSet<ProductEntity> Products { get; }
     DbSet<ProductCategoryEntity> ProductCategories { get; }
     DbSet<EventCategoryEntity> EventCategories { get; }
+    DbSet<OrganizerEntity> Organizers { get; }
     DbSet<SectorEntity> Sectors { get; }
     DbSet<SeatEntity> Seats { get; }
     DbSet<SeatCategoryEntity> SeatCategories { get; }

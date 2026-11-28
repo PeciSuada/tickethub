@@ -31,6 +31,7 @@ public static class DynamicDataSeeder
 
         await SeedProductCategoriesAsync(context);
         await SeedUsersAsync(context);
+        await SeedOrganizerProfilesAsync(context);
         await SeedProductsAsync(context);
         await SeedOrdersAsync(context);
         await SeedPromotionsAsync(context);
@@ -76,6 +77,33 @@ public static class DynamicDataSeeder
             await context.SaveChangesAsync();
             Console.WriteLine("✅ Dynamic seed: product categories added.");
         }
+    }
+
+    /// <summary>
+    /// Every organizer account gets a profile (idempotent: only users without a profile get one).
+    /// </summary>
+    private static async Task SeedOrganizerProfilesAsync(DatabaseContext context)
+    {
+        var organizersWithoutProfile = await context.Users
+            .Where(u => u.IsOrganizer && !context.Organizers.Any(o => o.UserId == u.Id))
+            .ToListAsync();
+
+        if (organizersWithoutProfile.Count == 0)
+            return;
+
+        foreach (var user in organizersWithoutProfile)
+        {
+            context.Organizers.Add(new OrganizerEntity
+            {
+                UserId = user.Id,
+                DisplayName = $"{user.Firstname} {user.Lastname}".Trim(),
+                ContactEmail = user.Email,
+                CreatedAtUtc = DateTime.UtcNow
+            });
+        }
+
+        await context.SaveChangesAsync();
+        Console.WriteLine("Dynamic seed: organizer profiles added.");
     }
 
     /// <summary>

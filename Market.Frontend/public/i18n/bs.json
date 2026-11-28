@@ -186,6 +186,7 @@
       "CATALOG": "KATALOG",
       "CATEGORIES": "Kategorije Proizvoda",
       "EVENT_CATEGORIES": "Kategorije događaja",
+      "ORGANIZERS": "Organizatori",
       "SECTORS": "Sektori",
       "SEATS": "Sjedi\u0161ta",
       "SEAT_CATEGORIES": "Kategorije sjedi\u0161ta",
@@ -306,6 +307,44 @@
       "ERROR_TOGGLE": "Greška pri promjeni statusa kategorije \"{{name}}\".",
       "ERROR_LOAD": "Greška pri učitavanju kategorije.",
       "ERROR_LOAD_LIST": "Greška pri učitavanju kategorija."
+    }
+  },
+  "ORGANIZERS": {
+    "TITLE": "Organizatori",
+    "SEARCH_PLACEHOLDER": "Pretra\u017ei organizatore",
+    "SEARCH_INPUT_PLACEHOLDER": "Unesite naziv ili email...",
+    "LOADING": "U\u010ditavanje organizatora...",
+    "NO_DATA": "Nema organizatora za prikaz",
+    "NO_DATA_FILTER": "Nema rezultata za pretragu",
+    "TABLE": {
+      "NAME": "Naziv",
+      "USER": "Korisni\u010dki ra\u010dun",
+      "CONTACT": "Kontakt",
+      "WEBSITE": "Web stranica"
+    },
+    "DIALOGS": {
+      "ERROR_LOAD_LIST": "Gre\u0161ka pri u\u010ditavanju organizatora."
+    }
+  },
+  "ORGANIZER_PROFILE": {
+    "LINK": "Profil organizatora",
+    "TITLE": "Profil organizatora",
+    "SUBTITLE": "Ovi podaci su vidljivi kupcima uz va\u0161e doga\u0111aje.",
+    "ACCOUNT": "Ra\u010dun",
+    "FORM": {
+      "DISPLAY_NAME": "Naziv (organizacija ili izvo\u0111a\u010d)",
+      "DESCRIPTION": "Opis",
+      "CONTACT_EMAIL": "Kontakt email",
+      "PHONE": "Telefon",
+      "WEBSITE": "Web stranica",
+      "WEBSITE_PLACEHOLDER": "https://www.primjer.ba",
+      "SAVE": "Sa\u010duvaj",
+      "LOADING": "U\u010ditavanje..."
+    },
+    "MESSAGES": {
+      "SUCCESS_UPDATE": "Profil uspje\u0161no sa\u010duvan.",
+      "ERROR_LOAD": "Gre\u0161ka pri u\u010ditavanju profila.",
+      "ERROR_UPDATE": "Gre\u0161ka pri \u010duvanju profila."
     }
   },
   "SECTORS": {
