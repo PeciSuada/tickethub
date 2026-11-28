@@ -8,6 +8,7 @@ import {AdminLayoutComponent} from './admin-layout/admin-layout.component';
 import {ProductCategoriesComponent} from './catalogs/product-categories/product-categories.component';
 import {EventCategoriesComponent} from './catalogs/event-categories/event-categories.component';
 import {EventCategoryUpsertComponent} from './catalogs/event-categories/event-category-upsert/event-category-upsert.component';
+import {OrganizersComponent} from './catalogs/organizers/organizers.component';
 import {SectorsComponent} from './catalogs/sectors/sectors.component';
 import {SectorUpsertComponent} from './catalogs/sectors/sector-upsert/sector-upsert.component';
 import {SeatsComponent} from './catalogs/seats/seats.component';
@@ -46,6 +47,7 @@ import { AdminSettingsComponent } from './admin-settings/admin-settings.componen
     ProductCategoryUpsertComponent,
     EventCategoriesComponent,
     EventCategoryUpsertComponent,
+    OrganizersComponent,
     SectorsComponent,
     SectorUpsertComponent,
     SeatsComponent,

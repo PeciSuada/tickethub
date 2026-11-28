@@ -1,7 +1,14 @@
-<div class="client-shell">
+﻿<div class="client-shell">
   <app-store-header />
 
   <main class="client-content">
+    @if (currentUser.isOrganizer()) {
+      <!-- Only organizers see this link (the backend also enforces the Organizer policy) -->
+      <a mat-stroked-button routerLink="/client/organizer-profile" style="margin-bottom: 16px">
+        <mat-icon>business</mat-icon>
+        {{ 'ORGANIZER_PROFILE.LINK' | translate }}
+      </a>
+    }
     <router-outlet></router-outlet>
   </main>
 </div>

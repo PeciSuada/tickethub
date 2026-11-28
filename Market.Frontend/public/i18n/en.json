@@ -186,6 +186,7 @@
       "CATALOG": "CATALOG",
       "CATEGORIES": "Product Categories",
       "EVENT_CATEGORIES": "Event Categories",
+      "ORGANIZERS": "Organizers",
       "SECTORS": "Sectors",
       "SEATS": "Seats",
       "SEAT_CATEGORIES": "Seat categories",
@@ -306,6 +307,44 @@
       "ERROR_TOGGLE": "Error changing status of category \"{{name}}\".",
       "ERROR_LOAD": "Error loading the category.",
       "ERROR_LOAD_LIST": "Error loading categories."
+    }
+  },
+  "ORGANIZERS": {
+    "TITLE": "Organizers",
+    "SEARCH_PLACEHOLDER": "Search organizers",
+    "SEARCH_INPUT_PLACEHOLDER": "Enter name or e-mail...",
+    "LOADING": "Loading organizers...",
+    "NO_DATA": "No organizers to display",
+    "NO_DATA_FILTER": "No results found for search",
+    "TABLE": {
+      "NAME": "Name",
+      "USER": "User account",
+      "CONTACT": "Contact",
+      "WEBSITE": "Website"
+    },
+    "DIALOGS": {
+      "ERROR_LOAD_LIST": "Error loading organizers."
+    }
+  },
+  "ORGANIZER_PROFILE": {
+    "LINK": "Organizer profile",
+    "TITLE": "Organizer profile",
+    "SUBTITLE": "This information is shown to buyers next to your events.",
+    "ACCOUNT": "Account",
+    "FORM": {
+      "DISPLAY_NAME": "Name (organization or artist)",
+      "DESCRIPTION": "Description",
+      "CONTACT_EMAIL": "Contact e-mail",
+      "PHONE": "Phone",
+      "WEBSITE": "Website",
+      "WEBSITE_PLACEHOLDER": "https://www.example.com",
+      "SAVE": "Save",
+      "LOADING": "Loading..."
+    },
+    "MESSAGES": {
+      "SUCCESS_UPDATE": "Profile saved successfully.",
+      "ERROR_LOAD": "Error loading the profile.",
+      "ERROR_UPDATE": "Error saving the profile."
     }
   },
   "SECTORS": {
