@@ -107,6 +107,10 @@
       </form>
 
       @if (isEditMode && eventId) {
+        <a mat-stroked-button [routerLink]="['/client/my-events', eventId, 'prices']" class="prices-link">
+          <mat-icon>payments</mat-icon>
+          {{ 'EVENT_PRICES.TITLE' | translate }}
+        </a>
         <app-event-image [eventId]="eventId" [imageUrl]="imageUrl" (imageUrlChange)="onImageUrlChange($event)" />
       } @else {
         <p class="image-hint">{{ 'EVENTS.IMAGE.AFTER_SAVE' | translate }}</p>

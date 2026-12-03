@@ -10,6 +10,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<EventCategoryEntity> EventCategories => Set<EventCategoryEntity>();
     public DbSet<OrganizerEntity> Organizers => Set<OrganizerEntity>();
     public DbSet<EventEntity> Events => Set<EventEntity>();
+    public DbSet<EventPriceEntity> EventPrices => Set<EventPriceEntity>();
     public DbSet<SectorEntity> Sectors => Set<SectorEntity>();
     public DbSet<SeatEntity> Seats => Set<SeatEntity>();
     public DbSet<SeatCategoryEntity> SeatCategories => Set<SeatCategoryEntity>();

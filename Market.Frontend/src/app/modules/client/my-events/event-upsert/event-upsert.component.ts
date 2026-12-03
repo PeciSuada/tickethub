@@ -79,11 +79,11 @@ export class EventUpsertComponent
   categories: EventLookupItemDto[] = [];
   venues: EventVenueLookupItemDto[] = [];
 
-  /** A new event cannot be created as cancelled. */
+  /** A new event starts as a draft: it can be published after the prices are entered. */
   get statusOptions() {
     return this.isEditMode
       ? EVENT_STATUS_OPTIONS
-      : EVENT_STATUS_OPTIONS.filter((o) => o.value !== EventStatus.Cancelled);
+      : EVENT_STATUS_OPTIONS.filter((o) => o.value === EventStatus.Draft);
   }
 
   ngOnInit(): void {

@@ -33,6 +33,7 @@ public static class DynamicDataSeeder
         await SeedUsersAsync(context);
         await SeedOrganizerProfilesAsync(context);
         await SeedDemoEventsAsync(context);
+        await SeedDemoEventPricesAsync(context);
         await SeedProductsAsync(context);
         await SeedOrdersAsync(context);
         await SeedPromotionsAsync(context);
@@ -78,6 +79,48 @@ public static class DynamicDataSeeder
             await context.SaveChangesAsync();
             Console.WriteLine("✅ Dynamic seed: product categories added.");
         }
+    }
+
+    /// <summary>
+    /// Demo prices (only when there are no prices at all): every demo event gets a price for each seat category that has seats in its venue.
+    /// </summary>
+    private static async Task SeedDemoEventPricesAsync(DatabaseContext context)
+    {
+        if (await context.EventPrices.IgnoreQueryFilters().AnyAsync())
+            return;
+
+        var events = await context.Events.ToListAsync();
+        int added = 0;
+
+        foreach (var ev in events)
+        {
+            var categoryIds = await context.Seats
+                .Where(s => s.Sector.VenueId == ev.VenueId)
+                .Select(s => s.SeatCategoryId)
+                .Distinct()
+                .OrderBy(id => id)
+                .ToListAsync();
+
+            decimal price = 20m;
+            foreach (var categoryId in categoryIds)
+            {
+                context.EventPrices.Add(new EventPriceEntity
+                {
+                    EventId = ev.Id,
+                    SeatCategoryId = categoryId,
+                    Price = price,
+                    CreatedAtUtc = DateTime.UtcNow
+                });
+                price += 15m;
+                added++;
+            }
+        }
+
+        if (added == 0)
+            return;
+
+        await context.SaveChangesAsync();
+        Console.WriteLine($"Dynamic seed: {added} demo event prices added.");
     }
 
     /// <summary>

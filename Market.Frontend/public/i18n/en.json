@@ -415,6 +415,24 @@
       "ERROR_LOAD_LIST": "Error loading events."
     }
   },
+  "EVENT_PRICES": {
+    "LINK": "Prices",
+    "TITLE": "Ticket prices",
+    "HINT": "The price applies to all seats of one category in this venue. An event can be published only when it has at least one price.",
+    "CURRENCY": "KM",
+    "SAVE": "Save",
+    "REMOVE": "Remove price",
+    "NO_CATEGORIES": "The venue of this event has no seats yet. Add seats to the venue first.",
+    "TABLE": {
+      "CATEGORY": "Seat category",
+      "SEATS": "Seats",
+      "PRICE": "Price"
+    },
+    "MESSAGES": {
+      "SAVED": "Price saved.",
+      "REMOVED": "Price removed."
+    }
+  },
   "SECTORS": {
     "TITLE": "Sectors",
     "SUBTITLE": "Manage venue sectors",
