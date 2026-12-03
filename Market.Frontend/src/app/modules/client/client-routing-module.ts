@@ -6,6 +6,8 @@ import { ClientOrdersComponent } from './client-orders/client-orders.component';
 import { ClientOrderDetailsComponent } from './client-order-details/client-order-details.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
 import { OrganizerProfileComponent } from './organizer-profile/organizer-profile.component';
+import { MyEventsComponent } from './my-events/my-events.component';
+import { EventUpsertComponent } from './my-events/event-upsert/event-upsert.component';
 import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
 
 // Rute ispod /client (guard u app-routing-module.ts: bilo koji prijavljeni korisnik)
@@ -22,6 +24,10 @@ const routes: Routes = [
       { path: 'profile', component: MyProfileComponent },
       // own organizer profile: the guard stands on this child route, the backend enforces the Organizer policy
       { path: 'organizer-profile', component: OrganizerProfileComponent, canActivate: [myAuthGuard], data: myAuthData({ requireOrganizer: true }) },
+      // own events (organizer only): the guard stands on each child route, the backend enforces the Organizer policy and the owner
+      { path: 'my-events', component: MyEventsComponent, canActivate: [myAuthGuard], data: myAuthData({ requireOrganizer: true }) },
+      { path: 'my-events/add', component: EventUpsertComponent, canActivate: [myAuthGuard], data: myAuthData({ requireOrganizer: true }) },
+      { path: 'my-events/:id/edit', component: EventUpsertComponent, canActivate: [myAuthGuard], data: myAuthData({ requireOrganizer: true }) },
     ]
   }
 ];

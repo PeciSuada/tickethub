@@ -7,6 +7,9 @@ import {ClientHomeComponent} from './client-home/client-home.component';
 import {ClientOrdersComponent} from './client-orders/client-orders.component';
 import {ClientOrderDetailsComponent} from './client-order-details/client-order-details.component';
 import {OrganizerProfileComponent} from './organizer-profile/organizer-profile.component';
+import {MyEventsComponent} from './my-events/my-events.component';
+import {EventUpsertComponent} from './my-events/event-upsert/event-upsert.component';
+import {EventImageComponent} from './my-events/event-image/event-image.component';
 import {AccountModule} from '../account/account-module';
 
 
@@ -16,7 +19,10 @@ import {AccountModule} from '../account/account-module';
     ClientHomeComponent,
     ClientOrdersComponent,
     ClientOrderDetailsComponent,
-    OrganizerProfileComponent
+    OrganizerProfileComponent,
+    MyEventsComponent,
+    EventUpsertComponent,
+    EventImageComponent
   ],
   imports: [
     SharedModule,

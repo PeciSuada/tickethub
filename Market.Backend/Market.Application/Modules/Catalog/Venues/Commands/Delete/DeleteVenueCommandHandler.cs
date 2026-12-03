@@ -22,6 +22,13 @@ public class DeleteVenueCommandHandler(IAppDbContext context, IAppCurrentUser ap
             throw new MarketConflictException(
                 $"Dvorana {venue.Name} se ne mo\u017ee obrisati jer ima sektore. Prvo obri\u0161ite sektore.");
 
+        var hasEvents = await context.Events
+            .AnyAsync(e => e.VenueId == venue.Id, cancellationToken);
+
+        if (hasEvents)
+            throw new MarketConflictException(
+                $"Dvorana {venue.Name} se ne mo\u017ee obrisati jer ima doga\u0111aje.");
+
         context.Venues.Remove(venue);
         await context.SaveChangesAsync(cancellationToken);
 

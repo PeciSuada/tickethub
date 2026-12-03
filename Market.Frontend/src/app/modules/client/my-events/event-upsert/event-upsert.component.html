@@ -1,0 +1,116 @@
+﻿<div class="container">
+  <div class="header-card">
+    <div class="title-section">
+      <a mat-icon-button routerLink="/client/my-events" [attr.aria-label]="'COMMON.BACK' | translate">
+        <mat-icon>arrow_back</mat-icon>
+      </a>
+      <div class="title-icon"><mat-icon>event</mat-icon></div>
+      <h1>{{ (isEditMode ? 'EVENTS.FORM.EDIT_TITLE' : 'EVENTS.FORM.CREATE_TITLE') | translate }}</h1>
+    </div>
+  </div>
+
+  <div class="section-card">
+    @if (isLoading && isEditMode && !model) {
+      <div class="state">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="event-form">
+        @if (errorMessage) {
+          <div class="error-banner" role="alert">
+            <mat-icon>error</mat-icon>
+            <span>{{ errorMessage }}</span>
+          </div>
+        }
+
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>{{ 'EVENTS.FORM.TITLE' | translate }}</mat-label>
+          <input matInput formControlName="title" [maxlength]="titleMaxLength" autocomplete="off" />
+          <mat-hint align="end">{{ form.controls.title.value.length }}/{{ titleMaxLength }}</mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.title" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>{{ 'EVENTS.FORM.DESCRIPTION' | translate }}</mat-label>
+          <textarea matInput rows="5" formControlName="description" [maxlength]="descriptionMaxLength"></textarea>
+          <mat-error><app-fit-field-error [control]="form.controls.description" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'EVENTS.FORM.CATEGORY' | translate }}</mat-label>
+          <mat-select formControlName="eventCategoryId">
+            @for (category of categories; track category.id) {
+              <mat-option [value]="category.id">{{ category.name }}</mat-option>
+            }
+          </mat-select>
+          <mat-error><app-fit-field-error [control]="form.controls.eventCategoryId" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'EVENTS.FORM.VENUE' | translate }}</mat-label>
+          <mat-select formControlName="venueId">
+            @for (venue of venues; track venue.id) {
+              <mat-option [value]="venue.id">{{ venue.name }} ({{ venue.cityName }})</mat-option>
+            }
+          </mat-select>
+          <mat-error><app-fit-field-error [control]="form.controls.venueId" /></mat-error>
+        </mat-form-field>
+
+        <!-- PERIOD: two date-time inputs + cross-field validator on the group -->
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'EVENTS.FORM.STARTS_AT' | translate }}</mat-label>
+          <input matInput type="datetime-local" formControlName="startsAtUtc" />
+          <mat-error><app-fit-field-error [control]="form.controls.startsAtUtc" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'EVENTS.FORM.ENDS_AT' | translate }}</mat-label>
+          <input
+            matInput
+            type="datetime-local"
+            formControlName="endsAtUtc"
+            [errorStateMatcher]="dateRangeMatcher"
+          />
+          <mat-error>
+            <!-- a field error (empty, server) has priority; otherwise the group error -->
+            @if (form.controls.endsAtUtc.invalid) {
+              <app-fit-field-error [control]="form.controls.endsAtUtc" />
+            } @else if (form.hasError('dateRange')) {
+              {{ 'VALIDATION.DATE_RANGE' | translate }}
+            }
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'EVENTS.FORM.STATUS' | translate }}</mat-label>
+          <mat-select formControlName="status">
+            @for (option of statusOptions; track option.value) {
+              <mat-option [value]="option.value">{{ option.key | translate }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <div class="form-actions full">
+          <a mat-stroked-button routerLink="/client/my-events">
+            <mat-icon>close</mat-icon>
+            {{ 'COMMON.CANCEL' | translate }}
+          </a>
+          <button mat-raised-button color="primary" type="submit" [disabled]="isLoading">
+            @if (isLoading) {
+              <mat-spinner diameter="18"></mat-spinner>
+            } @else {
+              <mat-icon>save</mat-icon>
+            }
+            {{ 'COMMON.SAVE' | translate }}
+          </button>
+        </div>
+      </form>
+
+      @if (isEditMode && eventId) {
+        <app-event-image [eventId]="eventId" [imageUrl]="imageUrl" (imageUrlChange)="onImageUrlChange($event)" />
+      } @else {
+        <p class="image-hint">{{ 'EVENTS.IMAGE.AFTER_SAVE' | translate }}</p>
+      }
+    }
+  </div>
+</div>
