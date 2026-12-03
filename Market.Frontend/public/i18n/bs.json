@@ -187,6 +187,7 @@
       "CATEGORIES": "Kategorije Proizvoda",
       "EVENT_CATEGORIES": "Kategorije događaja",
       "ORGANIZERS": "Organizatori",
+      "EVENTS": "Doga\u0111aji",
       "SECTORS": "Sektori",
       "SEATS": "Sjedi\u0161ta",
       "SEAT_CATEGORIES": "Kategorije sjedi\u0161ta",
@@ -345,6 +346,73 @@
       "SUCCESS_UPDATE": "Profil uspje\u0161no sa\u010duvan.",
       "ERROR_LOAD": "Gre\u0161ka pri u\u010ditavanju profila.",
       "ERROR_UPDATE": "Gre\u0161ka pri \u010duvanju profila."
+    }
+  },
+  "EVENTS": {
+    "MY_TITLE": "Moji doga\u0111aji",
+    "ADMIN_TITLE": "Doga\u0111aji",
+    "LINK": "Moji doga\u0111aji",
+    "ADD": "Dodaj doga\u0111aj",
+    "SEARCH_PLACEHOLDER": "Pretra\u017ei doga\u0111aje",
+    "SEARCH_INPUT_PLACEHOLDER": "Unesite naslov ili dvoranu...",
+    "STATUS_FILTER": "Status",
+    "ALL_STATUSES": "Svi statusi",
+    "CATEGORY_FILTER": "Kategorija",
+    "ALL_CATEGORIES": "Sve kategorije",
+    "LOADING": "U\u010ditavanje doga\u0111aja...",
+    "NO_DATA": "Nemate nijedan doga\u0111aj",
+    "NO_DATA_FILTER": "Nema rezultata za pretragu",
+    "DELETE_TITLE": "Brisanje doga\u0111aja",
+    "DELETE_MESSAGE": "Da li ste sigurni da \u017eelite obrisati ovaj doga\u0111aj?",
+    "TABLE": {
+      "IMAGE": "Slika",
+      "TITLE": "Doga\u0111aj",
+      "ORGANIZER": "Organizator",
+      "START": "Po\u010detak",
+      "VENUE": "Dvorana",
+      "STATUS": "Status"
+    },
+    "STATUS": {
+      "DRAFT": "Nacrt",
+      "PUBLISHED": "Objavljen",
+      "CANCELLED": "Otkazan"
+    },
+    "ACTIONS": {
+      "EDIT": "Uredi",
+      "DELETE": "Obri\u0161i"
+    },
+    "FORM": {
+      "CREATE_TITLE": "Novi doga\u0111aj",
+      "EDIT_TITLE": "Izmjena doga\u0111aja",
+      "TITLE": "Naslov",
+      "DESCRIPTION": "Opis",
+      "CATEGORY": "Kategorija",
+      "VENUE": "Dvorana",
+      "STARTS_AT": "Po\u010detak",
+      "ENDS_AT": "Kraj",
+      "STATUS": "Status"
+    },
+    "IMAGE": {
+      "TITLE": "Plakat doga\u0111aja",
+      "CHOOSE": "Odaberi sliku",
+      "REPLACE": "Zamijeni sliku",
+      "UPLOAD": "Po\u0161alji",
+      "DELETE": "Ukloni sliku",
+      "NONE": "Nema slike",
+      "PREVIEW": "Pregled odabrane slike",
+      "CURRENT": "Trenutna slika",
+      "HINT": "JPG, PNG ili WEBP, najvi\u0161e {{max}} MB.",
+      "UPLOADED": "Slika je sa\u010duvana.",
+      "DELETED": "Slika je uklonjena.",
+      "DELETE_TITLE": "Uklanjanje slike",
+      "DELETE_MESSAGE": "Da li ste sigurni da \u017eelite ukloniti sliku doga\u0111aja?",
+      "AFTER_SAVE": "Sliku mo\u017eete dodati nakon \u0161to sa\u010duvate doga\u0111aj."
+    },
+    "MESSAGES": {
+      "CREATED": "Doga\u0111aj je kreiran. Sada mo\u017eete dodati sliku.",
+      "UPDATED": "Doga\u0111aj je sa\u010duvan.",
+      "DELETED": "Doga\u0111aj je obrisan.",
+      "ERROR_LOAD_LIST": "Gre\u0161ka pri u\u010ditavanju doga\u0111aja."
     }
   },
   "SECTORS": {

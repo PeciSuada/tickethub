@@ -1,0 +1,164 @@
+﻿<div class="container">
+  <!-- Header Card -->
+  <div class="header-card">
+    <div class="header-card-content">
+      <div class="title-section">
+        <div class="title-icon">
+          <mat-icon>event</mat-icon>
+        </div>
+        <h1>{{ 'EVENTS.MY_TITLE' | translate }}</h1>
+      </div>
+
+      <div class="actions-container">
+        <mat-form-field class="search-field" appearance="fill">
+          <mat-label>{{ 'EVENTS.CATEGORY_FILTER' | translate }}</mat-label>
+          <mat-select [ngModel]="request.eventCategoryId ?? null" (selectionChange)="onCategoryChange($event.value)">
+            <mat-option [value]="null">{{ 'EVENTS.ALL_CATEGORIES' | translate }}</mat-option>
+            @for (category of categories; track category.id) {
+              <mat-option [value]="category.id">{{ category.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field class="search-field" appearance="fill">
+          <mat-label>{{ 'EVENTS.STATUS_FILTER' | translate }}</mat-label>
+          <mat-select [ngModel]="request.status ?? null" (selectionChange)="onStatusChange($event.value)">
+            <mat-option [value]="null">{{ 'EVENTS.ALL_STATUSES' | translate }}</mat-option>
+            @for (option of statusOptions; track option.value) {
+              <mat-option [value]="option.value">{{ option.key | translate }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field class="search-field" appearance="fill">
+          <mat-label>{{ 'EVENTS.SEARCH_PLACEHOLDER' | translate }}</mat-label>
+          <input
+            matInput
+            [(ngModel)]="request.search"
+            (keyup.enter)="onSearchChange(request.search || '')"
+            [placeholder]="'EVENTS.SEARCH_INPUT_PLACEHOLDER' | translate"
+          />
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <a mat-raised-button color="primary" routerLink="/client/my-events/add">
+          <mat-icon>add</mat-icon>
+          {{ 'EVENTS.ADD' | translate }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner diameter="48" color="primary"></mat-spinner>
+    <p>{{ 'EVENTS.LOADING' | translate }}</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="!isLoading && errorMessage" class="error-container">
+    <mat-icon>error_outline</mat-icon>
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <!-- Table Card -->
+  <div class="table-card" *ngIf="!isLoading && !errorMessage">
+    <table mat-table [dataSource]="items">
+      <ng-container matColumnDef="image">
+        <th mat-header-cell *matHeaderCellDef>{{ 'EVENTS.TABLE.IMAGE' | translate }}</th>
+        <td mat-cell *matCellDef="let event">
+          @if (event.imageUrl | apiUrl; as src) {
+            <img class="thumb" [src]="src" [alt]="event.title" />
+          } @else {
+            <div class="thumb thumb-empty"><mat-icon>image_not_supported</mat-icon></div>
+          }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>
+          <div class="header-cell">
+            <mat-icon class="header-icon">label</mat-icon>
+            {{ 'EVENTS.TABLE.TITLE' | translate }}
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let event">
+          <span class="event-title">{{ event.title }}</span><br />
+          <small>{{ event.eventCategoryName }}</small>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="startsAt">
+        <th mat-header-cell *matHeaderCellDef>
+          <div class="header-cell">
+            <mat-icon class="header-icon">schedule</mat-icon>
+            {{ 'EVENTS.TABLE.START' | translate }}
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let event">
+          {{ asDate(event.startsAtUtc) | date: 'dd.MM.yyyy HH:mm' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="venue">
+        <th mat-header-cell *matHeaderCellDef>
+          <div class="header-cell">
+            <mat-icon class="header-icon">stadium</mat-icon>
+            {{ 'EVENTS.TABLE.VENUE' | translate }}
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let event">
+          {{ event.venueName }}<br />
+          <small>{{ event.cityName }}</small>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>{{ 'EVENTS.TABLE.STATUS' | translate }}</th>
+        <td mat-cell *matCellDef="let event">
+          <span class="status" [class.status-published]="event.status === EventStatus.Published"
+                [class.status-cancelled]="event.status === EventStatus.Cancelled">
+            {{ statusKey(event.status) | translate }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let event">
+          <a mat-icon-button [routerLink]="['/client/my-events', event.id, 'edit']"
+             [matTooltip]="'EVENTS.ACTIONS.EDIT' | translate">
+            <mat-icon>edit</mat-icon>
+          </a>
+          <button mat-icon-button color="warn" type="button" (click)="deleteEvent(event)"
+                  [matTooltip]="'EVENTS.ACTIONS.DELETE' | translate">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns" class="data-row"></tr>
+
+      <tr class="mat-row no-data-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+          <div class="no-data-content">
+            <mat-icon>inbox</mat-icon>
+            <p>
+              <ng-container *ngIf="request.search || request.status != null || request.eventCategoryId; else noDataDefault">
+                {{ 'EVENTS.NO_DATA_FILTER' | translate }}
+              </ng-container>
+              <ng-template #noDataDefault>
+                {{ 'EVENTS.NO_DATA' | translate }}
+              </ng-template>
+            </p>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="paginator-wrapper">
+      <app-fit-paginator-bar [vm]="this"></app-fit-paginator-bar>
+    </div>
+  </div>
+</div>

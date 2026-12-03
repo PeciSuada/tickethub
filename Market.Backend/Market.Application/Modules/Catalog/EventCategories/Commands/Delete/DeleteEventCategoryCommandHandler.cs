@@ -15,6 +15,13 @@ public class DeleteEventCategoryCommandHandler(IAppDbContext context, IAppCurren
         if (category is null)
             throw new MarketNotFoundException("Kategorija nije pronađena.");
 
+        var hasEvents = await context.Events
+            .AnyAsync(e => e.EventCategoryId == category.Id, cancellationToken);
+
+        if (hasEvents)
+            throw new MarketConflictException(
+                $"Kategorija {category.Name} se ne mo\u017ee obrisati jer ima doga\u0111aje.");
+
         context.EventCategories.Remove(category);
         await context.SaveChangesAsync(cancellationToken);
 

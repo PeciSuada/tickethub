@@ -187,6 +187,7 @@
       "CATEGORIES": "Product Categories",
       "EVENT_CATEGORIES": "Event Categories",
       "ORGANIZERS": "Organizers",
+      "EVENTS": "Events",
       "SECTORS": "Sectors",
       "SEATS": "Seats",
       "SEAT_CATEGORIES": "Seat categories",
@@ -345,6 +346,73 @@
       "SUCCESS_UPDATE": "Profile saved successfully.",
       "ERROR_LOAD": "Error loading the profile.",
       "ERROR_UPDATE": "Error saving the profile."
+    }
+  },
+  "EVENTS": {
+    "MY_TITLE": "My events",
+    "ADMIN_TITLE": "Events",
+    "LINK": "My events",
+    "ADD": "Add event",
+    "SEARCH_PLACEHOLDER": "Search events",
+    "SEARCH_INPUT_PLACEHOLDER": "Enter title or venue...",
+    "STATUS_FILTER": "Status",
+    "ALL_STATUSES": "All statuses",
+    "CATEGORY_FILTER": "Category",
+    "ALL_CATEGORIES": "All categories",
+    "LOADING": "Loading events...",
+    "NO_DATA": "You have no events yet",
+    "NO_DATA_FILTER": "No results found for search",
+    "DELETE_TITLE": "Delete event",
+    "DELETE_MESSAGE": "Are you sure you want to delete this event?",
+    "TABLE": {
+      "IMAGE": "Image",
+      "TITLE": "Event",
+      "ORGANIZER": "Organizer",
+      "START": "Start",
+      "VENUE": "Venue",
+      "STATUS": "Status"
+    },
+    "STATUS": {
+      "DRAFT": "Draft",
+      "PUBLISHED": "Published",
+      "CANCELLED": "Cancelled"
+    },
+    "ACTIONS": {
+      "EDIT": "Edit",
+      "DELETE": "Delete"
+    },
+    "FORM": {
+      "CREATE_TITLE": "New event",
+      "EDIT_TITLE": "Edit event",
+      "TITLE": "Title",
+      "DESCRIPTION": "Description",
+      "CATEGORY": "Category",
+      "VENUE": "Venue",
+      "STARTS_AT": "Starts",
+      "ENDS_AT": "Ends",
+      "STATUS": "Status"
+    },
+    "IMAGE": {
+      "TITLE": "Event poster",
+      "CHOOSE": "Choose image",
+      "REPLACE": "Replace image",
+      "UPLOAD": "Upload",
+      "DELETE": "Remove image",
+      "NONE": "No image",
+      "PREVIEW": "Preview of the chosen image",
+      "CURRENT": "Current image",
+      "HINT": "JPG, PNG or WEBP, at most {{max}} MB.",
+      "UPLOADED": "Image saved.",
+      "DELETED": "Image removed.",
+      "DELETE_TITLE": "Remove image",
+      "DELETE_MESSAGE": "Are you sure you want to remove the event image?",
+      "AFTER_SAVE": "You can add the image after you save the event."
+    },
+    "MESSAGES": {
+      "CREATED": "Event created. You can add an image now.",
+      "UPDATED": "Event saved.",
+      "DELETED": "Event deleted.",
+      "ERROR_LOAD_LIST": "Error loading events."
     }
   },
   "SECTORS": {

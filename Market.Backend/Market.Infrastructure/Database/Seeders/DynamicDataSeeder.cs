@@ -32,6 +32,7 @@ public static class DynamicDataSeeder
         await SeedProductCategoriesAsync(context);
         await SeedUsersAsync(context);
         await SeedOrganizerProfilesAsync(context);
+        await SeedDemoEventsAsync(context);
         await SeedProductsAsync(context);
         await SeedOrdersAsync(context);
         await SeedPromotionsAsync(context);
@@ -77,6 +78,70 @@ public static class DynamicDataSeeder
             await context.SaveChangesAsync();
             Console.WriteLine("✅ Dynamic seed: product categories added.");
         }
+    }
+
+    /// <summary>
+    /// Three demo events of the demo organizer (only when there are no events at all and when an event category and a venue exist).
+    /// </summary>
+    private static async Task SeedDemoEventsAsync(DatabaseContext context)
+    {
+        // IgnoreQueryFilters: deleted demo events must not come back on the next start.
+        if (await context.Events.IgnoreQueryFilters().AnyAsync())
+            return;
+
+        var organizer = await context.Organizers
+            .FirstOrDefaultAsync(o => o.User.Email == "organizer@market.local");
+        var category = await context.EventCategories.FirstOrDefaultAsync(c => c.IsEnabled);
+        var venue = await context.Venues.FirstOrDefaultAsync(v => v.IsEnabled);
+
+        if (organizer is null || category is null || venue is null)
+        {
+            Console.WriteLine("Dynamic seed: demo events skipped (needs the demo organizer, an event category and a venue).");
+            return;
+        }
+
+        var firstDay = DateTime.UtcNow.Date.AddDays(14).AddHours(19);
+
+        context.Events.AddRange(
+            new EventEntity
+            {
+                OrganizerId = organizer.Id,
+                EventCategoryId = category.Id,
+                VenueId = venue.Id,
+                Title = "Demo event 1",
+                Description = "Demo event (published).",
+                StartsAtUtc = firstDay,
+                EndsAtUtc = firstDay.AddHours(3),
+                Status = EventStatus.Published,
+                CreatedAtUtc = DateTime.UtcNow
+            },
+            new EventEntity
+            {
+                OrganizerId = organizer.Id,
+                EventCategoryId = category.Id,
+                VenueId = venue.Id,
+                Title = "Demo event 2",
+                Description = "Demo event (published).",
+                StartsAtUtc = firstDay.AddDays(7),
+                EndsAtUtc = firstDay.AddDays(7).AddHours(3),
+                Status = EventStatus.Published,
+                CreatedAtUtc = DateTime.UtcNow
+            },
+            new EventEntity
+            {
+                OrganizerId = organizer.Id,
+                EventCategoryId = category.Id,
+                VenueId = venue.Id,
+                Title = "Demo event 3 (draft)",
+                Description = "Demo event (draft, not visible to buyers).",
+                StartsAtUtc = firstDay.AddDays(14),
+                EndsAtUtc = firstDay.AddDays(14).AddHours(3),
+                Status = EventStatus.Draft,
+                CreatedAtUtc = DateTime.UtcNow
+            });
+
+        await context.SaveChangesAsync();
+        Console.WriteLine("Dynamic seed: demo events added.");
     }
 
     /// <summary>

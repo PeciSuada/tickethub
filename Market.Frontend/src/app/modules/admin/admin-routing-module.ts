@@ -8,6 +8,7 @@ import { ProductsEditComponent } from './catalogs/products/products-edit/product
 import { ProductCategoriesComponent } from './catalogs/product-categories/product-categories.component';
 import { EventCategoriesComponent } from './catalogs/event-categories/event-categories.component';
 import { OrganizersComponent } from './catalogs/organizers/organizers.component';
+import { EventsComponent } from './catalogs/events/events.component';
 import { SectorsComponent } from './catalogs/sectors/sectors.component';
 import { SeatsComponent } from './catalogs/seats/seats.component';
 import { SeatCategoriesComponent } from './catalogs/seat-categories/seat-categories.component';
@@ -57,6 +58,12 @@ const routes: Routes = [
       {
         path: 'organizers',
         component: OrganizersComponent,
+      },
+
+      // EVENTS (read only overview of all organizers)
+      {
+        path: 'events',
+        component: EventsComponent,
       },
 
       // SECTORS
