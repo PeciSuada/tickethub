@@ -23,6 +23,15 @@ public sealed class UpdateEventCommandHandler(IAppDbContext ctx, IAppCurrentUser
         if (request.Status != EventStatus.Cancelled)
             await EventRules.EnsureVenueFreeAsync(ctx, request.VenueId, request.StartsAtUtc, request.EndsAtUtc, entity.Id, ct);
 
+        // Publishing needs at least one price (the price list is set on the prices page of the event).
+        if (request.Status == EventStatus.Published && entity.Status != EventStatus.Published)
+        {
+            bool hasPrices = await ctx.EventPrices.AnyAsync(p => p.EventId == entity.Id, ct);
+
+            if (!hasPrices)
+                throw new MarketConflictException("Doga\u0111aj se ne mo\u017ee objaviti dok nema nijednu cijenu. Prvo unesite cijene.");
+        }
+
         entity.Title = request.Title.Trim();
         entity.Description = string.IsNullOrWhiteSpace(request.Description) ? null : request.Description.Trim();
         entity.StartsAtUtc = request.StartsAtUtc;

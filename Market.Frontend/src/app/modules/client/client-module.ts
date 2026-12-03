@@ -10,6 +10,7 @@ import {OrganizerProfileComponent} from './organizer-profile/organizer-profile.c
 import {MyEventsComponent} from './my-events/my-events.component';
 import {EventUpsertComponent} from './my-events/event-upsert/event-upsert.component';
 import {EventImageComponent} from './my-events/event-image/event-image.component';
+import {EventPricesComponent} from './my-events/event-prices/event-prices.component';
 import {AccountModule} from '../account/account-module';
 
 
@@ -22,7 +23,8 @@ import {AccountModule} from '../account/account-module';
     OrganizerProfileComponent,
     MyEventsComponent,
     EventUpsertComponent,
-    EventImageComponent
+    EventImageComponent,
+    EventPricesComponent
   ],
   imports: [
     SharedModule,

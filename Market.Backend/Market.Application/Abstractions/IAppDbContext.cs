@@ -11,6 +11,7 @@ public interface IAppDbContext
     DbSet<EventCategoryEntity> EventCategories { get; }
     DbSet<OrganizerEntity> Organizers { get; }
     DbSet<EventEntity> Events { get; }
+    DbSet<EventPriceEntity> EventPrices { get; }
     DbSet<SectorEntity> Sectors { get; }
     DbSet<SeatEntity> Seats { get; }
     DbSet<SeatCategoryEntity> SeatCategories { get; }

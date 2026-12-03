@@ -130,6 +130,10 @@
              [matTooltip]="'EVENTS.ACTIONS.EDIT' | translate">
             <mat-icon>edit</mat-icon>
           </a>
+          <a mat-icon-button [routerLink]="['/client/my-events', event.id, 'prices']"
+             [matTooltip]="'EVENT_PRICES.LINK' | translate">
+            <mat-icon>payments</mat-icon>
+          </a>
           <button mat-icon-button color="warn" type="button" (click)="deleteEvent(event)"
                   [matTooltip]="'EVENTS.ACTIONS.DELETE' | translate">
             <mat-icon>delete</mat-icon>

@@ -12,6 +12,10 @@ public sealed class CreateEventCommandHandler(IAppDbContext ctx, IAppCurrentUser
         await EventRules.EnsureVenueUsableAsync(ctx, request.VenueId, ct);
         await EventRules.EnsureVenueFreeAsync(ctx, request.VenueId, request.StartsAtUtc, request.EndsAtUtc, 0, ct);
 
+        // The prices are entered after the event exists, so a new event cannot be published yet.
+        if (request.Status == EventStatus.Published)
+            throw new MarketConflictException("Doga\u0111aj se mo\u017ee objaviti tek kad mu se unesu cijene. Sa\u010duvajte ga kao nacrt, unesite cijene pa ga objavite.");
+
         var entity = new EventEntity
         {
             OrganizerId = organizerId,

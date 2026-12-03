@@ -415,6 +415,24 @@
       "ERROR_LOAD_LIST": "Gre\u0161ka pri u\u010ditavanju doga\u0111aja."
     }
   },
+  "EVENT_PRICES": {
+    "LINK": "Cijene",
+    "TITLE": "Cijene karata",
+    "HINT": "Cijena va\u017ei za sva sjedi\u0161ta jedne kategorije u ovoj dvorani. Doga\u0111aj mo\u017eete objaviti tek kad ima barem jednu cijenu.",
+    "CURRENCY": "KM",
+    "SAVE": "Sa\u010duvaj",
+    "REMOVE": "Ukloni cijenu",
+    "NO_CATEGORIES": "Dvorana ovog doga\u0111aja jo\u0161 nema sjedi\u0161ta. Prvo dodajte sjedi\u0161ta u dvorani.",
+    "TABLE": {
+      "CATEGORY": "Kategorija sjedi\u0161ta",
+      "SEATS": "Broj sjedi\u0161ta",
+      "PRICE": "Cijena"
+    },
+    "MESSAGES": {
+      "SAVED": "Cijena je sa\u010duvana.",
+      "REMOVED": "Cijena je uklonjena."
+    }
+  },
   "SECTORS": {
     "TITLE": "Sektori",
     "SUBTITLE": "Upravljanje sektorima dvorana",
