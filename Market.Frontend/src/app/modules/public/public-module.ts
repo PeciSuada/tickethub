@@ -9,6 +9,7 @@ import {ProductCardComponent} from './components/product-card/product-card.compo
 import {PromotionsCarouselComponent} from './components/promotions-carousel/promotions-carousel.component';
 import {ConverterComponent} from './converter/converter.component';
 import {PublicEventsComponent} from './public-events/public-events.component';
+import {PublicEventDetailsComponent} from './public-event-details/public-event-details.component';
 
 
 @NgModule({
@@ -18,6 +19,7 @@ import {PublicEventsComponent} from './public-events/public-events.component';
     SearchProductsComponent,
     ConverterComponent,
     PublicEventsComponent,
+    PublicEventDetailsComponent,
     // dijelovi stranica
     ProductCardComponent,
     PromotionsCarouselComponent

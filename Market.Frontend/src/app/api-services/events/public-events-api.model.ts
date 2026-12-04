@@ -47,3 +47,50 @@ export interface GetPublicEventFiltersQueryDto {
   categories: EventLookupItemDto[];
   cities: EventLookupItemDto[];
 }
+
+/**
+ * Response for GET /Events/{id}/details
+ * Corresponds to: GetPublicEventDetailsQueryDto.cs
+ */
+export interface GetPublicEventDetailsQueryDto {
+  id: number;
+  title: string;
+  description: string | null;
+  startsAtUtc: string;
+  endsAtUtc: string;
+  eventCategoryName: string;
+  venueName: string;
+  venueAddress: string;
+  cityName: string;
+  organizerName: string;
+  imageUrl: string | null;
+  /** how many seats can be chosen at once */
+  maxSeatsPerSelection: number;
+  /** legend: seat categories with a price for this event */
+  categories: PublicEventSeatCategoryDto[];
+  sectors: PublicEventSectorDto[];
+}
+
+export interface PublicEventSeatCategoryDto {
+  seatCategoryId: number;
+  name: string;
+  colorHex: string;
+  /** price of one seat in KM */
+  price: number;
+}
+
+export interface PublicEventSectorDto {
+  id: number;
+  name: string;
+  seats: PublicEventSeatDto[];
+}
+
+export interface PublicEventSeatDto {
+  id: number;
+  rowLabel: string;
+  number: number;
+  seatCategoryId: number;
+  /** null = no price for this seat category, the seat cannot be sold */
+  price: number | null;
+  isTaken: boolean;
+}

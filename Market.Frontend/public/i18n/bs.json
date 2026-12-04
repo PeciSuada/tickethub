@@ -431,6 +431,23 @@
     "NO_RESULTS": "Nema doga\u0111aja za odabrane filtere.",
     "FROM_PRICE": "Od"
   },
+  "EVENT_DETAILS": {
+    "OPEN": "Detalji i sjedi\u0161ta",
+    "BACK": "Nazad na doga\u0111aje",
+    "LOADING": "U\u010ditavanje doga\u0111aja...",
+    "SEATS_TITLE": "Izbor sjedi\u0161ta",
+    "NO_SEATS": "Za ovaj doga\u0111aj jo\u0161 nema sjedi\u0161ta u prodaji.",
+    "LEGEND_TAKEN": "Zauzeto",
+    "LEGEND_SELECTED": "Izabrano",
+    "FREE_SEATS": "Slobodno: {{count}}",
+    "SUMMARY_TITLE": "Va\u0161 izbor",
+    "SUMMARY_COUNT": "Izabrano {{count}} od {{max}}",
+    "SUMMARY_EMPTY": "Kliknite na slobodno sjedi\u0161te da ga izaberete.",
+    "LIMIT": "Mo\u017eete izabrati najvi\u0161e {{max}} sjedi\u0161ta odjednom.",
+    "TOTAL": "Ukupno",
+    "REMOVE": "Ukloni",
+    "CLEAR": "Poni\u0161ti izbor"
+  },
   "EVENT_PRICES": {
     "LINK": "Cijene",
     "TITLE": "Cijene karata",

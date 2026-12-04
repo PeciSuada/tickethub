@@ -1,0 +1,160 @@
+﻿<div class="details-page">
+  <a mat-button routerLink="/events" class="back-link">
+    <mat-icon>arrow_back</mat-icon>
+    {{ 'EVENT_DETAILS.BACK' | translate }}
+  </a>
+
+  @if (isLoading) {
+    <div class="state">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>{{ 'EVENT_DETAILS.LOADING' | translate }}</p>
+    </div>
+  } @else if (errorMessage) {
+    <div class="state">
+      <mat-icon class="state-icon error">error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+    </div>
+  } @else if (details) {
+    <section class="event-info">
+      <div class="event-image">
+        @if (details.imageUrl | apiUrl; as src) {
+          <img [src]="src" [alt]="details.title" />
+        } @else {
+          <mat-icon class="placeholder" aria-hidden="true">event</mat-icon>
+        }
+      </div>
+
+      <div class="event-text">
+        <span class="category">{{ details.eventCategoryName }}</span>
+        <h1>{{ details.title }}</h1>
+
+        <div class="meta">
+          <mat-icon>schedule</mat-icon>
+          <span>
+            {{ details.startsAtUtc | date: 'dd.MM.yyyy HH:mm' }} - {{ details.endsAtUtc | date: 'HH:mm' }}
+          </span>
+        </div>
+        <div class="meta">
+          <mat-icon>place</mat-icon>
+          <span>{{ details.venueName }}, {{ details.venueAddress }}, {{ details.cityName }}</span>
+        </div>
+        <div class="meta">
+          <mat-icon>business</mat-icon>
+          <span>{{ details.organizerName }}</span>
+        </div>
+
+        @if (details.description) {
+          <p class="description">{{ details.description }}</p>
+        }
+      </div>
+    </section>
+
+    <h2>{{ 'EVENT_DETAILS.SEATS_TITLE' | translate }}</h2>
+
+    @if (sectors.length === 0 || details.categories.length === 0) {
+      <p class="empty-text">{{ 'EVENT_DETAILS.NO_SEATS' | translate }}</p>
+    } @else {
+      <div class="seat-layout">
+        <div class="seat-map">
+          <!-- legend: seat categories with their prices, plus the states of a seat -->
+          <div class="legend">
+            @for (category of details.categories; track category.seatCategoryId) {
+              <span class="legend-item">
+                <span class="legend-dot" [style.background-color]="category.colorHex"></span>
+                {{ category.name }} - {{ category.price | money }}
+              </span>
+            }
+            <span class="legend-item">
+              <span class="legend-dot taken"></span>
+              {{ 'EVENT_DETAILS.LEGEND_TAKEN' | translate }}
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot selected"></span>
+              {{ 'EVENT_DETAILS.LEGEND_SELECTED' | translate }}
+            </span>
+          </div>
+
+          @for (sector of sectors; track sector.id) {
+            <mat-card appearance="outlined" class="sector">
+              <div class="sector-header">
+                <h3>{{ sector.name }}</h3>
+                <span class="free-count">{{ 'EVENT_DETAILS.FREE_SEATS' | translate: { count: sector.freeCount } }}</span>
+              </div>
+
+              <div class="rows">
+                @for (row of sector.rows; track row.label) {
+                  <div class="row">
+                    <span class="row-label">{{ row.label }}</span>
+                    @for (seat of row.seats; track seat.id) {
+                      <button
+                        type="button"
+                        class="seat"
+                        [class.selected]="isSelected(seat)"
+                        [class.unavailable]="!isAvailable(seat)"
+                        [style.background-color]="isAvailable(seat) ? seat.color : null"
+                        [style.color]="isAvailable(seat) ? seat.textColor : null"
+                        [disabled]="!isAvailable(seat)"
+                        [attr.aria-pressed]="isSelected(seat)"
+                        [attr.aria-label]="sector.name + ' ' + seat.rowLabel + seat.number"
+                        [matTooltip]="seat.categoryName"
+                        (click)="toggle(seat)"
+                      >
+                        {{ seat.number }}
+                      </button>
+                    }
+                  </div>
+                }
+              </div>
+            </mat-card>
+          }
+        </div>
+
+        <aside class="summary">
+          <mat-card appearance="outlined">
+            <h3>{{ 'EVENT_DETAILS.SUMMARY_TITLE' | translate }}</h3>
+            <p class="count">
+              {{ 'EVENT_DETAILS.SUMMARY_COUNT' | translate: { count: selected.length, max: maxSeats } }}
+            </p>
+
+            @if (selected.length === 0) {
+              <p class="hint">{{ 'EVENT_DETAILS.SUMMARY_EMPTY' | translate }}</p>
+            } @else {
+              <ul class="selected-list">
+                @for (seat of selected; track seat.id) {
+                  <li>
+                    <span class="selected-name">{{ seat.sectorName }} {{ seat.rowLabel }}{{ seat.number }}</span>
+                    <span class="selected-price">{{ seat.price | money }}</span>
+                    <button
+                      mat-icon-button
+                      type="button"
+                      (click)="toggle(seat)"
+                      [attr.aria-label]="'EVENT_DETAILS.REMOVE' | translate"
+                    >
+                      <mat-icon>close</mat-icon>
+                    </button>
+                  </li>
+                }
+              </ul>
+
+              <div class="total">
+                <span>{{ 'EVENT_DETAILS.TOTAL' | translate }}</span>
+                <strong>{{ total | money }}</strong>
+              </div>
+
+              <button mat-stroked-button type="button" (click)="clearSelection()">
+                <mat-icon>clear_all</mat-icon>
+                {{ 'EVENT_DETAILS.CLEAR' | translate }}
+              </button>
+            }
+
+            @if (limitHit) {
+              <p class="limit-hint" role="alert">
+                {{ 'EVENT_DETAILS.LIMIT' | translate: { max: maxSeats } }}
+              </p>
+            }
+          </mat-card>
+        </aside>
+      </div>
+    }
+  }
+</div>

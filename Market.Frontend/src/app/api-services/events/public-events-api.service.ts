@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
+  GetPublicEventDetailsQueryDto,
   GetPublicEventFiltersQueryDto,
   ListPublicEventsRequest,
   ListPublicEventsResponse
@@ -21,6 +22,11 @@ export class PublicEventsApiService {
   list(request?: ListPublicEventsRequest): Observable<ListPublicEventsResponse> {
     const params = request ? buildHttpParams(request as any) : undefined;
     return this.http.get<ListPublicEventsResponse>(this.baseUrl, { params });
+  }
+
+  /** GET /Events/{id}/details: one published event with the seat map, prices and taken seats. */
+  details(id: number): Observable<GetPublicEventDetailsQueryDto> {
+    return this.http.get<GetPublicEventDetailsQueryDto>(`${this.baseUrl}/${id}/details`);
   }
 
   /** GET /Events/filters: categories and cities for the filter dropdowns. */
