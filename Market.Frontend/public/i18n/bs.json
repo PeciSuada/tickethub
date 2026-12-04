@@ -415,6 +415,22 @@
       "ERROR_LOAD_LIST": "Gre\u0161ka pri u\u010ditavanju doga\u0111aja."
     }
   },
+  "EVENT_SEARCH": {
+    "NAV": "Doga\u0111aji",
+    "TITLE": "Doga\u0111aji",
+    "SEARCH_LABEL": "Pretraga",
+    "SEARCH_PLACEHOLDER": "Naziv doga\u0111aja ili dvorane",
+    "CATEGORY_LABEL": "Kategorija",
+    "ALL_CATEGORIES": "Sve kategorije",
+    "CITY_LABEL": "Grad",
+    "ALL_CITIES": "Svi gradovi",
+    "DATE_FROM": "Od datuma",
+    "DATE_TO": "Do datuma",
+    "CLEAR_FILTERS": "Poni\u0161ti filtere",
+    "LOADING": "U\u010ditavanje doga\u0111aja...",
+    "NO_RESULTS": "Nema doga\u0111aja za odabrane filtere.",
+    "FROM_PRICE": "Od"
+  },
   "EVENT_PRICES": {
     "LINK": "Cijene",
     "TITLE": "Cijene karata",

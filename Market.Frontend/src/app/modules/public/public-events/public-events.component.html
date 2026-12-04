@@ -1,0 +1,130 @@
+﻿<div class="events-page">
+  <div class="events-header">
+    <h1>{{ 'EVENT_SEARCH.TITLE' | translate }}</h1>
+
+    <div class="filters">
+      <mat-form-field appearance="outline" class="search-field" subscriptSizing="dynamic">
+        <mat-label>{{ 'EVENT_SEARCH.SEARCH_LABEL' | translate }}</mat-label>
+        <input
+          matInput
+          type="search"
+          [formControl]="searchControl"
+          [placeholder]="'EVENT_SEARCH.SEARCH_PLACEHOLDER' | translate"
+          autocomplete="off"
+        />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="select-field" subscriptSizing="dynamic">
+        <mat-label>{{ 'EVENT_SEARCH.CATEGORY_LABEL' | translate }}</mat-label>
+        <mat-select [formControl]="categoryControl">
+          <mat-option [value]="null">{{ 'EVENT_SEARCH.ALL_CATEGORIES' | translate }}</mat-option>
+          @for (category of categories; track category.id) {
+            <mat-option [value]="category.id">{{ category.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="select-field" subscriptSizing="dynamic">
+        <mat-label>{{ 'EVENT_SEARCH.CITY_LABEL' | translate }}</mat-label>
+        <mat-select [formControl]="cityControl">
+          <mat-option [value]="null">{{ 'EVENT_SEARCH.ALL_CITIES' | translate }}</mat-option>
+          @for (city of cities; track city.id) {
+            <mat-option [value]="city.id">{{ city.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="date-field" subscriptSizing="dynamic">
+        <mat-label>{{ 'EVENT_SEARCH.DATE_FROM' | translate }}</mat-label>
+        <input
+          matInput
+          [matDatepicker]="fromPicker"
+          [formControl]="fromControl"
+          [max]="toControl.value"
+          (dateChange)="onDateChange('from', $event)"
+        />
+        <mat-datepicker-toggle matIconSuffix [for]="fromPicker"></mat-datepicker-toggle>
+        <mat-datepicker #fromPicker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="date-field" subscriptSizing="dynamic">
+        <mat-label>{{ 'EVENT_SEARCH.DATE_TO' | translate }}</mat-label>
+        <input
+          matInput
+          [matDatepicker]="toPicker"
+          [formControl]="toControl"
+          [min]="fromControl.value"
+          (dateChange)="onDateChange('to', $event)"
+        />
+        <mat-datepicker-toggle matIconSuffix [for]="toPicker"></mat-datepicker-toggle>
+        <mat-datepicker #toPicker></mat-datepicker>
+      </mat-form-field>
+
+      @if (hasFilters) {
+        <button mat-stroked-button type="button" (click)="clearFilters()">
+          <mat-icon>clear_all</mat-icon>
+          {{ 'EVENT_SEARCH.CLEAR_FILTERS' | translate }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (isLoading && items.length === 0) {
+    <div class="state">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>{{ 'EVENT_SEARCH.LOADING' | translate }}</p>
+    </div>
+  } @else if (errorMessage) {
+    <div class="state">
+      <mat-icon class="state-icon error">error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <button mat-stroked-button color="primary" type="button" (click)="loadPagedData()">
+        <mat-icon>refresh</mat-icon>
+        {{ 'COMMON.RETRY' | translate }}
+      </button>
+    </div>
+  } @else if (items.length === 0) {
+    <div class="state">
+      <mat-icon class="state-icon">event_busy</mat-icon>
+      <p>{{ 'EVENT_SEARCH.NO_RESULTS' | translate }}</p>
+    </div>
+  } @else {
+    <!-- while the next page loads, the previous results stay visible (no jumping) -->
+    <div class="events-grid" [class.loading]="isLoading">
+      @for (event of items; track event.id) {
+        <mat-card class="event-card" appearance="outlined">
+          <div class="event-image">
+            @if (event.imageUrl | apiUrl; as src) {
+              <img [src]="src" [alt]="event.title" loading="lazy" />
+            } @else {
+              <mat-icon class="placeholder" aria-hidden="true">event</mat-icon>
+            }
+          </div>
+
+          <mat-card-content class="event-body">
+            <span class="category">{{ event.eventCategoryName }}</span>
+            <h3 class="title">{{ event.title }}</h3>
+            <div class="meta">
+              <mat-icon>schedule</mat-icon>
+              <span>{{ event.startsAtUtc | date: 'dd.MM.yyyy HH:mm' }}</span>
+            </div>
+            <div class="meta">
+              <mat-icon>place</mat-icon>
+              <span>{{ event.venueName }}, {{ event.cityName }}</span>
+            </div>
+            <div class="meta">
+              <mat-icon>business</mat-icon>
+              <span>{{ event.organizerName }}</span>
+            </div>
+            @if (event.minPrice != null) {
+              <div class="price">{{ 'EVENT_SEARCH.FROM_PRICE' | translate }} {{ event.minPrice | money }}</div>
+            }
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  }
+
+  <app-fit-paginator-bar [vm]="this" />
+</div>

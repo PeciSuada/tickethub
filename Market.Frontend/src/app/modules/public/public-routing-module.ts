@@ -5,6 +5,7 @@ import { PublicLayoutComponent } from './public-layout/public-layout.component';
 import { LandingComponent } from './landing/landing.component';
 import { SearchProductsComponent } from './search-products/search-products.component';
 import { ConverterComponent } from './converter/converter.component';
+import { PublicEventsComponent } from './public-events/public-events.component';
 
 const routes: Routes = [
   {
@@ -25,6 +26,10 @@ const routes: Routes = [
         // Query parametri ostaju (nepoznate pretraga ignoriše); nepoznate rute hvata '**' ispod.
         path: 'products',
         redirectTo: 'search'
+      },
+      {
+        path: 'events',
+        component: PublicEventsComponent
       },
       {
         path: 'converter',

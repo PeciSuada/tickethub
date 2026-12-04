@@ -5,7 +5,9 @@ using Market.Application.Modules.Catalog.Events.Commands.Image.Upload;
 using Market.Application.Modules.Catalog.Events.Commands.Update;
 using Market.Application.Modules.Catalog.Events.Queries.GetMyById;
 using Market.Application.Modules.Catalog.Events.Queries.List;
+using Market.Application.Modules.Catalog.Events.Queries.ListPublic;
 using Market.Application.Modules.Catalog.Events.Queries.Lookups;
+using Market.Application.Modules.Catalog.Events.Queries.PublicFilters;
 using Market.Shared.Constants;
 
 namespace Market.API.Controllers;
@@ -14,6 +16,24 @@ namespace Market.API.Controllers;
 [Route("[controller]")]
 public class EventsController(ISender sender) : ControllerBase
 {
+    // Public (no login): published upcoming events with search, filters and paging.
+    [HttpGet]
+    [AllowAnonymous]
+    public async Task<PageResult<PublicEventListItemDto>> ListPublic([FromQuery] ListPublicEventsQuery query, CancellationToken ct)
+    {
+        var result = await sender.Send(query, ct);
+        return result;
+    }
+
+    // Public (no login): enabled categories and cities for the filters of the public list.
+    [HttpGet("filters")]
+    [AllowAnonymous]
+    public async Task<GetPublicEventFiltersQueryDto> PublicFilters(CancellationToken ct)
+    {
+        var result = await sender.Send(new GetPublicEventFiltersQuery(), ct);
+        return result;
+    }
+
     // Organizer: dropdown data for the event form (enabled categories and venues).
     [HttpGet("lookups")]
     [Authorize(Policy = PolicyNames.Organizer)]
