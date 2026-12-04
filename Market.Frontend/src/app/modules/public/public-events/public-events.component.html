@@ -104,7 +104,7 @@
 
           <mat-card-content class="event-body">
             <span class="category">{{ event.eventCategoryName }}</span>
-            <h3 class="title">{{ event.title }}</h3>
+            <h3 class="title"><a class="title-link" [routerLink]="['/events', event.id]">{{ event.title }}</a></h3>
             <div class="meta">
               <mat-icon>schedule</mat-icon>
               <span>{{ event.startsAtUtc | date: 'dd.MM.yyyy HH:mm' }}</span>
@@ -121,6 +121,12 @@
               <div class="price">{{ 'EVENT_SEARCH.FROM_PRICE' | translate }} {{ event.minPrice | money }}</div>
             }
           </mat-card-content>
+          <mat-card-actions>
+            <a mat-flat-button [routerLink]="['/events', event.id]">
+              <mat-icon>event_seat</mat-icon>
+              {{ 'EVENT_DETAILS.OPEN' | translate }}
+            </a>
+          </mat-card-actions>
         </mat-card>
       }
     </div>

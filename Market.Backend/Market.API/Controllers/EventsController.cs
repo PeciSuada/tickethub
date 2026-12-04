@@ -4,6 +4,7 @@ using Market.Application.Modules.Catalog.Events.Commands.Image.Delete;
 using Market.Application.Modules.Catalog.Events.Commands.Image.Upload;
 using Market.Application.Modules.Catalog.Events.Commands.Update;
 using Market.Application.Modules.Catalog.Events.Queries.GetMyById;
+using Market.Application.Modules.Catalog.Events.Queries.GetPublicDetails;
 using Market.Application.Modules.Catalog.Events.Queries.List;
 using Market.Application.Modules.Catalog.Events.Queries.ListPublic;
 using Market.Application.Modules.Catalog.Events.Queries.Lookups;
@@ -58,6 +59,15 @@ public class EventsController(ISender sender) : ControllerBase
     public async Task<PageResult<EventListItemDto>> ListAll([FromQuery] ListAllEventsQuery query, CancellationToken ct)
     {
         var result = await sender.Send(query, ct);
+        return result;
+    }
+
+    // Public (no login): details of a published upcoming event with the seat map (404 for any other event).
+    [HttpGet("{id:int}/details")]
+    [AllowAnonymous]
+    public async Task<GetPublicEventDetailsQueryDto> GetPublicDetails(int id, CancellationToken ct)
+    {
+        var result = await sender.Send(new GetPublicEventDetailsQuery { Id = id }, ct);
         return result;
     }
 

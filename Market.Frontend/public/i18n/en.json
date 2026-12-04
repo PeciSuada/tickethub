@@ -431,6 +431,23 @@
     "NO_RESULTS": "No events for the selected filters.",
     "FROM_PRICE": "From"
   },
+  "EVENT_DETAILS": {
+    "OPEN": "Details and seats",
+    "BACK": "Back to events",
+    "LOADING": "Loading the event...",
+    "SEATS_TITLE": "Choose seats",
+    "NO_SEATS": "There are no seats on sale for this event yet.",
+    "LEGEND_TAKEN": "Taken",
+    "LEGEND_SELECTED": "Selected",
+    "FREE_SEATS": "Free: {{count}}",
+    "SUMMARY_TITLE": "Your selection",
+    "SUMMARY_COUNT": "Selected {{count}} of {{max}}",
+    "SUMMARY_EMPTY": "Click a free seat to select it.",
+    "LIMIT": "You can select at most {{max}} seats at once.",
+    "TOTAL": "Total",
+    "REMOVE": "Remove",
+    "CLEAR": "Clear selection"
+  },
   "EVENT_PRICES": {
     "LINK": "Prices",
     "TITLE": "Ticket prices",

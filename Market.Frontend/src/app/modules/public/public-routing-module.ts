@@ -6,6 +6,7 @@ import { LandingComponent } from './landing/landing.component';
 import { SearchProductsComponent } from './search-products/search-products.component';
 import { ConverterComponent } from './converter/converter.component';
 import { PublicEventsComponent } from './public-events/public-events.component';
+import { PublicEventDetailsComponent } from './public-event-details/public-event-details.component';
 
 const routes: Routes = [
   {
@@ -30,6 +31,10 @@ const routes: Routes = [
       {
         path: 'events',
         component: PublicEventsComponent
+      },
+      {
+        path: 'events/:id',
+        component: PublicEventDetailsComponent
       },
       {
         path: 'converter',
