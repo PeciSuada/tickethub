@@ -8,6 +8,7 @@ import {SharedModule} from '../shared/shared-module';
 import {ProductCardComponent} from './components/product-card/product-card.component';
 import {PromotionsCarouselComponent} from './components/promotions-carousel/promotions-carousel.component';
 import {ConverterComponent} from './converter/converter.component';
+import {PublicEventsComponent} from './public-events/public-events.component';
 
 
 @NgModule({
@@ -16,6 +17,7 @@ import {ConverterComponent} from './converter/converter.component';
     LandingComponent,
     SearchProductsComponent,
     ConverterComponent,
+    PublicEventsComponent,
     // dijelovi stranica
     ProductCardComponent,
     PromotionsCarouselComponent

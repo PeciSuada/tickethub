@@ -415,6 +415,22 @@
       "ERROR_LOAD_LIST": "Error loading events."
     }
   },
+  "EVENT_SEARCH": {
+    "NAV": "Events",
+    "TITLE": "Events",
+    "SEARCH_LABEL": "Search",
+    "SEARCH_PLACEHOLDER": "Event or venue name",
+    "CATEGORY_LABEL": "Category",
+    "ALL_CATEGORIES": "All categories",
+    "CITY_LABEL": "City",
+    "ALL_CITIES": "All cities",
+    "DATE_FROM": "From date",
+    "DATE_TO": "To date",
+    "CLEAR_FILTERS": "Clear filters",
+    "LOADING": "Loading events...",
+    "NO_RESULTS": "No events for the selected filters.",
+    "FROM_PRICE": "From"
+  },
   "EVENT_PRICES": {
     "LINK": "Prices",
     "TITLE": "Ticket prices",

@@ -5,6 +5,11 @@
   </a>
 
   <nav class="store-nav">
+    <a mat-button class="nav-button" routerLink="/events" routerLinkActive="active">
+      <mat-icon>event</mat-icon>
+      <span class="nav-label">{{ 'EVENT_SEARCH.NAV' | translate }}</span>
+    </a>
+
     <a mat-button class="nav-button" routerLink="/search" routerLinkActive="active">
       <mat-icon>search</mat-icon>
       <span class="nav-label">{{ 'PUBLIC.NAV.SEARCH_PRODUCTS' | translate }}</span>
