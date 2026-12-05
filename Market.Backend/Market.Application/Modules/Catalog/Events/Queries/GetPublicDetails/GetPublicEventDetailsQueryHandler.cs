@@ -1,4 +1,6 @@
-﻿namespace Market.Application.Modules.Catalog.Events.Queries.GetPublicDetails;
+﻿using Market.Application.Modules.Settings;
+
+namespace Market.Application.Modules.Catalog.Events.Queries.GetPublicDetails;
 
 public sealed class GetPublicEventDetailsQueryHandler(IAppDbContext ctx)
     : IRequestHandler<GetPublicEventDetailsQuery, GetPublicEventDetailsQueryDto>
@@ -60,6 +62,7 @@ public sealed class GetPublicEventDetailsQueryHandler(IAppDbContext ctx)
             .ToListAsync(ct);
 
         var taken = await SeatAvailability.GetTakenSeatIdsAsync(ctx, ev.Id, ct);
+        var settings = await AppSettingsReader.GetAsync(ctx, ct);
 
         var sectors = seats
             .GroupBy(s => s.SectorId)
@@ -107,7 +110,7 @@ public sealed class GetPublicEventDetailsQueryHandler(IAppDbContext ctx)
             CityName = ev.CityName,
             OrganizerName = ev.OrganizerName,
             ImageUrl = ev.ImageUrl,
-            MaxSeatsPerSelection = EventSeatRules.DefaultMaxSeatsPerSelection,
+            MaxSeatsPerSelection = settings.MaxSeatsPerReservation,
             Categories = categories,
             Sectors = sectors
         };

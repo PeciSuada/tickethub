@@ -1,20 +1,45 @@
-.admin-settings {
+﻿.admin-settings {
+  max-width: 720px;
   padding: 24px;
-  box-sizing: border-box;
+
+  h1 {
+    margin: 0 0 4px;
+  }
+
+  .subtitle {
+    margin: 0 0 24px;
+    opacity: 0.7;
+  }
+
+  .state {
+    display: flex;
+    justify-content: center;
+    padding: 32px;
+  }
 }
 
 .settings-card {
-  max-width: 720px;
-  border-radius: 16px;
+  padding: 24px;
 }
 
-.avatar-icon {
-  font-size: 40px;
-  width: 40px;
-  height: 40px;
-  color: #4a90e2;
+.full-width {
+  width: 100%;
+  margin-bottom: 12px;
 }
 
-mat-card-content p {
-  margin: 16px 0 0;
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #fdecea;
+  color: #b71c1c;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
 }

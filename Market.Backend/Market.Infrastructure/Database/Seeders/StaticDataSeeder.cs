@@ -1,4 +1,5 @@
 ﻿using Market.Domain.Entities.Finance;
+using Market.Domain.Entities.Settings;
 
 namespace Market.Infrastructure.Database.Seeders;
 
@@ -15,6 +16,7 @@ public static class StaticDataSeeder
     public static void Seed(ModelBuilder modelBuilder)
     {
         SeedCurrencies(modelBuilder);
+        SeedAppSettings(modelBuilder);
     }
 
     /// <summary>
@@ -43,5 +45,17 @@ public static class StaticDataSeeder
                 Source = "CBBiH (fiksni kurs)",
                 CreatedAtUtc = SeedDateUtc
             });
+    }
+
+    /// <summary>
+    /// Default values of the settings. The admin changes them on the Settings screen.
+    /// </summary>
+    private static void SeedAppSettings(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<AppSettingEntity>().HasData(
+            new AppSettingEntity { Id = 1, Key = AppSettingKeys.ReservationDurationMinutes, Value = "15", CreatedAtUtc = SeedDateUtc },
+            new AppSettingEntity { Id = 2, Key = AppSettingKeys.RefundDeadlineDays, Value = "7", CreatedAtUtc = SeedDateUtc },
+            new AppSettingEntity { Id = 3, Key = AppSettingKeys.MaxSeatsPerReservation, Value = "6", CreatedAtUtc = SeedDateUtc },
+            new AppSettingEntity { Id = 4, Key = AppSettingKeys.BaseCurrency, Value = "BAM", CreatedAtUtc = SeedDateUtc });
     }
 }

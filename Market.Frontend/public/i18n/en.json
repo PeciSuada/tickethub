@@ -448,6 +448,24 @@
     "REMOVE": "Remove",
     "CLEAR": "Clear selection"
   },
+  "SETTINGS": {
+    "TITLE": "Application settings",
+    "SUBTITLE": "Values used by the whole application. A change applies at once.",
+    "RESERVATION_MINUTES": "Reservation duration",
+    "RESERVATION_MINUTES_HINT": "How long the seats stay reserved until the buyer pays ({{min}} - {{max}}).",
+    "REFUND_DAYS": "Refund deadline",
+    "REFUND_DAYS_HINT": "A refund is possible until this many days before the event starts ({{min}} - {{max}}).",
+    "MAX_SEATS": "Max seats per reservation",
+    "MAX_SEATS_HINT": "How many seats a buyer can choose at once ({{min}} - {{max}}).",
+    "BASE_CURRENCY": "Base currency",
+    "BASE_CURRENCY_HINT": "Prices are in the base currency and the rates of the other currencies are relative to it. It cannot be changed.",
+    "UNIT_MINUTES": "min",
+    "UNIT_DAYS": "days",
+    "SAVE": "Save",
+    "MESSAGES": {
+      "SAVED": "Settings saved."
+    }
+  },
   "EVENT_PRICES": {
     "LINK": "Prices",
     "TITLE": "Ticket prices",

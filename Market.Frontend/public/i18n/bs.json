@@ -448,6 +448,24 @@
     "REMOVE": "Ukloni",
     "CLEAR": "Poni\u0161ti izbor"
   },
+  "SETTINGS": {
+    "TITLE": "Postavke aplikacije",
+    "SUBTITLE": "Vrijednosti koje koristi cijela aplikacija. Promjena va\u017ei odmah.",
+    "RESERVATION_MINUTES": "Trajanje rezervacije",
+    "RESERVATION_MINUTES_HINT": "Koliko dugo sjedi\u0161ta ostaju rezervisana dok kupac ne plati ({{min}} - {{max}}).",
+    "REFUND_DAYS": "Rok za povrat novca",
+    "REFUND_DAYS_HINT": "Povrat je mogu\u0107 najkasnije toliko dana prije po\u010detka doga\u0111aja ({{min}} - {{max}}).",
+    "MAX_SEATS": "Najvi\u0161e sjedi\u0161ta u jednoj rezervaciji",
+    "MAX_SEATS_HINT": "Koliko sjedi\u0161ta kupac mo\u017ee izabrati odjednom ({{min}} - {{max}}).",
+    "BASE_CURRENCY": "Bazna valuta",
+    "BASE_CURRENCY_HINT": "Cijene su u baznoj valuti, a kursevi ostalih valuta se vode u odnosu na nju. Ne mo\u017ee se mijenjati.",
+    "UNIT_MINUTES": "min",
+    "UNIT_DAYS": "dana",
+    "SAVE": "Sa\u010duvaj",
+    "MESSAGES": {
+      "SAVED": "Postavke su sa\u010duvane."
+    }
+  },
   "EVENT_PRICES": {
     "LINK": "Cijene",
     "TITLE": "Cijene karata",
