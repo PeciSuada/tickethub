@@ -26,6 +26,9 @@ public interface IAppDbContext
     DbSet<OrderEntity> Orders{ get; }
     DbSet<OrderItemEntity> OrderItems { get; }
 
+    DbSet<ReservationEntity> Reservations { get; }
+    DbSet<ReservationSeatEntity> ReservationSeats { get; }
+
     DbSet<AppSettingEntity> AppSettings { get; }
 
     DbSet<CurrencyEntity> Currencies { get; }

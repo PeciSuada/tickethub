@@ -93,7 +93,7 @@
                         [class.unavailable]="!isAvailable(seat)"
                         [style.background-color]="isAvailable(seat) ? seat.color : null"
                         [style.color]="isAvailable(seat) ? seat.textColor : null"
-                        [disabled]="!isAvailable(seat)"
+                        [disabled]="!isAvailable(seat) || !!reservation"
                         [attr.aria-pressed]="isSelected(seat)"
                         [attr.aria-label]="sector.name + ' ' + seat.rowLabel + seat.number"
                         [matTooltip]="seat.categoryName"
@@ -110,6 +110,36 @@
         </div>
 
         <aside class="summary">
+          @if (reservation) {
+            <mat-card appearance="outlined" class="reservation-card">
+              <h3>{{ 'RESERVATION.TITLE' | translate }}</h3>
+              <p class="reservation-timer">
+                <mat-icon>timer</mat-icon>
+                <span>{{ 'RESERVATION.EXPIRES_IN' | translate }} <strong>{{ remainingText }}</strong></span>
+              </p>
+
+              <ul class="selected-list">
+                @for (seat of reservation.seats; track seat.seatId) {
+                  <li>
+                    <span class="selected-name">{{ seat.sectorName }} {{ seat.rowLabel }}{{ seat.number }}</span>
+                    <span class="selected-price">{{ seat.price | money }}</span>
+                  </li>
+                }
+              </ul>
+
+              <div class="total">
+                <span>{{ 'EVENT_DETAILS.TOTAL' | translate }}</span>
+                <strong>{{ reservation.totalPrice | money }}</strong>
+              </div>
+
+              <p class="hint">{{ 'RESERVATION.HINT' | translate }}</p>
+
+              <button mat-stroked-button type="button" [disabled]="saving" (click)="cancelReservation()">
+                <mat-icon>cancel</mat-icon>
+                {{ 'RESERVATION.CANCEL' | translate }}
+              </button>
+            </mat-card>
+          } @else {
           <mat-card appearance="outlined">
             <h3>{{ 'EVENT_DETAILS.SUMMARY_TITLE' | translate }}</h3>
             <p class="count">
@@ -141,6 +171,10 @@
                 <strong>{{ total | money }}</strong>
               </div>
 
+              <button mat-flat-button color="primary" type="button" class="reserve-button" [disabled]="saving" (click)="reserve()">
+                <mat-icon>event_seat</mat-icon>
+                {{ (isLoggedIn ? 'RESERVATION.RESERVE' : 'RESERVATION.LOGIN_TO_RESERVE') | translate }}
+              </button>
               <button mat-stroked-button type="button" (click)="clearSelection()">
                 <mat-icon>clear_all</mat-icon>
                 {{ 'EVENT_DETAILS.CLEAR' | translate }}
@@ -153,6 +187,7 @@
               </p>
             }
           </mat-card>
+          }
         </aside>
       </div>
     }

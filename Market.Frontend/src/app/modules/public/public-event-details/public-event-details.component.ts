@@ -1,10 +1,16 @@
 ﻿import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { PublicEventsApiService } from '../../../api-services/events/public-events-api.service';
 import { GetPublicEventDetailsQueryDto } from '../../../api-services/events/public-events-api.model';
 import { BaseComponent } from '../../../core/components/base-classes/base-component';
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
+import { interval, Subscription } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
+import { AuthFacadeService } from '../../../core/services/auth/auth-facade.service';
+import { ToasterService } from '../../../core/services/toaster.service';
+import { ReservationsApiService } from '../../../api-services/reservations/reservations-api.service';
+import { ReservationDetailsDto } from '../../../api-services/reservations/reservations-api.model';
 
 /** One seat as the seat map shows it. */
 interface SeatView {
@@ -52,6 +58,11 @@ export class PublicEventDetailsComponent extends BaseComponent implements OnInit
   private route = inject(ActivatedRoute);
   private eventsApi = inject(PublicEventsApiService);
   private destroyRef = inject(DestroyRef);
+  private router = inject(Router);
+  private translate = inject(TranslateService);
+  private toaster = inject(ToasterService);
+  private auth = inject(AuthFacadeService);
+  private reservationsApi = inject(ReservationsApiService);
 
   details: GetPublicEventDetailsQueryDto | null = null;
   sectors: SectorView[] = [];
@@ -61,6 +72,21 @@ export class PublicEventDetailsComponent extends BaseComponent implements OnInit
 
   /** true after the buyer tried to choose more seats than allowed (the hint is shown until the choice changes) */
   limitHit = false;
+
+  /** the active reservation of the logged-in buyer for this event (null = none) */
+  reservation: ReservationDetailsDto | null = null;
+
+  /** true while the reserve or cancel request is running */
+  saving = false;
+
+  /** time left of the reservation as mm:ss */
+  remainingText = '';
+
+  private countdown: Subscription | null = null;
+
+  get isLoggedIn(): boolean {
+    return this.auth.isAuthenticated();
+  }
 
   get maxSeats(): number {
     return this.details?.maxSeatsPerSelection ?? 0;
@@ -82,6 +108,8 @@ export class PublicEventDetailsComponent extends BaseComponent implements OnInit
   load(id: number): void {
     this.startLoading();
     this.details = null;
+    this.reservation = null;
+    this.stopCountdown();
     this.sectors = [];
     this.selected = [];
     this.limitHit = false;
@@ -98,6 +126,7 @@ export class PublicEventDetailsComponent extends BaseComponent implements OnInit
         next: (details) => {
           this.details = details;
           this.sectors = this.buildSectors(details);
+          this.loadActiveReservation(details.id);
           this.stopLoading();
         },
         error: (err) => this.stopLoading(getErrorMessage(err))
@@ -113,7 +142,7 @@ export class PublicEventDetailsComponent extends BaseComponent implements OnInit
   }
 
   toggle(seat: SeatView): void {
-    if (!this.isAvailable(seat)) {
+    if (this.reservation || this.saving || !this.isAvailable(seat)) {
       return;
     }
 
@@ -130,6 +159,158 @@ export class PublicEventDetailsComponent extends BaseComponent implements OnInit
 
     this.selected = [...this.selected, seat];
     this.limitHit = false;
+  }
+
+  /** Holds the chosen seats. A visitor without a login is sent to the login page and comes back here. */
+  reserve(): void {
+    if (!this.details || this.selected.length === 0 || this.saving) {
+      return;
+    }
+
+    if (!this.isLoggedIn) {
+      this.router.navigate(['/auth/login'], { queryParams: { returnUrl: '/events/' + this.details.id } });
+      return;
+    }
+
+    this.saving = true;
+    this.reservationsApi
+      .create({ eventId: this.details.id, seatIds: this.selected.map((s) => s.id) })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (reservation) => {
+          this.saving = false;
+          this.reservation = reservation;
+          this.selected = [];
+          this.limitHit = false;
+          this.startCountdown();
+          this.toaster.success(this.translate.instant('RESERVATION.MESSAGES.CREATED'));
+          this.refreshDetails();
+        },
+        error: (err) => {
+          this.saving = false;
+          this.toaster.error(getErrorMessage(err));
+          // somebody may have taken a seat: show the current state of the map
+          this.refreshDetails();
+        }
+      });
+  }
+
+  cancelReservation(): void {
+    if (!this.reservation || this.saving) {
+      return;
+    }
+
+    this.saving = true;
+    this.reservationsApi
+      .cancel(this.reservation.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.saving = false;
+          this.stopCountdown();
+          this.reservation = null;
+          this.toaster.success(this.translate.instant('RESERVATION.MESSAGES.CANCELLED'));
+          this.refreshDetails();
+        },
+        error: (err) => {
+          this.saving = false;
+          this.toaster.error(getErrorMessage(err));
+          this.loadActiveReservation(this.details?.id ?? 0);
+        }
+      });
+  }
+
+  /** The own active reservation is shown after a reload of the page (only for a logged-in buyer). */
+  private loadActiveReservation(eventId: number): void {
+    if (!this.isLoggedIn || eventId <= 0) {
+      return;
+    }
+
+    this.reservationsApi
+      .active(eventId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (reservation) => {
+          this.reservation = reservation;
+          if (reservation) {
+            this.startCountdown();
+          } else {
+            this.stopCountdown();
+          }
+        },
+        error: () => {
+          // the seat map still works without it
+        }
+      });
+  }
+
+  /** Loads the event again without the spinner: taken seats change while the page is open. */
+  private refreshDetails(): void {
+    const id = this.details?.id;
+    if (!id) {
+      return;
+    }
+
+    this.eventsApi
+      .details(id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (details) => {
+          this.details = details;
+          this.sectors = this.buildSectors(details);
+
+          // keep only the chosen seats that are still free
+          const free = new Map<number, SeatView>();
+          for (const sector of this.sectors) {
+            for (const row of sector.rows) {
+              for (const seat of row.seats) {
+                if (this.isAvailable(seat)) {
+                  free.set(seat.id, seat);
+                }
+              }
+            }
+          }
+          this.selected = this.selected
+            .map((s) => free.get(s.id))
+            .filter((s): s is SeatView => !!s);
+        },
+        error: (err) => this.toaster.error(getErrorMessage(err))
+      });
+  }
+
+  private startCountdown(): void {
+    this.stopCountdown();
+    this.updateRemaining();
+    this.countdown = interval(1000)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.updateRemaining());
+  }
+
+  private stopCountdown(): void {
+    this.countdown?.unsubscribe();
+    this.countdown = null;
+    this.remainingText = '';
+  }
+
+  private updateRemaining(): void {
+    if (!this.reservation) {
+      return;
+    }
+
+    const leftMs = Date.parse(this.reservation.expiresAtUtc) - Date.now();
+    if (leftMs <= 0) {
+      // time ran out: the server frees the seats, the page shows them as free again
+      this.stopCountdown();
+      this.reservation = null;
+      this.toaster.warning(this.translate.instant('RESERVATION.MESSAGES.EXPIRED'));
+      this.refreshDetails();
+      return;
+    }
+
+    const totalSeconds = Math.ceil(leftMs / 1000);
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    this.remainingText = String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
   }
 
   clearSelection(): void {

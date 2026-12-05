@@ -448,6 +448,19 @@
     "REMOVE": "Remove",
     "CLEAR": "Clear selection"
   },
+  "RESERVATION": {
+    "RESERVE": "Reserve seats",
+    "LOGIN_TO_RESERVE": "Log in and reserve",
+    "TITLE": "Your reservation",
+    "EXPIRES_IN": "The seats are yours for",
+    "HINT": "When the time runs out, the seats are released for other buyers.",
+    "CANCEL": "Cancel reservation",
+    "MESSAGES": {
+      "CREATED": "The seats are reserved.",
+      "CANCELLED": "The reservation was cancelled.",
+      "EXPIRED": "The reservation expired and the seats were released."
+    }
+  },
   "SETTINGS": {
     "TITLE": "Application settings",
     "SUBTITLE": "Values used by the whole application. A change applies at once.",
