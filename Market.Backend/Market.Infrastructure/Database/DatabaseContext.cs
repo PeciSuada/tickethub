@@ -1,6 +1,7 @@
 ﻿using Market.Application.Abstractions;
 using Market.Domain.Entities.Finance;
 using Market.Domain.Entities.Sales;
+using Market.Domain.Entities.Settings;
 
 namespace Market.Infrastructure.Database;
 
@@ -24,6 +25,8 @@ public partial class DatabaseContext : DbContext, IAppDbContext
 
     public DbSet<OrderEntity> Orders => Set<OrderEntity>();
     public DbSet<OrderItemEntity> OrderItems => Set<OrderItemEntity>();
+
+    public DbSet<AppSettingEntity> AppSettings => Set<AppSettingEntity>();
 
     public DbSet<CurrencyEntity> Currencies => Set<CurrencyEntity>();
     public DbSet<ExchangeRateEntity> ExchangeRates => Set<ExchangeRateEntity>();

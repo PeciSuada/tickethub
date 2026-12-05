@@ -1,12 +1,97 @@
-<div class="admin-settings">
-  <mat-card class="settings-card">
-    <mat-card-header>
-      <mat-icon mat-card-avatar class="avatar-icon">settings</mat-icon>
-      <mat-card-title>{{ 'ADMIN_SETTINGS.TITLE' | translate }}</mat-card-title>
-    </mat-card-header>
+﻿<div class="admin-settings">
+  <h1>{{ 'SETTINGS.TITLE' | translate }}</h1>
+  <p class="subtitle">{{ 'SETTINGS.SUBTITLE' | translate }}</p>
 
-    <mat-card-content>
-      <p>{{ 'ADMIN_SETTINGS.EMPTY' | translate }}</p>
-    </mat-card-content>
-  </mat-card>
+  @if (isLoading) {
+    <div class="state">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  } @else if (loadFailed) {
+    <div class="error-banner" role="alert">
+      <mat-icon>error</mat-icon>
+      <span>{{ errorMessage }}</span>
+    </div>
+    <button mat-stroked-button type="button" (click)="load()">
+      <mat-icon>refresh</mat-icon>
+      {{ 'COMMON.RETRY' | translate }}
+    </button>
+  } @else {
+    <mat-card appearance="outlined" class="settings-card">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        @if (errorMessage) {
+          <div class="error-banner" role="alert">
+            <mat-icon>error</mat-icon>
+            <span>{{ errorMessage }}</span>
+          </div>
+        }
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'SETTINGS.RESERVATION_MINUTES' | translate }}</mat-label>
+          <input
+            matInput
+            type="number"
+            formControlName="reservationDurationMinutes"
+            [min]="limits.reservationMinutes.min"
+            [max]="limits.reservationMinutes.max"
+            step="1"
+          />
+          <span matTextSuffix>{{ 'SETTINGS.UNIT_MINUTES' | translate }}</span>
+          <mat-hint>
+            {{ 'SETTINGS.RESERVATION_MINUTES_HINT' | translate: { min: limits.reservationMinutes.min, max: limits.reservationMinutes.max } }}
+          </mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.reservationDurationMinutes" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'SETTINGS.REFUND_DAYS' | translate }}</mat-label>
+          <input
+            matInput
+            type="number"
+            formControlName="refundDeadlineDays"
+            [min]="limits.refundDays.min"
+            [max]="limits.refundDays.max"
+            step="1"
+          />
+          <span matTextSuffix>{{ 'SETTINGS.UNIT_DAYS' | translate }}</span>
+          <mat-hint>
+            {{ 'SETTINGS.REFUND_DAYS_HINT' | translate: { min: limits.refundDays.min, max: limits.refundDays.max } }}
+          </mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.refundDeadlineDays" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'SETTINGS.MAX_SEATS' | translate }}</mat-label>
+          <input
+            matInput
+            type="number"
+            formControlName="maxSeatsPerReservation"
+            [min]="limits.maxSeats.min"
+            [max]="limits.maxSeats.max"
+            step="1"
+          />
+          <mat-hint>
+            {{ 'SETTINGS.MAX_SEATS_HINT' | translate: { min: limits.maxSeats.min, max: limits.maxSeats.max } }}
+          </mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.maxSeatsPerReservation" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'SETTINGS.BASE_CURRENCY' | translate }}</mat-label>
+          <input matInput [value]="baseCurrency" disabled />
+          <mat-hint>{{ 'SETTINGS.BASE_CURRENCY_HINT' | translate }}</mat-hint>
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-flat-button type="submit" [disabled]="form.invalid || form.pristine || isSaving">
+            @if (isSaving) {
+              <mat-spinner diameter="20"></mat-spinner>
+            } @else {
+              <mat-icon>save</mat-icon>
+            }
+            {{ 'SETTINGS.SAVE' | translate }}
+          </button>
+        </div>
+      </form>
+    </mat-card>
+  }
 </div>
