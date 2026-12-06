@@ -2,6 +2,7 @@
 using Market.Infrastructure.Common;
 using Market.Infrastructure.Database;
 using Market.Infrastructure.Email;
+using Market.Infrastructure.Jobs;
 using Market.Shared.Constants;
 using Market.Shared.Options;
 using Microsoft.Extensions.Configuration;
@@ -62,6 +63,7 @@ public static class DependencyInjection
 
         AddExchangeRateProvider(services, configuration);
         AddEmail(services, configuration, env);
+        AddReservationExpiry(services, configuration, env);
 
         return services;
     }
@@ -143,5 +145,23 @@ public static class DependencyInjection
             client.BaseAddress = new Uri(options.FrankfurterBaseUrl.TrimEnd('/') + "/");
             client.Timeout = TimeSpan.FromSeconds(10);
         });
+    }
+
+    /// <summary>
+    /// Background job that releases the seats of expired reservations ("ReservationExpiry" section).
+    /// It is not started in IntegrationTests: the tests need a predictable in-memory database.
+    /// </summary>
+    private static void AddReservationExpiry(IServiceCollection services, IConfiguration configuration, IHostEnvironment env)
+    {
+        services.AddOptions<ReservationExpiryOptions>()
+            .Bind(configuration.GetSection(ReservationExpiryOptions.SectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        var raw = configuration[$"{ReservationExpiryOptions.SectionName}:{nameof(ReservationExpiryOptions.Enabled)}"];
+        bool enabled = !bool.TryParse(raw, out var parsed) || parsed;
+
+        if (enabled && !env.IsIntegrationTests())
+            services.AddHostedService<ReservationExpiryWorker>();
     }
 }
