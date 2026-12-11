@@ -10,6 +10,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { AuthFacadeService } from '../../../core/services/auth/auth-facade.service';
 import { ToasterService } from '../../../core/services/toaster.service';
 import { ReservationsApiService } from '../../../api-services/reservations/reservations-api.service';
+import { DialogHelperService } from '../../shared/services/dialog-helper.service';
+import { DialogButton } from '../../shared/models/dialog-config.model';
 import { ReservationDetailsDto } from '../../../api-services/reservations/reservations-api.model';
 
 /** One seat as the seat map shows it. */
@@ -63,6 +65,7 @@ export class PublicEventDetailsComponent extends BaseComponent implements OnInit
   private toaster = inject(ToasterService);
   private auth = inject(AuthFacadeService);
   private reservationsApi = inject(ReservationsApiService);
+  private dialogs = inject(DialogHelperService);
 
   details: GetPublicEventDetailsQueryDto | null = null;
   sectors: SectorView[] = [];
@@ -195,7 +198,23 @@ export class PublicEventDetailsComponent extends BaseComponent implements OnInit
       });
   }
 
+  /** Asks first: the seats go back to the other buyers at once. */
   cancelReservation(): void {
+    if (!this.reservation || this.saving) {
+      return;
+    }
+
+    this.dialogs
+      .confirm('RESERVATION.CONFIRM_TITLE', 'RESERVATION.CONFIRM_CANCEL', undefined, 'event_busy')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((result) => {
+        if (result?.button === DialogButton.YES) {
+          this.doCancelReservation();
+        }
+      });
+  }
+
+  private doCancelReservation(): void {
     if (!this.reservation || this.saving) {
       return;
     }

@@ -13,7 +13,11 @@
     </mat-card-content>
 
     <mat-card-actions align="end">
-      <a mat-flat-button routerLink="/client/orders">
+      <a mat-flat-button routerLink="/client/reservations">
+        <mat-icon>event_seat</mat-icon>
+        {{ 'CLIENT.RESERVATIONS.LINK' | translate }}
+      </a>
+      <a mat-stroked-button routerLink="/client/orders">
         <mat-icon>receipt_long</mat-icon>
         {{ 'CLIENT.HOME.MY_ORDERS' | translate }}
       </a>

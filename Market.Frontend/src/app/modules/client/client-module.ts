@@ -5,6 +5,7 @@ import {SharedModule} from '../shared/shared-module';
 import {ClientLayoutComponent} from './client-layout/client-layout.component';
 import {ClientHomeComponent} from './client-home/client-home.component';
 import {ClientOrdersComponent} from './client-orders/client-orders.component';
+import {ClientReservationsComponent} from './client-reservations/client-reservations.component';
 import {ClientOrderDetailsComponent} from './client-order-details/client-order-details.component';
 import {OrganizerProfileComponent} from './organizer-profile/organizer-profile.component';
 import {MyEventsComponent} from './my-events/my-events.component';
@@ -16,6 +17,7 @@ import {AccountModule} from '../account/account-module';
 
 @NgModule({
   declarations: [
+    ClientReservationsComponent,
     ClientLayoutComponent,
     ClientHomeComponent,
     ClientOrdersComponent,

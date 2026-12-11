@@ -170,6 +170,14 @@
       "EMPTY_TEXT": "Once you order products, your orders will appear here.",
       "START_SHOPPING": "Start shopping"
     },
+    "RESERVATIONS": {
+      "LINK": "My reservations",
+      "TITLE": "My reservations",
+      "OPEN_EVENT": "Open event",
+      "EMPTY_TITLE": "You have no active reservations",
+      "EMPTY_TEXT": "When you reserve seats, they appear here while the reservation lasts.",
+      "BROWSE": "Browse events"
+    },
     "ORDER_DETAILS": {
       "TITLE": "Order {{reference}}",
       "BACK": "Back to orders"
@@ -455,6 +463,8 @@
     "EXPIRES_IN": "The seats are yours for",
     "HINT": "When the time runs out, the seats are released for other buyers.",
     "CANCEL": "Cancel reservation",
+    "CONFIRM_TITLE": "Cancel reservation",
+    "CONFIRM_CANCEL": "Are you sure? The seats will be free for other buyers at once.",
     "MESSAGES": {
       "CREATED": "The seats are reserved.",
       "CANCELLED": "The reservation was cancelled.",

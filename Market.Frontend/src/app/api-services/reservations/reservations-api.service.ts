@@ -1,6 +1,6 @@
 ﻿import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { CreateReservationCommand, ReservationDetailsDto } from './reservations-api.model';
 
@@ -20,6 +20,11 @@ export class ReservationsApiService {
   /** GET /Reservations/active?eventId=: the own active reservation of the event, null (204) when there is none. */
   active(eventId: number): Observable<ReservationDetailsDto | null> {
     return this.http.get<ReservationDetailsDto | null>(`${this.baseUrl}/active`, { params: { eventId } });
+  }
+
+  /** GET /Reservations/mine: all own active reservations (an empty list may come as 204, then null). */
+  mine(): Observable<ReservationDetailsDto[]> {
+    return this.http.get<ReservationDetailsDto[] | null>(`${this.baseUrl}/mine`).pipe(map((list) => list ?? []));
   }
 
   /** DELETE /Reservations/{id}: gives up the own active reservation (204). */

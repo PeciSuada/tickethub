@@ -2,6 +2,7 @@
 using Market.Application.Modules.Sales.Reservations.Commands.Cancel;
 using Market.Application.Modules.Sales.Reservations.Commands.Create;
 using Market.Application.Modules.Sales.Reservations.Queries.GetActive;
+using Market.Application.Modules.Sales.Reservations.Queries.GetMine;
 
 namespace Market.API.Controllers;
 
@@ -30,6 +31,13 @@ public class ReservationsController(ISender sender) : ControllerBase
             return NoContent();
 
         return result;
+    }
+
+    // All own active reservations (every event). An empty list may come as 204 No Content.
+    [HttpGet("mine")]
+    public async Task<List<ReservationDetailsDto>> GetMine(CancellationToken ct)
+    {
+        return await sender.Send(new GetMyReservationsQuery(), ct);
     }
 
     [HttpDelete("{id:int}")]
