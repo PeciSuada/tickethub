@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { ClientLayoutComponent } from './client-layout/client-layout.component';
 import { ClientHomeComponent } from './client-home/client-home.component';
 import { ClientOrdersComponent } from './client-orders/client-orders.component';
+import { ClientReservationsComponent } from './client-reservations/client-reservations.component';
 import { ClientOrderDetailsComponent } from './client-order-details/client-order-details.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
 import { OrganizerProfileComponent } from './organizer-profile/organizer-profile.component';
@@ -17,6 +18,7 @@ const routes: Routes = [
     path: '',
     component: ClientLayoutComponent,
     children: [
+      { path: 'reservations', component: ClientReservationsComponent },
       // default → /client
       { path: '', component: ClientHomeComponent, pathMatch: 'full' },
       { path: 'orders', component: ClientOrdersComponent },

@@ -2,6 +2,10 @@
   <app-store-header />
 
   <main class="client-content">
+    <a mat-stroked-button routerLink="/client/reservations" style="margin-bottom: 16px; margin-right: 8px">
+      <mat-icon>event_seat</mat-icon>
+      {{ 'CLIENT.RESERVATIONS.LINK' | translate }}
+    </a>
     @if (currentUser.isOrganizer()) {
       <!-- Only organizers see this link (the backend also enforces the Organizer policy) -->
       <a mat-stroked-button routerLink="/client/organizer-profile" style="margin-bottom: 16px">

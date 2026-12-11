@@ -1,0 +1,70 @@
+﻿<div class="reservations-page">
+  <div class="page-header">
+    <h1 class="page-title">
+      <mat-icon>event_seat</mat-icon>
+      {{ 'CLIENT.RESERVATIONS.TITLE' | translate }}
+    </h1>
+  </div>
+
+  @if (isLoading && items.length === 0) {
+    <app-fit-table-skeleton [rows]="3" [columns]="3" [showActions]="true" />
+  } @else if (errorMessage) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-icon class="state-icon error">error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <button mat-stroked-button color="primary" type="button" (click)="load()">
+        <mat-icon>refresh</mat-icon>
+        {{ 'COMMON.RETRY' | translate }}
+      </button>
+    </mat-card>
+  } @else if (items.length === 0) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-icon class="state-icon">event_seat</mat-icon>
+      <h2>{{ 'CLIENT.RESERVATIONS.EMPTY_TITLE' | translate }}</h2>
+      <p>{{ 'CLIENT.RESERVATIONS.EMPTY_TEXT' | translate }}</p>
+      <a mat-flat-button routerLink="/events">
+        <mat-icon>search</mat-icon>
+        {{ 'CLIENT.RESERVATIONS.BROWSE' | translate }}
+      </a>
+    </mat-card>
+  } @else {
+    <div class="reservation-list">
+      @for (r of items; track r.id) {
+        <mat-card appearance="outlined" class="reservation-item">
+          <div class="item-header">
+            <h2 class="item-title">{{ r.eventTitle }}</h2>
+            <span class="timer">
+              <mat-icon>timer</mat-icon>
+              <strong>{{ remainingText(r) }}</strong>
+            </span>
+          </div>
+
+          <ul class="seat-list">
+            @for (seat of r.seats; track seat.seatId) {
+              <li>
+                <span>{{ seat.sectorName }} {{ seat.rowLabel }}{{ seat.number }}</span>
+                <span class="seat-price">{{ seat.price | money }}</span>
+              </li>
+            }
+          </ul>
+
+          <div class="item-total">
+            <span>{{ 'EVENT_DETAILS.TOTAL' | translate }}</span>
+            <strong>{{ r.totalPrice | money }}</strong>
+          </div>
+
+          <div class="item-actions">
+            <a mat-stroked-button [routerLink]="['/events', r.eventId]">
+              <mat-icon>open_in_new</mat-icon>
+              {{ 'CLIENT.RESERVATIONS.OPEN_EVENT' | translate }}
+            </a>
+            <button mat-stroked-button color="warn" type="button" [disabled]="busyId === r.id" (click)="cancel(r)">
+              <mat-icon>cancel</mat-icon>
+              {{ 'RESERVATION.CANCEL' | translate }}
+            </button>
+          </div>
+        </mat-card>
+      }
+    </div>
+  }
+</div>

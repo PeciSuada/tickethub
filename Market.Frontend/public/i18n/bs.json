@@ -170,6 +170,14 @@
       "EMPTY_TEXT": "Kad naručite proizvode, narudžbe će se pojaviti ovdje.",
       "START_SHOPPING": "Započnite kupovinu"
     },
+    "RESERVATIONS": {
+      "LINK": "Moje rezervacije",
+      "TITLE": "Moje rezervacije",
+      "OPEN_EVENT": "Otvori doga\u0111aj",
+      "EMPTY_TITLE": "Nemate aktivnih rezervacija",
+      "EMPTY_TEXT": "Kad rezervi\u0161ete sjedi\u0161ta, pojavit \u0107e se ovdje dok traje rezervacija.",
+      "BROWSE": "Pregledaj doga\u0111aje"
+    },
     "ORDER_DETAILS": {
       "TITLE": "Narudžba {{reference}}",
       "BACK": "Nazad na narudžbe"
@@ -455,6 +463,8 @@
     "EXPIRES_IN": "Sjedi\u0161ta su va\u0161a jo\u0161",
     "HINT": "Kad vrijeme istekne, sjedi\u0161ta se osloba\u0111aju za druge kupce.",
     "CANCEL": "Otka\u017ei rezervaciju",
+    "CONFIRM_TITLE": "Otka\u017ei rezervaciju",
+    "CONFIRM_CANCEL": "Da li ste sigurni? Sjedi\u0161ta \u0107e odmah biti slobodna za druge kupce.",
     "MESSAGES": {
       "CREATED": "Sjedi\u0161ta su rezervisana.",
       "CANCELLED": "Rezervacija je otkazana.",
