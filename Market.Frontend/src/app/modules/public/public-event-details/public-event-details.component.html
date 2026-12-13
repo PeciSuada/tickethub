@@ -132,6 +132,8 @@
                 <strong>{{ reservation.totalPrice | money }}</strong>
               </div>
 
+              <app-reservation-quote [reservationId]="reservation.id" />
+
               <p class="hint">{{ 'RESERVATION.HINT' | translate }}</p>
 
               <button mat-stroked-button type="button" [disabled]="saving" (click)="cancelReservation()">

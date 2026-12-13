@@ -471,6 +471,11 @@
       "EXPIRED": "The reservation expired and the seats were released."
     }
   },
+  "QUOTE": {
+    "TOTAL_IN": "Total in {{currency}}",
+    "RATE_NOTE": "Rate: 1 {{currency}} = {{rate}} KM (valid from {{date}}). The amount is informative, the order is calculated in KM.",
+    "UNAVAILABLE": "The amount in another currency is not available right now."
+  },
   "SETTINGS": {
     "TITLE": "Application settings",
     "SUBTITLE": "Values used by the whole application. A change applies at once.",

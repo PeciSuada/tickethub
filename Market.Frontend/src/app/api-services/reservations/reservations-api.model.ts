@@ -30,3 +30,22 @@ export interface ReservationSeatDto {
   /** price in KM at the moment of the reservation */
   price: number;
 }
+
+/**
+ * Response of GET /Reservations/{id}/quote?currency=EUR
+ * Corresponds to: ReservationQuoteDto.cs
+ */
+export interface ReservationQuoteDto {
+  reservationId: number;
+  baseCurrency: string;
+  /** total in the base currency (KM) */
+  totalBase: number;
+  /** currency of the quote, e.g. EUR */
+  currency: string;
+  /** total in that currency, rounded to its decimal places */
+  totalConverted: number;
+  /** how many KM one unit of the currency is worth */
+  currencyRateToBase: number;
+  /** ISO moment (UTC): since when the applied rate is valid */
+  rateDateUtc: string;
+}

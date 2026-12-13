@@ -53,6 +53,8 @@
             <strong>{{ r.totalPrice | money }}</strong>
           </div>
 
+          <app-reservation-quote [reservationId]="r.id" />
+
           <div class="item-actions">
             <a mat-stroked-button [routerLink]="['/events', r.eventId]">
               <mat-icon>open_in_new</mat-icon>
