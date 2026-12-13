@@ -28,6 +28,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
 
     public DbSet<ReservationEntity> Reservations => Set<ReservationEntity>();
     public DbSet<ReservationSeatEntity> ReservationSeats => Set<ReservationSeatEntity>();
+    public DbSet<PromoCodeEntity> PromoCodes => Set<PromoCodeEntity>();
 
     public DbSet<AppSettingEntity> AppSettings => Set<AppSettingEntity>();
 

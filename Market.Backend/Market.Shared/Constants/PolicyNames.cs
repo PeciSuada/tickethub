@@ -20,4 +20,9 @@ public static class PolicyNames
     /// Only users whose access token contains the claim <c>is_scanner = "true"</c>.
     /// </summary>
     public const string Scanner = "Scanner";
+
+    /// <summary>
+    /// Users whose access token contains the claim <c>is_admin = "true"</c> OR <c>is_organizer = "true"</c>.
+    /// </summary>
+    public const string AdminOrOrganizer = "AdminOrOrganizer";
 }

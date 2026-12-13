@@ -114,7 +114,11 @@ public static class DependencyInjection
                 .RequireAuthenticatedUser()
                 .RequireClaim("is_organizer", "true"));
 
-            o.AddPolicy(PolicyNames.Scanner, policy => policy
+            o.AddPolicy(PolicyNames.AdminOrOrganizer, policy => policy
+            .RequireAuthenticatedUser()
+            .RequireAssertion(context => context.User.HasClaim("is_admin", "true") || context.User.HasClaim("is_organizer", "true")));
+
+        o.AddPolicy(PolicyNames.Scanner, policy => policy
                 .RequireAuthenticatedUser()
                 .RequireClaim("is_scanner", "true"));
         });

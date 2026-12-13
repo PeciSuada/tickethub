@@ -209,6 +209,7 @@
       "MY_PROFILE": "My profile",
       "LOGOUT": "Logout",
       "PROMOTIONS": "Promotions",
+      "PROMO_CODES": "Promo codes",
       "EXCHANGE_RATES": "Exchange rates"
     }
   },
@@ -475,6 +476,34 @@
     "TOTAL_IN": "Total in {{currency}}",
     "RATE_NOTE": "Rate: 1 {{currency}} = {{rate}} KM (valid from {{date}}). The amount is informative, the order is calculated in KM.",
     "UNAVAILABLE": "The amount in another currency is not available right now."
+  },
+  "PROMO_CODES": {
+    "LINK": "Promo codes",
+    "TITLE": "Promo codes",
+    "SUBTITLE": "A code gives a percentage discount on an order. The rules (dates, number of uses, event) are checked when a buyer uses the code.",
+    "ADD_TITLE": "New promo code",
+    "EDIT_TITLE": "Edit promo code",
+    "CODE": "Code",
+    "CODE_HINT": "3 to 30 characters: letters, numbers, - and _",
+    "DISCOUNT": "Discount",
+    "VALID_FROM": "Valid from",
+    "VALID_TO": "Valid to",
+    "VALID_TO_HINT": "Last valid day (included)",
+    "DATE_OPTIONAL": "Optional",
+    "MAX_USES": "Maximum uses",
+    "MAX_USES_HINT": "Empty = unlimited",
+    "USES": "Used",
+    "UNLIMITED": "unlimited",
+    "EVENT": "Event",
+    "ALL_EVENTS": "All events",
+    "IS_ACTIVE": "Active",
+    "SEARCH": "Search by code",
+    "ACTIVE": "Active",
+    "INACTIVE": "Inactive",
+    "PERIOD": "Period",
+    "NO_DATA": "No promo codes.",
+    "SAVED": "The promo code was saved.",
+    "DELETED": "The promo code was deleted."
   },
   "SETTINGS": {
     "TITLE": "Application settings",
