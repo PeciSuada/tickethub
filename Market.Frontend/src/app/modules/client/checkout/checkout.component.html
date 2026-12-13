@@ -1,0 +1,147 @@
+﻿<div class="checkout-page">
+  <a mat-button routerLink="/client/reservations" class="back-link">
+    <mat-icon>arrow_back</mat-icon>
+    {{ 'CHECKOUT.BACK' | translate }}
+  </a>
+
+  @if (isLoading) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-spinner diameter="48"></mat-spinner>
+    </mat-card>
+  } @else if (errorMessage || !reservation) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-icon class="state-icon error">error_outline</mat-icon>
+      <p>{{ errorMessage || ('CHECKOUT.NOT_FOUND' | translate) }}</p>
+      <a mat-flat-button routerLink="/events">{{ 'CHECKOUT.TO_EVENTS' | translate }}</a>
+    </mat-card>
+  } @else {
+    <h1 class="page-title">
+      <mat-icon>payment</mat-icon>
+      {{ 'CHECKOUT.TITLE' | translate }}
+    </h1>
+
+    <div class="checkout-grid">
+      <mat-card appearance="outlined" class="summary-card">
+        <h2>{{ reservation.eventTitle }}</h2>
+        <p class="timer">
+          <mat-icon>timer</mat-icon>
+          <span>{{ 'CHECKOUT.EXPIRES_IN' | translate }} <strong>{{ remainingText }}</strong></span>
+        </p>
+
+        <ul class="seat-list">
+          @for (seat of reservation.seats; track seat.seatId) {
+            <li>
+              <span>{{ seat.sectorName }} {{ seat.rowLabel }}{{ seat.number }}</span>
+              <span>{{ seat.price | number: '1.2-2' }} KM</span>
+            </li>
+          }
+        </ul>
+      </mat-card>
+
+      <mat-card appearance="outlined" class="pay-card">
+        <form [formGroup]="form" (ngSubmit)="pay()" class="pay-form">
+          <h3>{{ 'CHECKOUT.PRICE_TITLE' | translate }}</h3>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'CHECKOUT.CURRENCY' | translate }}</mat-label>
+            <mat-select formControlName="currency">
+              @for (c of currencyService.currencies(); track c.code) {
+                <mat-option [value]="c.isBase ? '' : c.code">{{ c.code }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <div class="promo-row">
+            <mat-form-field appearance="outline" class="promo-field">
+              <mat-label>{{ 'CHECKOUT.PROMO' | translate }}</mat-label>
+              <input matInput formControlName="promoCode" maxlength="30" autocomplete="off" class="upper" />
+            </mat-form-field>
+            <button mat-stroked-button type="button" (click)="applyPromo()" [disabled]="!form.controls.promoCode.value.trim()">
+              {{ 'CHECKOUT.PROMO_APPLY' | translate }}
+            </button>
+          </div>
+
+          @if (promoError) {
+            <p class="promo-error" role="alert">{{ promoError }}</p>
+          }
+
+          @if (preview; as p) {
+            @if (p.promoCode) {
+              <p class="promo-ok">
+                <mat-icon>check_circle</mat-icon>
+                {{ 'CHECKOUT.PROMO_APPLIED' | translate: { code: p.promoCode, percent: p.discountPercent } }}
+                <button mat-button type="button" (click)="removePromo()">{{ 'CHECKOUT.PROMO_REMOVE' | translate }}</button>
+              </p>
+            }
+
+            <dl class="price-lines">
+              <dt>{{ 'CHECKOUT.SUBTOTAL' | translate }}</dt>
+              <dd>{{ p.subtotalBase | number: '1.2-2' }} KM</dd>
+
+              @if (p.discountPercent > 0) {
+                <dt>{{ 'CHECKOUT.DISCOUNT' | translate }} ({{ p.discountPercent }} %)</dt>
+                <dd>-{{ p.discountBase | number: '1.2-2' }} KM</dd>
+              }
+
+              <dt>{{ 'CHECKOUT.TOTAL_BASE' | translate }}</dt>
+              <dd>{{ p.totalBase | number: '1.2-2' }} KM</dd>
+
+              <dt class="to-pay">{{ 'CHECKOUT.TO_PAY' | translate }}</dt>
+              <dd class="to-pay">{{ p.amount | number: '1.2-2' }} {{ p.currency }}</dd>
+            </dl>
+
+            @if (p.currency !== p.baseCurrency) {
+              <p class="rate-note">
+                <mat-icon>info</mat-icon>
+                {{
+                  'CHECKOUT.RATE_NOTE'
+                    | translate
+                      : {
+                          currency: p.currency,
+                          rate: (p.rateToBase | number: '1.2-6'),
+                          date: (p.rateDateUtc | date: 'dd.MM.yyyy' : 'UTC')
+                        }
+                }}
+              </p>
+            }
+          } @else if (previewError) {
+            <p class="promo-error" role="alert">{{ previewError }}</p>
+          }
+
+          <h3>{{ 'CHECKOUT.CARD_TITLE' | translate }}</h3>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'CHECKOUT.CARD_NUMBER' | translate }}</mat-label>
+            <input matInput formControlName="cardNumber" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" />
+            <mat-hint>{{ 'CHECKOUT.CARD_HINT' | translate }}</mat-hint>
+            <mat-error>
+              @if (form.controls.cardNumber.hasError('cardNumber')) {
+                {{ 'CHECKOUT.CARD_INVALID' | translate }}
+              } @else {
+                <app-fit-field-error [control]="form.controls.cardNumber" />
+              }
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'CHECKOUT.CARD_HOLDER' | translate }}</mat-label>
+            <input matInput formControlName="cardHolder" maxlength="100" autocomplete="off" />
+            <mat-error><app-fit-field-error [control]="form.controls.cardHolder" /></mat-error>
+          </mat-form-field>
+
+          <button mat-flat-button color="primary" type="submit" class="pay-button" [disabled]="isPaying || !preview">
+            @if (isPaying) {
+              <mat-spinner diameter="18"></mat-spinner>
+            } @else {
+              <mat-icon>lock</mat-icon>
+            }
+            {{ 'CHECKOUT.PAY' | translate }}
+            @if (preview; as p) {
+              {{ p.amount | number: '1.2-2' }} {{ p.currency }}
+            }
+          </button>
+        </form>
+      </mat-card>
+    </div>
+  }
+</div>

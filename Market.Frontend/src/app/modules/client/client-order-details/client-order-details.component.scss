@@ -50,6 +50,50 @@
   }
 }
 
+.seats-card {
+  margin-bottom: 24px;
+}
+
+/* ticket orders have no product lines */
+.items-card.no-items {
+  display: none;
+}
+
+.seat-lines {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+}
+
+.pay-info {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  margin: 0;
+
+  dt {
+    color: client-page.$text-light;
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+  }
+
+  .paid-in {
+    font-weight: 700;
+    color: client-page.$primary-blue;
+  }
+}
+
 .table-wrapper {
   overflow-x: auto;
 }

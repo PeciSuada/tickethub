@@ -1,0 +1,150 @@
+﻿@use '../client-page';
+
+.checkout-page {
+  @include client-page.page;
+}
+
+.back-link {
+  margin-bottom: 16px;
+}
+
+.page-title {
+  @include client-page.page-title;
+  margin-bottom: 24px;
+}
+
+.state-card {
+  @include client-page.state-card;
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.4fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.summary-card,
+.pay-card {
+  padding: 20px 24px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+}
+
+h3 {
+  margin: 16px 0 12px;
+  font-size: 1.05rem;
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.seat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+}
+
+.pay-form {
+  display: flex;
+  flex-direction: column;
+
+  h3:first-child {
+    margin-top: 0;
+  }
+}
+
+.promo-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  .promo-field {
+    flex: 1;
+  }
+
+  button {
+    margin-top: 8px;
+  }
+}
+
+.upper {
+  text-transform: uppercase;
+}
+
+.promo-error {
+  margin: 0 0 12px;
+  color: #d32f2f;
+}
+
+.promo-ok {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  color: #2e7d32;
+}
+
+.price-lines {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  margin: 8px 0 12px;
+
+  dt {
+    color: client-page.$text-light;
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+  }
+
+  .to-pay {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: client-page.$primary-blue;
+  }
+}
+
+.rate-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: client-page.$text-light;
+
+  mat-icon {
+    flex: 0 0 18px;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.pay-button {
+  margin-top: 16px;
+}

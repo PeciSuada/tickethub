@@ -14,6 +14,11 @@ public class PromoCodeConfiguration : IEntityTypeConfiguration<PromoCodeEntity>
             .IsRequired()
             .HasMaxLength(PromoCodeEntity.Constraints.CodeMaxLength);
 
+        // The UPDATE of a use contains "WHERE UsedCount = <value that was read>": a parallel use makes it fail (409), the limit cannot be exceeded.
+        builder
+            .Property(x => x.UsedCount)
+            .IsConcurrencyToken();
+
         // SQL Server returns DateTime with Kind "Unspecified"; the converter marks the value as UTC (the API sends "Z").
         builder
             .Property(x => x.ValidFromUtc)

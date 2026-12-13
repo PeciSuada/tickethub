@@ -50,7 +50,40 @@
       </dl>
     </mat-card>
 
-    <mat-card appearance="outlined" class="items-card">
+    @if (order.seats.length > 0) {
+      <mat-card appearance="outlined" class="seats-card">
+        <mat-card-header>
+          <mat-card-title>{{ order.eventTitle }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <ul class="seat-lines">
+            @for (seat of order.seats; track seat.id) {
+              <li>
+                <span>{{ seat.sectorName }} {{ seat.rowLabel }}{{ seat.number }}</span>
+                <span>{{ seat.price | number: '1.2-2' }} KM</span>
+              </li>
+            }
+          </ul>
+
+          <dl class="pay-info">
+            @if (order.promoDiscountPercent) {
+              <dt>{{ 'CHECKOUT.DISCOUNT' | translate }} ({{ order.promoDiscountPercent }} %)</dt>
+              <dd>-{{ order.promoDiscountAmount | number: '1.2-2' }} KM</dd>
+            }
+            <dt>{{ 'CHECKOUT.TOTAL_BASE' | translate }}</dt>
+            <dd>{{ order.totalAmount | number: '1.2-2' }} KM</dd>
+            @if (order.currency) {
+              <dt>{{ 'CHECKOUT.PAID_IN' | translate }}</dt>
+              <dd class="paid-in">{{ order.currencyAmount | number: '1.2-2' }} {{ order.currency }}</dd>
+              <dt>{{ 'CHECKOUT.RATE_USED' | translate }}</dt>
+              <dd>1 {{ order.currency }} = {{ order.exchangeRateToBase | number: '1.2-6' }} KM</dd>
+            }
+          </dl>
+        </mat-card-content>
+      </mat-card>
+    }
+
+    <mat-card appearance="outlined" class="items-card" [class.no-items]="order.items.length === 0">
       <mat-card-header>
         <mat-card-title>{{ 'ORDERS.DETAILS.ORDER_ITEMS' | translate }}</mat-card-title>
       </mat-card-header>
