@@ -83,6 +83,17 @@
       </mat-card>
     }
 
+    @if (tickets.length > 0) {
+      <section class="tickets">
+        <h2>{{ 'TICKETS.TITLE' | translate }}</h2>
+        <div class="ticket-list">
+          @for (ticket of tickets; track ticket.id) {
+            <app-ticket-card [ticket]="ticket" />
+          }
+        </div>
+      </section>
+    }
+
     <mat-card appearance="outlined" class="items-card" [class.no-items]="order.items.length === 0">
       <mat-card-header>
         <mat-card-title>{{ 'ORDERS.DETAILS.ORDER_ITEMS' | translate }}</mat-card-title>

@@ -31,6 +31,7 @@ public interface IAppDbContext
     DbSet<PromoCodeEntity> PromoCodes { get; }
     DbSet<OrderSeatEntity> OrderSeats { get; }
     DbSet<PaymentEntity> Payments { get; }
+    DbSet<TicketEntity> Tickets { get; }
 
     DbSet<AppSettingEntity> AppSettings { get; }
 

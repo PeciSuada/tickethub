@@ -77,6 +77,18 @@ public sealed class PayReservationCommandHandler(
 
         ctx.Orders.Add(order);
 
+        // one ticket per sold seat, with a random code (saved together with the order, so a paid order always has its tickets)
+        foreach (var orderSeat in order.Seats)
+        {
+            order.Tickets.Add(new TicketEntity
+            {
+                OrderSeat = orderSeat,
+                Code = TicketEntity.NewCode(),
+                Status = TicketStatus.Valid,
+                CreatedAtUtc = nowUtc
+            });
+        }
+
         // the reservation is finished; its seats are now held by the order (unique index of OrderSeats)
         reservation.Status = ReservationStatus.Completed;
         foreach (var seat in reservation.Seats)

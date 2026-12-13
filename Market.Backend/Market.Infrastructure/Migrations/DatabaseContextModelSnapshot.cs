@@ -1269,6 +1269,55 @@ namespace Market.Infrastructure.Migrations
                     b.ToTable("ReservationSeats", (string)null);
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Sales.TicketEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OrderSeatId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UsedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.HasIndex("OrderId");
+
+                    b.HasIndex("OrderSeatId")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.ToTable("Tickets", (string)null);
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Settings.AppSettingEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -1633,6 +1682,25 @@ namespace Market.Infrastructure.Migrations
                     b.Navigation("Seat");
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Sales.TicketEntity", b =>
+                {
+                    b.HasOne("Market.Domain.Entities.Sales.OrderEntity", "Order")
+                        .WithMany("Tickets")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Market.Domain.Entities.Sales.OrderSeatEntity", "OrderSeat")
+                        .WithMany()
+                        .HasForeignKey("OrderSeatId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Order");
+
+                    b.Navigation("OrderSeat");
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Catalog.ProductCategoryEntity", b =>
                 {
                     b.Navigation("Products");
@@ -1655,6 +1723,8 @@ namespace Market.Infrastructure.Migrations
                     b.Navigation("Payments");
 
                     b.Navigation("Seats");
+
+                    b.Navigation("Tickets");
                 });
 
             modelBuilder.Entity("Market.Domain.Entities.Sales.ReservationEntity", b =>
