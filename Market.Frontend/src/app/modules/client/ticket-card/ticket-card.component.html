@@ -29,6 +29,12 @@
       }
     </span>
 
+    @if (showOrderLink) {
+      <a class="order-link" [routerLink]="['/client/orders', ticket.orderId]">
+        {{ 'TICKETS.ORDER' | translate }} {{ ticket.orderReference }}
+      </a>
+    }
+
     <p class="code">{{ ticket.code }}</p>
   </div>
 

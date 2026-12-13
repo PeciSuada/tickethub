@@ -14,6 +14,9 @@ import { TicketDto, TicketStatus } from '../../../api-services/tickets/tickets-a
 export class TicketCardComponent implements OnChanges {
   @Input({ required: true }) ticket!: TicketDto;
 
+  /** false on the order details page (the link would point to the same page) */
+  @Input() showOrderLink = true;
+
   protected readonly TicketStatus = TicketStatus;
 
   /** the QR code as an image (data URL), empty until it is drawn */

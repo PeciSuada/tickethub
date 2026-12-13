@@ -1,0 +1,40 @@
+﻿@use '../client-page';
+
+.tickets-page {
+  @include client-page.page;
+}
+
+.page-title {
+  @include client-page.page-title;
+  margin-bottom: 16px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  .search-field {
+    flex: 1 1 260px;
+  }
+
+  .filter-field {
+    flex: 0 0 200px;
+  }
+}
+
+.state-card {
+  @include client-page.state-card;
+}
+
+.ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  &.loading {
+    opacity: 0.6;
+  }
+}

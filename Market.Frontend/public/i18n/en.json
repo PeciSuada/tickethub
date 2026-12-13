@@ -537,6 +537,13 @@
     "TITLE": "Tickets",
     "HINT": "Show the QR code at the entrance",
     "QR_ALT": "Ticket QR code",
+    "LINK": "My tickets",
+    "MY_TITLE": "My tickets",
+    "SEARCH": "Search by event",
+    "ORDER": "Order",
+    "EMPTY_TITLE": "You have no tickets",
+    "EMPTY_TEXT": "When you buy tickets, they appear here.",
+    "BROWSE": "Browse events",
     "STATUS": {
       "VALID": "Valid",
       "USED": "Used",
