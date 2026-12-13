@@ -3,6 +3,7 @@ using Market.Application.Modules.Sales.Reservations.Commands.Cancel;
 using Market.Application.Modules.Sales.Reservations.Commands.Create;
 using Market.Application.Modules.Sales.Reservations.Queries.GetActive;
 using Market.Application.Modules.Sales.Reservations.Queries.GetMine;
+using Market.Application.Modules.Sales.Reservations.Queries.GetQuote;
 
 namespace Market.API.Controllers;
 
@@ -38,6 +39,13 @@ public class ReservationsController(ISender sender) : ControllerBase
     public async Task<List<ReservationDetailsDto>> GetMine(CancellationToken ct)
     {
         return await sender.Send(new GetMyReservationsQuery(), ct);
+    }
+
+    // The total of the own active reservation in another currency, e.g. /Reservations/5/quote?currency=EUR.
+    [HttpGet("{id:int}/quote")]
+    public async Task<ReservationQuoteDto> GetQuote(int id, [FromQuery] string currency, CancellationToken ct)
+    {
+        return await sender.Send(new GetReservationQuoteQuery { Id = id, Currency = currency }, ct);
     }
 
     [HttpDelete("{id:int}")]

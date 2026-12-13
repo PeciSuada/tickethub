@@ -14,11 +14,13 @@ import { CurrencySelectorComponent } from './components/currency-selector/curren
 import { StoreHeaderComponent } from './components/store-header/store-header.component';
 import { MoneyPipe } from './pipes/money.pipe';
 import { ApiUrlPipe } from './pipes/api-url.pipe';
+import { ReservationQuoteComponent } from './components/reservation-quote/reservation-quote.component';
 
 
 
 @NgModule({
   declarations: [
+    ReservationQuoteComponent,
     FitPaginatorBarComponent,
     FitConfirmDialogComponent,
     FitLoadingBarComponent,
@@ -42,6 +44,7 @@ import { ApiUrlPipe } from './pipes/api-url.pipe';
     DialogHelperService
   ],
   exports:[
+    ReservationQuoteComponent,
     FitPaginatorBarComponent,
     CommonModule,
     ReactiveFormsModule,

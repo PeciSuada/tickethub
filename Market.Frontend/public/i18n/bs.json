@@ -471,6 +471,11 @@
       "EXPIRED": "Rezervacija je istekla, sjedi\u0161ta su oslobo\u0111ena."
     }
   },
+  "QUOTE": {
+    "TOTAL_IN": "Ukupno u valuti {{currency}}",
+    "RATE_NOTE": "Kurs: 1 {{currency}} = {{rate}} KM (va\u017ei od {{date}}). Iznos je informativan, obra\u010dun je u KM.",
+    "UNAVAILABLE": "Iznos u drugoj valuti trenutno nije dostupan."
+  },
   "SETTINGS": {
     "TITLE": "Postavke aplikacije",
     "SUBTITLE": "Vrijednosti koje koristi cijela aplikacija. Promjena va\u017ei odmah.",

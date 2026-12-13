@@ -1,0 +1,27 @@
+﻿@if (quote(); as q) {
+  <div class="quote">
+    <div class="quote-line">
+      <span>{{ 'QUOTE.TOTAL_IN' | translate: { currency: q.currency } }}</span>
+      <strong>{{ q.totalConverted | number: '1.2-2' }} {{ q.currency }}</strong>
+    </div>
+    <p class="quote-note">
+      <mat-icon>info</mat-icon>
+      <span>
+        {{
+          'QUOTE.RATE_NOTE'
+            | translate
+              : {
+                  currency: q.currency,
+                  rate: (q.currencyRateToBase | number: '1.2-6'),
+                  date: (q.rateDateUtc | date: 'dd.MM.yyyy' : 'UTC')
+                }
+        }}
+      </span>
+    </p>
+  </div>
+} @else if (failed()) {
+  <p class="quote-note">
+    <mat-icon>info</mat-icon>
+    <span>{{ 'QUOTE.UNAVAILABLE' | translate }}</span>
+  </p>
+}
