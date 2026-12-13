@@ -31,6 +31,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<PromoCodeEntity> PromoCodes => Set<PromoCodeEntity>();
     public DbSet<OrderSeatEntity> OrderSeats => Set<OrderSeatEntity>();
     public DbSet<PaymentEntity> Payments => Set<PaymentEntity>();
+    public DbSet<TicketEntity> Tickets => Set<TicketEntity>();
 
     public DbSet<AppSettingEntity> AppSettings => Set<AppSettingEntity>();
 

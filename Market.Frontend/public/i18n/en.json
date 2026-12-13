@@ -533,6 +533,16 @@
     "PAID_IN": "Paid",
     "RATE_USED": "Applied rate"
   },
+  "TICKETS": {
+    "TITLE": "Tickets",
+    "HINT": "Show the QR code at the entrance",
+    "QR_ALT": "Ticket QR code",
+    "STATUS": {
+      "VALID": "Valid",
+      "USED": "Used",
+      "CANCELLED": "Cancelled"
+    }
+  },
   "SETTINGS": {
     "TITLE": "Application settings",
     "SUBTITLE": "Values used by the whole application. A change applies at once.",

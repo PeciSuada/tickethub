@@ -103,6 +103,11 @@ public class OrderEntity : BaseEntity
     /// </summary>
     public List<PaymentEntity> Payments { get; set; } = [];
 
+    /// <summary>
+    /// Tickets of the order, one per sold seat.
+    /// </summary>
+    public List<TicketEntity> Tickets { get; set; } = [];
+
     ///// <summary>
     ///// Collection of order items.
     /////

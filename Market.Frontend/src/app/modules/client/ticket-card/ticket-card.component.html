@@ -1,0 +1,43 @@
+﻿<mat-card appearance="outlined" class="ticket" [class.inactive]="ticket.status !== TicketStatus.Valid">
+  <div class="ticket-info">
+    <h3>{{ ticket.eventTitle }}</h3>
+    <p class="when">
+      <mat-icon>event</mat-icon>
+      {{ ticket.eventStartsAtUtc | date: 'dd.MM.yyyy HH:mm' }}
+    </p>
+    <p class="seat">
+      <mat-icon>event_seat</mat-icon>
+      {{ ticket.sectorName }} {{ ticket.rowLabel }}{{ ticket.number }}
+    </p>
+
+    <span
+      class="status"
+      [class.valid]="ticket.status === TicketStatus.Valid"
+      [class.used]="ticket.status === TicketStatus.Used"
+      [class.cancelled]="ticket.status === TicketStatus.Cancelled"
+    >
+      @switch (ticket.status) {
+        @case (TicketStatus.Valid) {
+          {{ 'TICKETS.STATUS.VALID' | translate }}
+        }
+        @case (TicketStatus.Used) {
+          {{ 'TICKETS.STATUS.USED' | translate }}
+        }
+        @default {
+          {{ 'TICKETS.STATUS.CANCELLED' | translate }}
+        }
+      }
+    </span>
+
+    <p class="code">{{ ticket.code }}</p>
+  </div>
+
+  <div class="qr">
+    @if (qrDataUrl) {
+      <img [src]="qrDataUrl" [alt]="'TICKETS.QR_ALT' | translate" width="160" height="160" />
+    }
+    @if (ticket.status === TicketStatus.Valid) {
+      <small>{{ 'TICKETS.HINT' | translate }}</small>
+    }
+  </div>
+</mat-card>

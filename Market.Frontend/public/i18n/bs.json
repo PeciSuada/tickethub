@@ -533,6 +533,16 @@
     "PAID_IN": "Pla\u0107eno",
     "RATE_USED": "Primijenjeni kurs"
   },
+  "TICKETS": {
+    "TITLE": "Karte",
+    "HINT": "Poka\u017eite QR kod na ulazu",
+    "QR_ALT": "QR kod karte",
+    "STATUS": {
+      "VALID": "Va\u017ee\u0107a",
+      "USED": "Iskori\u0161tena",
+      "CANCELLED": "Otkazana"
+    }
+  },
   "SETTINGS": {
     "TITLE": "Postavke aplikacije",
     "SUBTITLE": "Vrijednosti koje koristi cijela aplikacija. Promjena va\u017ei odmah.",
