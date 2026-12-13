@@ -134,6 +134,11 @@
 
               <app-reservation-quote [reservationId]="reservation.id" />
 
+              <a mat-flat-button color="primary" class="reserve-button" [routerLink]="['/client/checkout', reservation.id]">
+                <mat-icon>payment</mat-icon>
+                {{ 'CHECKOUT.PAY_NOW' | translate }}
+              </a>
+
               <p class="hint">{{ 'RESERVATION.HINT' | translate }}</p>
 
               <button mat-stroked-button type="button" [disabled]="saving" (click)="cancelReservation()">

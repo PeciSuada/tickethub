@@ -29,6 +29,8 @@ public interface IAppDbContext
     DbSet<ReservationEntity> Reservations { get; }
     DbSet<ReservationSeatEntity> ReservationSeats { get; }
     DbSet<PromoCodeEntity> PromoCodes { get; }
+    DbSet<OrderSeatEntity> OrderSeats { get; }
+    DbSet<PaymentEntity> Payments { get; }
 
     DbSet<AppSettingEntity> AppSettings { get; }
 

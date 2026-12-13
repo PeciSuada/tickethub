@@ -56,6 +56,10 @@
           <app-reservation-quote [reservationId]="r.id" />
 
           <div class="item-actions">
+            <a mat-flat-button color="primary" [routerLink]="['/client/checkout', r.id]">
+              <mat-icon>payment</mat-icon>
+              {{ 'CHECKOUT.PAY_NOW' | translate }}
+            </a>
             <a mat-stroked-button [routerLink]="['/events', r.eventId]">
               <mat-icon>open_in_new</mat-icon>
               {{ 'CLIENT.RESERVATIONS.OPEN_EVENT' | translate }}

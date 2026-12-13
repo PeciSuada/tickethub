@@ -31,6 +31,26 @@ public sealed class GetOrderByIdQueryHandler(IAppDbContext ctx, IAppCurrentUser 
                 Status = x.Status,
                 TotalAmount = x.TotalAmount,
                 Note = x.Note,
+                EventTitle = x.Event != null ? x.Event.Title : null,
+                Currency = x.Currency,
+                CurrencyAmount = x.CurrencyAmount,
+                ExchangeRateToBase = x.ExchangeRateToBase,
+                PromoDiscountPercent = x.PromoDiscountPercent,
+                PromoDiscountAmount = x.PromoDiscountAmount,
+                Seats = x.Seats
+                    .OrderBy(s => s.Seat.Sector.Name)
+                    .ThenBy(s => s.Seat.RowLabel.Length)
+                    .ThenBy(s => s.Seat.RowLabel)
+                    .ThenBy(s => s.Seat.Number)
+                    .Select(s => new GetByIdOrderQueryDtoSeat
+                    {
+                        Id = s.Id,
+                        SectorName = s.Seat.Sector.Name,
+                        RowLabel = s.Seat.RowLabel,
+                        Number = s.Seat.Number,
+                        Price = s.Price
+                    })
+                    .ToList(),
                 //"x.Items" ili "ctx.OrderItems.Where(x => x.OrderId == x.Id)"
                 Items = x.Items.Select(i => new GetByIdOrderQueryDtoItem
                 {

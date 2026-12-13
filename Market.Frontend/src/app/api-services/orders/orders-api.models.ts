@@ -149,6 +149,18 @@ export interface GetByIdOrderQueryDtoItemProduct {
 /**
  * Order item in GetById response
  */
+/**
+ * Sold seat of a ticket order in GetById response
+ */
+export interface GetByIdOrderQueryDtoSeat {
+  id: number;
+  sectorName: string;
+  rowLabel: string;
+  number: number;
+  /** price in KM (before the promo discount) */
+  price: number;
+}
+
 export interface GetByIdOrderQueryDtoItem {
   id: number;
   product: GetByIdOrderQueryDtoItemProduct;
@@ -175,6 +187,15 @@ export interface GetOrderByIdQueryDto {
   totalAmount: number;
   note: string | null;
   items: GetByIdOrderQueryDtoItem[];
+  /** ticket orders: the event, the sold seats and what was paid (null/empty for product orders) */
+  eventTitle: string | null;
+  currency: string | null;
+  currencyAmount: number | null;
+  /** how many KM one unit of the currency was worth at the payment */
+  exchangeRateToBase: number | null;
+  promoDiscountPercent: number | null;
+  promoDiscountAmount: number | null;
+  seats: GetByIdOrderQueryDtoSeat[];
 }
 
 /**

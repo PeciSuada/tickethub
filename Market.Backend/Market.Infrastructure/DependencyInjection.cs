@@ -58,6 +58,9 @@ public static class DependencyInjection
         // Currency conversion (reads rates from the database)
         services.AddScoped<ICurrencyConverter, CurrencyConverter>();
 
+        // Payment provider (fake for the project)
+        services.AddSingleton<IPaymentGateway, Market.Infrastructure.Payments.FakePaymentGateway>();
+
         // Uploaded files (product images) in wwwroot/uploads
         services.AddSingleton<IFileStorage, LocalFileStorage>();
 

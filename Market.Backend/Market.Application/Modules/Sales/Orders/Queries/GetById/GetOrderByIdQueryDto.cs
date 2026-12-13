@@ -14,6 +14,15 @@ public sealed class GetOrderByIdQueryDto
     public required string? Note { get; set; }
     public required List<GetByIdOrderQueryDtoItem> Items { get; set; }
 
+    /// <summary>Ticket orders: the event, the sold seats and what was paid. Empty/null for product orders.</summary>
+    public string? EventTitle { get; set; }
+    public string? Currency { get; set; }
+    public decimal? CurrencyAmount { get; set; }
+    public decimal? ExchangeRateToBase { get; set; }
+    public int? PromoDiscountPercent { get; set; }
+    public decimal? PromoDiscountAmount { get; set; }
+    public List<GetByIdOrderQueryDtoSeat> Seats { get; set; } = [];
+
 }
 public sealed class GetByIdOrderQueryDtoUser
 {
@@ -34,6 +43,15 @@ public class GetByIdOrderQueryDtoItem
     public required decimal? DiscountPercent { get; set; }
     public required decimal Total { get; set; }
 
+}
+
+public class GetByIdOrderQueryDtoSeat
+{
+    public required int Id { get; set; }
+    public required string SectorName { get; set; }
+    public required string RowLabel { get; set; }
+    public required int Number { get; set; }
+    public required decimal Price { get; set; }
 }
 
 public class GetByIdOrderQueryDtoItemProduct
