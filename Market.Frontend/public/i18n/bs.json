@@ -537,6 +537,13 @@
     "TITLE": "Karte",
     "HINT": "Poka\u017eite QR kod na ulazu",
     "QR_ALT": "QR kod karte",
+    "LINK": "Moje karte",
+    "MY_TITLE": "Moje karte",
+    "SEARCH": "Pretraga po doga\u0111aju",
+    "ORDER": "Narud\u017eba",
+    "EMPTY_TITLE": "Nemate karata",
+    "EMPTY_TEXT": "Kad kupite karte, pojavit \u0107e se ovdje.",
+    "BROWSE": "Pregledaj doga\u0111aje",
     "STATUS": {
       "VALID": "Va\u017ee\u0107a",
       "USED": "Iskori\u0161tena",

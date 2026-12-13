@@ -1,0 +1,54 @@
+﻿<div class="tickets-page">
+  <h1 class="page-title">
+    <mat-icon>confirmation_number</mat-icon>
+    {{ 'TICKETS.MY_TITLE' | translate }}
+  </h1>
+
+  <div class="toolbar">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+      <mat-label>{{ 'TICKETS.SEARCH' | translate }}</mat-label>
+      <input matInput type="search" [formControl]="searchControl" autocomplete="off" />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+      <mat-label>{{ 'COMMON.STATUS' | translate }}</mat-label>
+      <mat-select [formControl]="statusControl">
+        <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+        <mat-option [value]="TicketStatus.Valid">{{ 'TICKETS.STATUS.VALID' | translate }}</mat-option>
+        <mat-option [value]="TicketStatus.Used">{{ 'TICKETS.STATUS.USED' | translate }}</mat-option>
+        <mat-option [value]="TicketStatus.Cancelled">{{ 'TICKETS.STATUS.CANCELLED' | translate }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (errorMessage) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-icon class="state-icon error">error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <button mat-stroked-button color="primary" type="button" (click)="loadPagedData()">
+        <mat-icon>refresh</mat-icon>
+        {{ 'COMMON.RETRY' | translate }}
+      </button>
+    </mat-card>
+  } @else if (isLoading && items.length === 0) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-spinner diameter="48"></mat-spinner>
+    </mat-card>
+  } @else if (items.length === 0) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-icon class="state-icon">confirmation_number</mat-icon>
+      <h2>{{ 'TICKETS.EMPTY_TITLE' | translate }}</h2>
+      <p>{{ 'TICKETS.EMPTY_TEXT' | translate }}</p>
+      <a mat-flat-button color="primary" routerLink="/events">{{ 'TICKETS.BROWSE' | translate }}</a>
+    </mat-card>
+  } @else {
+    <div class="ticket-list" [class.loading]="isLoading">
+      @for (ticket of items; track ticket.id) {
+        <app-ticket-card [ticket]="ticket" />
+      }
+    </div>
+
+    <app-fit-paginator-bar [vm]="this" />
+  }
+</div>

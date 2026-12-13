@@ -5,6 +5,7 @@ import { ClientHomeComponent } from './client-home/client-home.component';
 import { ClientOrdersComponent } from './client-orders/client-orders.component';
 import { ClientReservationsComponent } from './client-reservations/client-reservations.component';
 import { PromoCodesComponent } from './promo-codes/promo-codes.component';
+import { MyTicketsComponent } from './my-tickets/my-tickets.component';
 import { CheckoutComponent } from './checkout/checkout.component';
 import { ClientOrderDetailsComponent } from './client-order-details/client-order-details.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
@@ -20,6 +21,7 @@ const routes: Routes = [
     path: '',
     component: ClientLayoutComponent,
     children: [
+      { path: 'tickets', component: MyTicketsComponent },
       { path: 'checkout/:reservationId', component: CheckoutComponent },
       // promo codes: admin and organizer (no role guard here, the backend enforces the AdminOrOrganizer policy and the owner)
       { path: 'promo-codes', component: PromoCodesComponent },

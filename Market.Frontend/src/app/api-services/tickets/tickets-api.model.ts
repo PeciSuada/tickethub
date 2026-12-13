@@ -1,4 +1,7 @@
-﻿/**
+﻿import { BasePagedQuery } from '../../core/models/paging/base-paged-query';
+import { PageResult } from '../../core/models/paging/page-result';
+
+/**
  * State of a ticket. Corresponds to: TicketStatus.cs
  */
 export enum TicketStatus {
@@ -27,3 +30,16 @@ export interface TicketDto {
   rowLabel: string;
   number: number;
 }
+
+/**
+ * Query parameters for GET /Tickets/mine
+ * Corresponds to: ListMyTicketsQuery.cs
+ */
+export class ListMyTicketsRequest extends BasePagedQuery {
+  /** search by event title */
+  search?: string | null;
+  /** only tickets with this status, null = all */
+  status?: TicketStatus | null;
+}
+
+export type ListMyTicketsResponse = PageResult<TicketDto>;
