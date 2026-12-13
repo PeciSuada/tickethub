@@ -1,0 +1,212 @@
+﻿<div class="promo-page">
+  <div class="page-header">
+    <h1 class="page-title">
+      <mat-icon>sell</mat-icon>
+      {{ 'PROMO_CODES.TITLE' | translate }}
+    </h1>
+  </div>
+  <p class="subtitle">{{ 'PROMO_CODES.SUBTITLE' | translate }}</p>
+
+  <!-- Add / edit form -->
+  <mat-card class="form-card">
+    <h2>{{ (editingId !== null ? 'PROMO_CODES.EDIT_TITLE' : 'PROMO_CODES.ADD_TITLE') | translate }}</h2>
+
+    @if (formError) {
+      <div class="error-banner" role="alert">
+        <mat-icon>error</mat-icon>
+        <span>{{ formError }}</span>
+      </div>
+    }
+
+    <form [formGroup]="form" #formDirective="ngForm" (ngSubmit)="save(formDirective)" class="promo-form">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'PROMO_CODES.CODE' | translate }}</mat-label>
+        <input matInput formControlName="code" [maxlength]="codeMaxLength" class="code-input" autocomplete="off" />
+        <mat-hint>{{ 'PROMO_CODES.CODE_HINT' | translate }}</mat-hint>
+        <mat-error><app-fit-field-error [control]="form.controls.code" /></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'PROMO_CODES.DISCOUNT' | translate }}</mat-label>
+        <input matInput type="number" formControlName="discountPercent" min="1" max="100" step="1" />
+        <span matTextSuffix>&nbsp;%</span>
+        <mat-error><app-fit-field-error [control]="form.controls.discountPercent" /></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'PROMO_CODES.VALID_FROM' | translate }}</mat-label>
+        <input matInput [matDatepicker]="fromPicker" formControlName="validFromUtc" />
+        <mat-datepicker-toggle matIconSuffix [for]="fromPicker"></mat-datepicker-toggle>
+        <mat-datepicker #fromPicker></mat-datepicker>
+        <mat-hint>{{ 'PROMO_CODES.DATE_OPTIONAL' | translate }}</mat-hint>
+        <mat-error><app-fit-field-error [control]="form.controls.validFromUtc" /></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'PROMO_CODES.VALID_TO' | translate }}</mat-label>
+        <input matInput [matDatepicker]="toPicker" formControlName="validToUtc" [errorStateMatcher]="periodMatcher" />
+        <mat-datepicker-toggle matIconSuffix [for]="toPicker"></mat-datepicker-toggle>
+        <mat-datepicker #toPicker></mat-datepicker>
+        <mat-hint>{{ 'PROMO_CODES.VALID_TO_HINT' | translate }}</mat-hint>
+        <mat-error>
+          @if (form.controls.validToUtc.invalid) {
+            <app-fit-field-error [control]="form.controls.validToUtc" />
+          } @else if (form.hasError('dateRange')) {
+            {{ 'VALIDATION.DATE_RANGE' | translate }}
+          }
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'PROMO_CODES.MAX_USES' | translate }}</mat-label>
+        <input matInput type="number" formControlName="maxUses" min="1" step="1" />
+        <mat-hint>{{ 'PROMO_CODES.MAX_USES_HINT' | translate }}</mat-hint>
+        <mat-error><app-fit-field-error [control]="form.controls.maxUses" /></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'PROMO_CODES.EVENT' | translate }}</mat-label>
+        <mat-select formControlName="eventId">
+          <mat-option [value]="null">{{ 'PROMO_CODES.ALL_EVENTS' | translate }}</mat-option>
+          @for (e of events; track e.id) {
+            <mat-option [value]="e.id">{{ e.title }}</mat-option>
+          }
+        </mat-select>
+        <mat-error><app-fit-field-error [control]="form.controls.eventId" /></mat-error>
+      </mat-form-field>
+
+      <div class="checkbox-cell">
+        <mat-checkbox formControlName="isActive">{{ 'PROMO_CODES.IS_ACTIVE' | translate }}</mat-checkbox>
+      </div>
+
+      <div class="form-actions">
+        @if (editingId !== null) {
+          <button mat-stroked-button type="button" (click)="cancelEdit(formDirective)">
+            <mat-icon>close</mat-icon>
+            {{ 'COMMON.CANCEL' | translate }}
+          </button>
+        }
+        <button mat-raised-button color="primary" type="submit" [disabled]="isSaving">
+          @if (isSaving) {
+            <mat-spinner diameter="18"></mat-spinner>
+          } @else {
+            <mat-icon>save</mat-icon>
+          }
+          {{ 'COMMON.SAVE' | translate }}
+        </button>
+      </div>
+    </form>
+  </mat-card>
+
+  <!-- List -->
+  <mat-card class="table-card">
+    <div class="table-toolbar">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+        <mat-label>{{ 'PROMO_CODES.SEARCH' | translate }}</mat-label>
+        <input matInput type="search" [formControl]="searchControl" autocomplete="off" />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+        <mat-label>{{ 'COMMON.STATUS' | translate }}</mat-label>
+        <mat-select [formControl]="activeControl">
+          <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+          <mat-option [value]="true">{{ 'PROMO_CODES.ACTIVE' | translate }}</mat-option>
+          <mat-option [value]="false">{{ 'PROMO_CODES.INACTIVE' | translate }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    @if (errorMessage) {
+      <div class="state-card">
+        <p>{{ errorMessage }}</p>
+        <button mat-stroked-button color="primary" type="button" (click)="loadPagedData()">
+          <mat-icon>refresh</mat-icon>
+          {{ 'COMMON.RETRY' | translate }}
+        </button>
+      </div>
+    } @else {
+      <div class="table-scroll">
+        <table mat-table [dataSource]="items" [class.loading]="isLoading">
+          <ng-container matColumnDef="code">
+            <th mat-header-cell *matHeaderCellDef>{{ 'PROMO_CODES.CODE' | translate }}</th>
+            <td mat-cell *matCellDef="let promo" class="code">{{ promo.code }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="discountPercent">
+            <th mat-header-cell *matHeaderCellDef>{{ 'PROMO_CODES.DISCOUNT' | translate }}</th>
+            <td mat-cell *matCellDef="let promo">{{ promo.discountPercent }} %</td>
+          </ng-container>
+
+          <!-- calendar days are UTC midnight (core/forms/utc-date.ts) -> shown in the UTC zone -->
+          <ng-container matColumnDef="period">
+            <th mat-header-cell *matHeaderCellDef>{{ 'PROMO_CODES.PERIOD' | translate }}</th>
+            <td mat-cell *matCellDef="let promo">
+              {{ promo.validFromUtc ? (promo.validFromUtc | date: 'dd.MM.yyyy' : 'UTC') : '...' }}
+              &ndash;
+              {{ promo.validToUtc ? (promo.validToUtc | date: 'dd.MM.yyyy' : 'UTC') : '...' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="uses">
+            <th mat-header-cell *matHeaderCellDef>{{ 'PROMO_CODES.USES' | translate }}</th>
+            <td mat-cell *matCellDef="let promo">
+              {{ promo.usedCount }} / {{ promo.maxUses ?? ('PROMO_CODES.UNLIMITED' | translate) }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="event">
+            <th mat-header-cell *matHeaderCellDef>{{ 'PROMO_CODES.EVENT' | translate }}</th>
+            <td mat-cell *matCellDef="let promo">
+              {{ promo.eventTitle ?? ('PROMO_CODES.ALL_EVENTS' | translate) }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="isActive">
+            <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.STATUS' | translate }}</th>
+            <td mat-cell *matCellDef="let promo">
+              <mat-icon [class.icon-active]="promo.isActive" [class.icon-inactive]="!promo.isActive">
+                {{ promo.isActive ? 'check_circle' : 'cancel' }}
+              </mat-icon>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</th>
+            <td mat-cell *matCellDef="let promo">
+              <button
+                mat-icon-button
+                color="primary"
+                type="button"
+                (click)="startEdit(promo)"
+                [matTooltip]="'COMMON.EDIT' | translate"
+              >
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                color="warn"
+                type="button"
+                (click)="onDelete(promo)"
+                [matTooltip]="'COMMON.DELETE' | translate"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+              {{ (isLoading ? 'COMMON.LOADING' : 'PROMO_CODES.NO_DATA') | translate }}
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <app-fit-paginator-bar [vm]="this" />
+    }
+  </mat-card>
+</div>

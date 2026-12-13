@@ -209,6 +209,7 @@
       "MY_PROFILE": "Moj profil",
       "LOGOUT": "Odjava",
       "PROMOTIONS": "Promocije",
+      "PROMO_CODES": "Promo kodovi",
       "EXCHANGE_RATES": "Kursna lista"
     }
   },
@@ -475,6 +476,34 @@
     "TOTAL_IN": "Ukupno u valuti {{currency}}",
     "RATE_NOTE": "Kurs: 1 {{currency}} = {{rate}} KM (va\u017ei od {{date}}). Iznos je informativan, obra\u010dun je u KM.",
     "UNAVAILABLE": "Iznos u drugoj valuti trenutno nije dostupan."
+  },
+  "PROMO_CODES": {
+    "LINK": "Promo kodovi",
+    "TITLE": "Promo kodovi",
+    "SUBTITLE": "Kod daje procenat popusta na narud\u017ebu. Pravila (datumi, broj upotreba, doga\u0111aj) provjeravaju se kad kupac upotrijebi kod.",
+    "ADD_TITLE": "Novi promo kod",
+    "EDIT_TITLE": "Izmjena promo koda",
+    "CODE": "Kod",
+    "CODE_HINT": "3 do 30 znakova: slova, brojevi, - i _",
+    "DISCOUNT": "Popust",
+    "VALID_FROM": "Va\u017ei od",
+    "VALID_TO": "Va\u017ei do",
+    "VALID_TO_HINT": "Zadnji dan va\u017eenja (uklju\u010den)",
+    "DATE_OPTIONAL": "Nije obavezno",
+    "MAX_USES": "Najve\u0107i broj upotreba",
+    "MAX_USES_HINT": "Prazno = neograni\u010deno",
+    "USES": "Upotrijebljen",
+    "UNLIMITED": "neograni\u010deno",
+    "EVENT": "Doga\u0111aj",
+    "ALL_EVENTS": "Svi doga\u0111aji",
+    "IS_ACTIVE": "Aktivan",
+    "SEARCH": "Pretraga po kodu",
+    "ACTIVE": "Aktivni",
+    "INACTIVE": "Neaktivni",
+    "PERIOD": "Period",
+    "NO_DATA": "Nema promo kodova.",
+    "SAVED": "Promo kod je sa\u010duvan.",
+    "DELETED": "Promo kod je obrisan."
   },
   "SETTINGS": {
     "TITLE": "Postavke aplikacije",
