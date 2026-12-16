@@ -32,6 +32,14 @@ public sealed class GetOrderByIdQueryHandler(IAppDbContext ctx, IAppCurrentUser 
                 TotalAmount = x.TotalAmount,
                 Note = x.Note,
                 EventTitle = x.Event != null ? x.Event.Title : null,
+                RefundedAmount = x.Payments
+                    .Where(p => p.Status == Market.Domain.Entities.Sales.PaymentStatus.Refunded)
+                    .Select(p => p.RefundedAmount)
+                    .FirstOrDefault(),
+                RefundedAtUtc = x.Payments
+                    .Where(p => p.Status == Market.Domain.Entities.Sales.PaymentStatus.Refunded)
+                    .Select(p => p.RefundedAtUtc)
+                    .FirstOrDefault(),
                 Currency = x.Currency,
                 CurrencyAmount = x.CurrencyAmount,
                 ExchangeRateToBase = x.ExchangeRateToBase,

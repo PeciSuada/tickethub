@@ -16,6 +16,8 @@ public sealed class GetOrderByIdQueryDto
 
     /// <summary>Ticket orders: the event, the sold seats and what was paid. Empty/null for product orders.</summary>
     public string? EventTitle { get; set; }
+    public decimal? RefundedAmount { get; set; }
+    public DateTime? RefundedAtUtc { get; set; }
     public string? Currency { get; set; }
     public decimal? CurrencyAmount { get; set; }
     public decimal? ExchangeRateToBase { get; set; }

@@ -189,6 +189,9 @@ export interface GetOrderByIdQueryDto {
   items: GetByIdOrderQueryDtoItem[];
   /** ticket orders: the event, the sold seats and what was paid (null/empty for product orders) */
   eventTitle: string | null;
+  /** what was refunded (cancelled ticket order), in the currency of the payment */
+  refundedAmount: number | null;
+  refundedAtUtc: string | null;
   currency: string | null;
   currencyAmount: number | null;
   /** how many KM one unit of the currency was worth at the payment */

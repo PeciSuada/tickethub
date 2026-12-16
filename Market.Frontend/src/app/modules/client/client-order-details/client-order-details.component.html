@@ -83,6 +83,29 @@
       </mat-card>
     }
 
+    @if (order.refundedAmount) {
+      <p class="refund-info">
+        <mat-icon>undo</mat-icon>
+        {{
+          'REFUND.INFO'
+            | translate
+              : {
+                  amount: (order.refundedAmount | number: '1.2-2') + ' ' + order.currency,
+                  date: (order.refundedAtUtc | date: 'dd.MM.yyyy HH:mm')
+                }
+        }}
+      </p>
+    }
+
+    @if (canCancel()) {
+      <div class="cancel-box">
+        <button mat-stroked-button color="warn" type="button" [disabled]="isCancelling" (click)="cancelOrder()">
+          <mat-icon>undo</mat-icon>
+          {{ 'REFUND.BUTTON' | translate }}
+        </button>
+      </div>
+    }
+
     @if (tickets.length > 0) {
       <section class="tickets">
         <h2>{{ 'TICKETS.TITLE' | translate }}</h2>
