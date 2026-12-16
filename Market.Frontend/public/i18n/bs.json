@@ -550,6 +550,13 @@
       "CANCELLED": "Otkazana"
     }
   },
+  "REFUND": {
+    "BUTTON": "Otka\u017ei narud\u017ebu i vrati novac",
+    "CONFIRM_TITLE": "Otkazivanje narud\u017ebe",
+    "CONFIRM_TEXT": "Narud\u017eba \u0107e biti otkazana, karte poni\u0161tene, a novac vra\u0107en u valuti pla\u0107anja ({{amount}}). Nastaviti?",
+    "DONE": "Narud\u017eba je otkazana, novac je vra\u0107en.",
+    "INFO": "Vra\u0107eno: {{amount}} ({{date}})"
+  },
   "SETTINGS": {
     "TITLE": "Postavke aplikacije",
     "SUBTITLE": "Vrijednosti koje koristi cijela aplikacija. Promjena va\u017ei odmah.",

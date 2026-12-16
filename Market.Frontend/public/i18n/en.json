@@ -550,6 +550,13 @@
       "CANCELLED": "Cancelled"
     }
   },
+  "REFUND": {
+    "BUTTON": "Cancel the order and get a refund",
+    "CONFIRM_TITLE": "Cancel the order",
+    "CONFIRM_TEXT": "The order will be cancelled, the tickets will stop working and the money will be returned in the currency of the payment ({{amount}}). Continue?",
+    "DONE": "The order was cancelled and the money was returned.",
+    "INFO": "Refunded: {{amount}} ({{date}})"
+  },
   "SETTINGS": {
     "TITLE": "Application settings",
     "SUBTITLE": "Values used by the whole application. A change applies at once.",
