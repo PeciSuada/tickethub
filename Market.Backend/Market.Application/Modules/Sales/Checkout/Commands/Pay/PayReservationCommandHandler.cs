@@ -23,6 +23,15 @@ public sealed class PayReservationCommandHandler(
 
         string reference = $"ORD-{nowUtc.ToString("yyyyMMdd", CultureInfo.InvariantCulture)}-{Guid.NewGuid().ToString("N")[..8].ToUpperInvariant()}";
 
+        // The exchange rate can change while the buyer fills in the card: the amount he saw must still be the amount at the
+        // current rate, otherwise nothing is charged and he sees the new amount first.
+        if (request.ExpectedAmount is { } expected && expected != pricing.Amount)
+        {
+            throw new MarketBusinessRuleException(
+                "payment.rate_changed",
+                $"Kurs se promijenio. Novi iznos je {pricing.Amount.ToString("0.00", CultureInfo.InvariantCulture)} {pricing.Currency}. Provjerite iznos i poku\u0161ajte ponovo.");
+        }
+
         // 3) Charge the card. A declined card stops here: nothing is saved and the reservation stays active (the buyer can retry).
         var charge = await gateway.ChargeAsync(
             new PaymentGatewayCharge(pricing.Amount, pricing.Currency, reference, request.CardNumber), ct);

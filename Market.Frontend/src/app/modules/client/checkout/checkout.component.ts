@@ -140,7 +140,8 @@ export class CheckoutComponent implements OnInit {
         currency: value.currency || null,
         promoCode: this.appliedPromo,
         cardNumber: value.cardNumber,
-        cardHolder: value.cardHolder.trim()
+        cardHolder: value.cardHolder.trim(),
+        expectedAmount: this.preview?.amount ?? null
       })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({

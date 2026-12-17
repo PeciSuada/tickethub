@@ -36,6 +36,8 @@ export interface PayReservationCommand {
   /** only passed to the payment provider, never stored */
   cardNumber: string;
   cardHolder: string;
+  /** the amount shown on the screen; the server refuses the payment if the rate changed and the amount is different */
+  expectedAmount?: number | null;
 }
 
 /**

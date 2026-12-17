@@ -19,6 +19,10 @@ public sealed class PayReservationCommandValidator : AbstractValidator<PayReserv
             .NotEmpty().WithMessage("Broj kartice je obavezan.")
             .Must(IsValidCardNumber).WithMessage("Broj kartice nije ispravan.");
 
+        RuleFor(x => x.ExpectedAmount)
+            .GreaterThan(0m).When(x => x.ExpectedAmount is not null)
+            .WithMessage("O\u010dekivani iznos mora biti ve\u0107i od nule.");
+
         RuleFor(x => x.CardHolder)
             .NotEmpty().WithMessage("Ime na kartici je obavezno.")
             .MaximumLength(100).WithMessage("Ime na kartici je predugo.");
