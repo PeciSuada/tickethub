@@ -580,6 +580,37 @@
       "UNKNOWN": "Unknown ticket"
     }
   },
+  "DASHBOARD": {
+    "LINK": "Dashboard",
+    "TITLE": "Dashboard",
+    "HINT_ADMIN": "Sales, occupancy and revenue per event for all organizers.",
+    "HINT_ORGANIZER": "Sales, occupancy and revenue per event for your events.",
+    "EMPTY": "There are no events to show.",
+    "NOTE": "Revenue is in KM and does not include cancelled orders (they are counted as refunded). At most the 200 newest events are shown.",
+    "CARDS": {
+      "EVENTS": "Events",
+      "SOLD": "Tickets sold",
+      "OF_CAPACITY": "of {{capacity}} seats",
+      "OCCUPANCY": "Occupancy",
+      "ENTERED": "Entered (scanned)",
+      "REVENUE": "Revenue",
+      "REFUNDED": "Refunded"
+    },
+    "COLUMNS": {
+      "EVENT": "Event",
+      "STATUS": "Status",
+      "SOLD": "Sold",
+      "OCCUPANCY": "Occupancy",
+      "ENTERED": "Entered",
+      "REVENUE": "Revenue",
+      "REFUNDED": "Refunded"
+    },
+    "STATUS": {
+      "DRAFT": "Draft",
+      "PUBLISHED": "Published",
+      "CANCELLED": "Cancelled"
+    }
+  },
   "SETTINGS": {
     "TITLE": "Application settings",
     "SUBTITLE": "Values used by the whole application. A change applies at once.",

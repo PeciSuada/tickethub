@@ -1,0 +1,103 @@
+﻿<div class="dashboard-page">
+  <h1 class="page-title">
+    <mat-icon>insights</mat-icon>
+    {{ 'DASHBOARD.TITLE' | translate }}
+  </h1>
+  <p class="hint">{{ (isAdmin() ? 'DASHBOARD.HINT_ADMIN' : 'DASHBOARD.HINT_ORGANIZER') | translate }}</p>
+
+  @if (errorMessage) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-icon class="state-icon error">error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <button mat-stroked-button color="primary" type="button" (click)="load()">
+        <mat-icon>refresh</mat-icon>
+        {{ 'COMMON.RETRY' | translate }}
+      </button>
+    </mat-card>
+  } @else if (loading) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-spinner diameter="48"></mat-spinner>
+    </mat-card>
+  } @else if (data) {
+    <div class="cards">
+      <mat-card appearance="outlined" class="stat">
+        <div class="stat-label">{{ 'DASHBOARD.CARDS.EVENTS' | translate }}</div>
+        <div class="stat-value">{{ data.totals.eventCount }}</div>
+      </mat-card>
+      <mat-card appearance="outlined" class="stat">
+        <div class="stat-label">{{ 'DASHBOARD.CARDS.SOLD' | translate }}</div>
+        <div class="stat-value">{{ data.totals.ticketsSold }}</div>
+        <div class="stat-note">{{ 'DASHBOARD.CARDS.OF_CAPACITY' | translate: { capacity: data.totals.capacity } }}</div>
+      </mat-card>
+      <mat-card appearance="outlined" class="stat">
+        <div class="stat-label">{{ 'DASHBOARD.CARDS.OCCUPANCY' | translate }}</div>
+        <div class="stat-value">{{ data.totals.occupancyPercent | number: '1.1-1' }} %</div>
+      </mat-card>
+      <mat-card appearance="outlined" class="stat">
+        <div class="stat-label">{{ 'DASHBOARD.CARDS.ENTERED' | translate }}</div>
+        <div class="stat-value">{{ data.totals.ticketsUsed }}</div>
+      </mat-card>
+      <mat-card appearance="outlined" class="stat">
+        <div class="stat-label">{{ 'DASHBOARD.CARDS.REVENUE' | translate }}</div>
+        <div class="stat-value">{{ data.totals.revenueBase | number: '1.2-2' }} KM</div>
+        @if (data.totals.refundedBase > 0) {
+          <div class="stat-note">{{ 'DASHBOARD.CARDS.REFUNDED' | translate }}: {{ data.totals.refundedBase | number: '1.2-2' }} KM</div>
+        }
+      </mat-card>
+    </div>
+
+    @if (data.events.length === 0) {
+      <mat-card class="state-card" appearance="outlined">
+        <mat-icon class="state-icon">event_busy</mat-icon>
+        <p>{{ 'DASHBOARD.EMPTY' | translate }}</p>
+      </mat-card>
+    } @else {
+      <mat-card appearance="outlined" class="table-card">
+        <table class="events-table">
+          <thead>
+            <tr>
+              <th>{{ 'DASHBOARD.COLUMNS.EVENT' | translate }}</th>
+              <th>{{ 'DASHBOARD.COLUMNS.STATUS' | translate }}</th>
+              <th class="num">{{ 'DASHBOARD.COLUMNS.SOLD' | translate }}</th>
+              <th>{{ 'DASHBOARD.COLUMNS.OCCUPANCY' | translate }}</th>
+              <th class="num">{{ 'DASHBOARD.COLUMNS.ENTERED' | translate }}</th>
+              <th class="num">{{ 'DASHBOARD.COLUMNS.REVENUE' | translate }}</th>
+              <th class="num">{{ 'DASHBOARD.COLUMNS.REFUNDED' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of data.events; track row.eventId) {
+              <tr>
+                <td>
+                  <div class="event-title">{{ row.title }}</div>
+                  <div class="event-sub">
+                    {{ row.startsAtUtc | date: 'dd.MM.yyyy HH:mm' }}, {{ row.venueName }}
+                    @if (isAdmin()) {
+                      <span> | {{ row.organizerName }}</span>
+                    }
+                  </div>
+                </td>
+                <td>
+                  @switch (row.status) {
+                    @case (DashboardEventStatus.Published) { {{ 'DASHBOARD.STATUS.PUBLISHED' | translate }} }
+                    @case (DashboardEventStatus.Cancelled) { {{ 'DASHBOARD.STATUS.CANCELLED' | translate }} }
+                    @default { {{ 'DASHBOARD.STATUS.DRAFT' | translate }} }
+                  }
+                </td>
+                <td class="num">{{ row.ticketsSold }} / {{ row.capacity }}</td>
+                <td class="occupancy">
+                  <div class="bar"><div class="bar-fill" [style.width.%]="row.occupancyPercent"></div></div>
+                  <span>{{ row.occupancyPercent | number: '1.1-1' }} %</span>
+                </td>
+                <td class="num">{{ row.ticketsUsed }}</td>
+                <td class="num">{{ row.revenueBase | number: '1.2-2' }} KM</td>
+                <td class="num">{{ row.refundedBase | number: '1.2-2' }} KM</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </mat-card>
+      <p class="hint">{{ 'DASHBOARD.NOTE' | translate }}</p>
+    }
+  }
+</div>

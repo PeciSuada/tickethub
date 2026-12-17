@@ -18,7 +18,11 @@
       </a>
     }
     @if (currentUser.isOrganizer()) {
-      <!-- Only organizers see this link (the backend also enforces the Organizer policy) -->
+      <!-- Only organizers see these links (the backend also enforces the Organizer policy) -->
+      <a mat-stroked-button routerLink="/client/dashboard" style="margin-bottom: 16px; margin-right: 8px">
+        <mat-icon>insights</mat-icon>
+        {{ 'DASHBOARD.LINK' | translate }}
+      </a>
       <a mat-stroked-button routerLink="/client/organizer-profile" style="margin-bottom: 16px">
         <mat-icon>business</mat-icon>
         {{ 'ORGANIZER_PROFILE.LINK' | translate }}
