@@ -611,6 +611,36 @@
       "CANCELLED": "Otkazan"
     }
   },
+  "SALES_REPORT": {
+    "LINK": "Izvje\u0161taj prodaje",
+    "TITLE": "Izvje\u0161taj prodaje",
+    "HINT_ADMIN": "Prodaja po doga\u0111aju za odabrani period (datum pla\u0107anja), za sve organizatore.",
+    "HINT_ORGANIZER": "Prodaja po doga\u0111aju za odabrani period (datum pla\u0107anja), za va\u0161e doga\u0111aje.",
+    "SEARCH": "Pretraga po nazivu doga\u0111aja",
+    "FROM": "Od",
+    "TO": "Do",
+    "CLEAR": "O\u010disti filtere",
+    "EXPORT": "Izvezi CSV",
+    "EMPTY": "Nema prodaje za odabrani filter.",
+    "NOTE": "Iznosi su u KM (sa\u010duvani iznosi pla\u0107anja). Bruto su sve uplate, neto su uplate koje nisu vra\u0107ene.",
+    "TOTALS": {
+      "ORDERS": "Narud\u017ebe",
+      "TICKETS": "Karte (bez vra\u0107enih)",
+      "OF_SOLD": "od {{sold}} prodanih",
+      "GROSS": "Bruto",
+      "REFUNDED": "Vra\u0107eno",
+      "NET": "Neto"
+    },
+    "COLUMNS": {
+      "EVENT": "Doga\u0111aj",
+      "ORDERS": "Narud\u017ebe",
+      "TICKETS": "Prodane karte",
+      "TICKETS_REFUNDED": "Vra\u0107ene karte",
+      "GROSS": "Bruto",
+      "REFUNDED": "Vra\u0107eno",
+      "NET": "Neto"
+    }
+  },
   "SETTINGS": {
     "TITLE": "Postavke aplikacije",
     "SUBTITLE": "Vrijednosti koje koristi cijela aplikacija. Promjena va\u017ei odmah.",

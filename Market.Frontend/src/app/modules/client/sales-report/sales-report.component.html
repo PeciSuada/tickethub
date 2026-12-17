@@ -1,0 +1,121 @@
+﻿<div class="report-page">
+  <h1 class="page-title">
+    <mat-icon>assessment</mat-icon>
+    {{ 'SALES_REPORT.TITLE' | translate }}
+  </h1>
+  <p class="hint">{{ (isAdmin() ? 'SALES_REPORT.HINT_ADMIN' : 'SALES_REPORT.HINT_ORGANIZER') | translate }}</p>
+
+  <div class="toolbar">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+      <mat-label>{{ 'SALES_REPORT.SEARCH' | translate }}</mat-label>
+      <input matInput type="search" [formControl]="searchControl" autocomplete="off" />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="date-field">
+      <mat-label>{{ 'SALES_REPORT.FROM' | translate }}</mat-label>
+      <input matInput type="date" [formControl]="fromControl" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="date-field">
+      <mat-label>{{ 'SALES_REPORT.TO' | translate }}</mat-label>
+      <input matInput type="date" [formControl]="toControl" />
+    </mat-form-field>
+
+    <button mat-stroked-button type="button" (click)="clearFilters()">
+      <mat-icon>filter_alt_off</mat-icon>
+      {{ 'SALES_REPORT.CLEAR' | translate }}
+    </button>
+
+    <button mat-flat-button color="primary" type="button" [disabled]="exporting" (click)="exportCsv()">
+      <mat-icon>download</mat-icon>
+      {{ 'SALES_REPORT.EXPORT' | translate }}
+    </button>
+  </div>
+
+  @if (totals) {
+    <div class="cards">
+      <mat-card appearance="outlined" class="stat">
+        <div class="stat-label">{{ 'SALES_REPORT.TOTALS.ORDERS' | translate }}</div>
+        <div class="stat-value">{{ totals.orders }}</div>
+      </mat-card>
+      <mat-card appearance="outlined" class="stat">
+        <div class="stat-label">{{ 'SALES_REPORT.TOTALS.TICKETS' | translate }}</div>
+        <div class="stat-value">{{ totals.ticketsSold - totals.ticketsRefunded }}</div>
+        <div class="stat-note">{{ 'SALES_REPORT.TOTALS.OF_SOLD' | translate: { sold: totals.ticketsSold } }}</div>
+      </mat-card>
+      <mat-card appearance="outlined" class="stat">
+        <div class="stat-label">{{ 'SALES_REPORT.TOTALS.GROSS' | translate }}</div>
+        <div class="stat-value">{{ totals.grossBase | number: '1.2-2' }} KM</div>
+      </mat-card>
+      <mat-card appearance="outlined" class="stat">
+        <div class="stat-label">{{ 'SALES_REPORT.TOTALS.REFUNDED' | translate }}</div>
+        <div class="stat-value">{{ totals.refundedBase | number: '1.2-2' }} KM</div>
+      </mat-card>
+      <mat-card appearance="outlined" class="stat">
+        <div class="stat-label">{{ 'SALES_REPORT.TOTALS.NET' | translate }}</div>
+        <div class="stat-value">{{ totals.netBase | number: '1.2-2' }} KM</div>
+      </mat-card>
+    </div>
+  }
+
+  @if (errorMessage) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-icon class="state-icon error">error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <button mat-stroked-button color="primary" type="button" (click)="loadPagedData()">
+        <mat-icon>refresh</mat-icon>
+        {{ 'COMMON.RETRY' | translate }}
+      </button>
+    </mat-card>
+  } @else if (isLoading && items.length === 0) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-spinner diameter="48"></mat-spinner>
+    </mat-card>
+  } @else if (items.length === 0) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-icon class="state-icon">receipt_long</mat-icon>
+      <p>{{ 'SALES_REPORT.EMPTY' | translate }}</p>
+    </mat-card>
+  } @else {
+    <mat-card appearance="outlined" class="table-card" [class.loading]="isLoading">
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>{{ 'SALES_REPORT.COLUMNS.EVENT' | translate }}</th>
+            <th class="num">{{ 'SALES_REPORT.COLUMNS.ORDERS' | translate }}</th>
+            <th class="num">{{ 'SALES_REPORT.COLUMNS.TICKETS' | translate }}</th>
+            <th class="num">{{ 'SALES_REPORT.COLUMNS.TICKETS_REFUNDED' | translate }}</th>
+            <th class="num">{{ 'SALES_REPORT.COLUMNS.GROSS' | translate }}</th>
+            <th class="num">{{ 'SALES_REPORT.COLUMNS.REFUNDED' | translate }}</th>
+            <th class="num">{{ 'SALES_REPORT.COLUMNS.NET' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of items; track row.eventId) {
+            <tr>
+              <td>
+                <div class="event-title">{{ row.title }}</div>
+                <div class="event-sub">
+                  {{ row.startsAtUtc | date: 'dd.MM.yyyy HH:mm' }}
+                  @if (isAdmin()) {
+                    <span> | {{ row.organizerName }}</span>
+                  }
+                </div>
+              </td>
+              <td class="num">{{ row.orders }}</td>
+              <td class="num">{{ row.ticketsSold }}</td>
+              <td class="num">{{ row.ticketsRefunded }}</td>
+              <td class="num">{{ row.grossBase | number: '1.2-2' }} KM</td>
+              <td class="num">{{ row.refundedBase | number: '1.2-2' }} KM</td>
+              <td class="num">{{ row.netBase | number: '1.2-2' }} KM</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </mat-card>
+
+    <app-fit-paginator-bar [vm]="this" />
+    <p class="hint">{{ 'SALES_REPORT.NOTE' | translate }}</p>
+  }
+</div>
