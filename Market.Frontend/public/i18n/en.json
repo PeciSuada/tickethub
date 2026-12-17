@@ -558,6 +558,28 @@
     "DONE": "The order was cancelled and the money was returned.",
     "INFO": "Refunded: {{amount}} ({{date}})"
   },
+  "SCANNER": {
+    "LINK": "Entrance control",
+    "TITLE": "Entrance control",
+    "HINT": "Choose the event, then scan the QR code with the camera or type the ticket code.",
+    "EVENT": "Event",
+    "NO_EVENTS": "There are no events to control.",
+    "CODE": "Ticket code",
+    "CHECK": "Check",
+    "CAMERA_ON": "Turn the camera on",
+    "CAMERA_OFF": "Turn the camera off",
+    "CAMERA_ERROR": "The camera is not available. Allow the access to the camera or type the code.",
+    "USED_AT": "Scanned",
+    "HISTORY": "Last scans",
+    "HISTORY_EMPTY": "Nothing has been scanned yet.",
+    "OUTCOME": {
+      "ACCEPTED": "Entry allowed",
+      "ALREADY_USED": "The ticket was already used",
+      "CANCELLED": "The ticket was cancelled",
+      "WRONG_EVENT": "The ticket is for another event",
+      "UNKNOWN": "Unknown ticket"
+    }
+  },
   "SETTINGS": {
     "TITLE": "Application settings",
     "SUBTITLE": "Values used by the whole application. A change applies at once.",
