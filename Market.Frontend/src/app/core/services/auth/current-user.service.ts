@@ -24,6 +24,7 @@ export class CurrentUserService {
     if (!user) return '/auth/login';
 
     if (user.isAdmin) return '/admin';
+    if (user.isScanner && !user.isOrganizer) return '/client/scanner';
     return '/client';
   }
 }

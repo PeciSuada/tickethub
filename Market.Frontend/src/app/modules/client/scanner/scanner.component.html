@@ -1,0 +1,133 @@
+﻿<div class="scanner-page">
+  <h1 class="page-title">
+    <mat-icon>qr_code_scanner</mat-icon>
+    {{ 'SCANNER.TITLE' | translate }}
+  </h1>
+  <p class="hint">{{ 'SCANNER.HINT' | translate }}</p>
+
+  @if (loadError) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-icon class="state-icon error">error_outline</mat-icon>
+      <p>{{ loadError }}</p>
+      <button mat-stroked-button color="primary" type="button" (click)="loadEvents()">
+        <mat-icon>refresh</mat-icon>
+        {{ 'COMMON.RETRY' | translate }}
+      </button>
+    </mat-card>
+  } @else if (loadingEvents) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-spinner diameter="48"></mat-spinner>
+    </mat-card>
+  } @else if (events.length === 0) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-icon class="state-icon">event_busy</mat-icon>
+      <p>{{ 'SCANNER.NO_EVENTS' | translate }}</p>
+    </mat-card>
+  }
+
+  @if (!loadError && !loadingEvents && events.length > 0) {
+    <mat-form-field appearance="outline" class="event-field">
+      <mat-label>{{ 'SCANNER.EVENT' | translate }}</mat-label>
+      <mat-select [formControl]="eventControl">
+        @for (event of events; track event.id) {
+          <mat-option [value]="event.id">
+            {{ event.title }} ({{ event.startsAtUtc | date: 'dd.MM.yyyy HH:mm' }}, {{ event.venueName }})
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  }
+
+  <!-- The video element stays in the page (hidden while the camera is off), so the component can always reach it -->
+  <div class="camera" [hidden]="!cameraOn">
+    <video #video playsinline muted></video>
+  </div>
+
+  @if (!loadError && !loadingEvents && events.length > 0) {
+    <div class="actions">
+      @if (!cameraOn) {
+        <button mat-flat-button color="primary" type="button" [disabled]="eventControl.value === null" (click)="startCamera()">
+          <mat-icon>videocam</mat-icon>
+          {{ 'SCANNER.CAMERA_ON' | translate }}
+        </button>
+      } @else {
+        <button mat-stroked-button type="button" (click)="stopCamera()">
+          <mat-icon>videocam_off</mat-icon>
+          {{ 'SCANNER.CAMERA_OFF' | translate }}
+        </button>
+      }
+    </div>
+
+    <form class="code-row" (ngSubmit)="submitTyped()">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="code-field">
+        <mat-label>{{ 'SCANNER.CODE' | translate }}</mat-label>
+        <input matInput [formControl]="codeControl" autocomplete="off" autofocus />
+      </mat-form-field>
+      <button
+        mat-flat-button
+        color="primary"
+        type="submit"
+        [disabled]="busy || eventControl.value === null || !codeControl.value.trim()"
+      >
+        <mat-icon>check</mat-icon>
+        {{ 'SCANNER.CHECK' | translate }}
+      </button>
+    </form>
+  }
+
+  @if (result) {
+    <div
+      class="result"
+      [class.ok]="result.outcome === Outcome.Accepted"
+      [class.warn]="result.outcome === Outcome.AlreadyUsed"
+      [class.bad]="result.outcome !== Outcome.Accepted && result.outcome !== Outcome.AlreadyUsed"
+    >
+      <mat-icon class="result-icon">
+        {{ result.outcome === Outcome.Accepted ? 'check_circle' : result.outcome === Outcome.AlreadyUsed ? 'warning' : 'cancel' }}
+      </mat-icon>
+      <div class="result-text">
+        <div class="result-title">
+          @switch (result.outcome) {
+            @case (Outcome.Accepted) { {{ 'SCANNER.OUTCOME.ACCEPTED' | translate }} }
+            @case (Outcome.AlreadyUsed) { {{ 'SCANNER.OUTCOME.ALREADY_USED' | translate }} }
+            @case (Outcome.Cancelled) { {{ 'SCANNER.OUTCOME.CANCELLED' | translate }} }
+            @case (Outcome.WrongEvent) { {{ 'SCANNER.OUTCOME.WRONG_EVENT' | translate }} }
+            @default { {{ 'SCANNER.OUTCOME.UNKNOWN' | translate }} }
+          }
+        </div>
+        @if (result.eventTitle) {
+          <div>{{ result.eventTitle }}</div>
+          <div>{{ result.sectorName }}, {{ result.rowLabel }}-{{ result.number }}</div>
+        }
+        @if (result.usedAtUtc) {
+          <div>{{ 'SCANNER.USED_AT' | translate }}: {{ result.usedAtUtc | date: 'dd.MM.yyyy HH:mm:ss' }}</div>
+        }
+      </div>
+    </div>
+  }
+
+  <h2 class="history-title">{{ 'SCANNER.HISTORY' | translate }}</h2>
+  @if (history.length === 0) {
+    <p class="hint">{{ 'SCANNER.HISTORY_EMPTY' | translate }}</p>
+  } @else {
+    <ul class="history">
+      @for (item of history; track $index) {
+        <li [class.ok]="item.outcome === Outcome.Accepted" [class.warn]="item.outcome === Outcome.AlreadyUsed"
+            [class.bad]="item.outcome !== Outcome.Accepted && item.outcome !== Outcome.AlreadyUsed">
+          <span class="time">{{ item.at | date: 'HH:mm:ss' }}</span>
+          <span class="code">{{ item.shortCode }}</span>
+          <span class="seat">{{ item.seat }}</span>
+          <span class="outcome">
+            @switch (item.outcome) {
+              @case (Outcome.Accepted) { {{ 'SCANNER.OUTCOME.ACCEPTED' | translate }} }
+              @case (Outcome.AlreadyUsed) { {{ 'SCANNER.OUTCOME.ALREADY_USED' | translate }} }
+              @case (Outcome.Cancelled) { {{ 'SCANNER.OUTCOME.CANCELLED' | translate }} }
+              @case (Outcome.WrongEvent) { {{ 'SCANNER.OUTCOME.WRONG_EVENT' | translate }} }
+              @default { {{ 'SCANNER.OUTCOME.UNKNOWN' | translate }} }
+            }
+          </span>
+        </li>
+      }
+    </ul>
+  }
+</div>

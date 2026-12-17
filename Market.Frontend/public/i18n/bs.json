@@ -558,6 +558,28 @@
     "DONE": "Narud\u017eba je otkazana, novac je vra\u0107en.",
     "INFO": "Vra\u0107eno: {{amount}} ({{date}})"
   },
+  "SCANNER": {
+    "LINK": "Kontrola ulaza",
+    "TITLE": "Kontrola ulaza",
+    "HINT": "Odaberite doga\u0111aj, pa skenirajte QR kod kamerom ili upi\u0161ite kod karte.",
+    "EVENT": "Doga\u0111aj",
+    "NO_EVENTS": "Nema doga\u0111aja za kontrolu.",
+    "CODE": "Kod karte",
+    "CHECK": "Provjeri",
+    "CAMERA_ON": "Uklju\u010di kameru",
+    "CAMERA_OFF": "Isklju\u010di kameru",
+    "CAMERA_ERROR": "Kamera nije dostupna. Dozvolite pristup kameri ili upi\u0161ite kod.",
+    "USED_AT": "Skenirano",
+    "HISTORY": "Posljednja skeniranja",
+    "HISTORY_EMPTY": "Jo\u0161 nema skeniranja.",
+    "OUTCOME": {
+      "ACCEPTED": "Ulaz dozvoljen",
+      "ALREADY_USED": "Karta je ve\u0107 iskori\u0161tena",
+      "CANCELLED": "Karta je otkazana",
+      "WRONG_EVENT": "Karta je za drugi doga\u0111aj",
+      "UNKNOWN": "Nepoznata karta"
+    }
+  },
   "SETTINGS": {
     "TITLE": "Postavke aplikacije",
     "SUBTITLE": "Vrijednosti koje koristi cijela aplikacija. Promjena va\u017ei odmah.",
