@@ -580,6 +580,37 @@
       "UNKNOWN": "Nepoznata karta"
     }
   },
+  "DASHBOARD": {
+    "LINK": "Dashboard",
+    "TITLE": "Dashboard",
+    "HINT_ADMIN": "Prodaja, popunjenost i prihod po doga\u0111aju za sve organizatore.",
+    "HINT_ORGANIZER": "Prodaja, popunjenost i prihod po doga\u0111aju za va\u0161e doga\u0111aje.",
+    "EMPTY": "Nema doga\u0111aja za prikaz.",
+    "NOTE": "Prihod je u KM i ne uklju\u010duje otkazane narud\u017ebe (one se vode kao vra\u0107eni iznos). Prikazano je najvi\u0161e 200 najnovijih doga\u0111aja.",
+    "CARDS": {
+      "EVENTS": "Doga\u0111aji",
+      "SOLD": "Prodane karte",
+      "OF_CAPACITY": "od {{capacity}} sjedi\u0161ta",
+      "OCCUPANCY": "Popunjenost",
+      "ENTERED": "U\u0161li (skenirano)",
+      "REVENUE": "Prihod",
+      "REFUNDED": "Vra\u0107eno"
+    },
+    "COLUMNS": {
+      "EVENT": "Doga\u0111aj",
+      "STATUS": "Status",
+      "SOLD": "Prodano",
+      "OCCUPANCY": "Popunjenost",
+      "ENTERED": "U\u0161li",
+      "REVENUE": "Prihod",
+      "REFUNDED": "Vra\u0107eno"
+    },
+    "STATUS": {
+      "DRAFT": "Nacrt",
+      "PUBLISHED": "Objavljen",
+      "CANCELLED": "Otkazan"
+    }
+  },
   "SETTINGS": {
     "TITLE": "Postavke aplikacije",
     "SUBTITLE": "Vrijednosti koje koristi cijela aplikacija. Promjena va\u017ei odmah.",

@@ -8,6 +8,7 @@ import {ClientOrdersComponent} from './client-orders/client-orders.component';
 import {ClientReservationsComponent} from './client-reservations/client-reservations.component';
 import {PromoCodesComponent} from './promo-codes/promo-codes.component';
 import {MyTicketsComponent} from './my-tickets/my-tickets.component';
+import {DashboardComponent} from './dashboard/dashboard.component';
 import {ScannerComponent} from './scanner/scanner.component';
 import {TicketCardComponent} from './ticket-card/ticket-card.component';
 import {CheckoutComponent} from './checkout/checkout.component';
@@ -23,6 +24,7 @@ import {AccountModule} from '../account/account-module';
 @NgModule({
   declarations: [
     MyTicketsComponent,
+    DashboardComponent,
     ScannerComponent,
     TicketCardComponent,
     CheckoutComponent,

@@ -6,6 +6,7 @@ import { ClientOrdersComponent } from './client-orders/client-orders.component';
 import { ClientReservationsComponent } from './client-reservations/client-reservations.component';
 import { PromoCodesComponent } from './promo-codes/promo-codes.component';
 import { MyTicketsComponent } from './my-tickets/my-tickets.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
 import { ScannerComponent } from './scanner/scanner.component';
 import { CheckoutComponent } from './checkout/checkout.component';
 import { ClientOrderDetailsComponent } from './client-order-details/client-order-details.component';
@@ -27,6 +28,8 @@ const routes: Routes = [
       // promo codes: admin and organizer (no role guard here, the backend enforces the AdminOrOrganizer policy and the owner)
       { path: 'promo-codes', component: PromoCodesComponent },
       { path: 'reservations', component: ClientReservationsComponent },
+      // dashboard: admin and organizer (no role guard here, the backend enforces the AdminOrOrganizer policy and the owner)
+      { path: 'dashboard', component: DashboardComponent },
       // entrance control: only the Scanner role (the backend enforces the Scanner policy on the endpoints)
       { path: 'scanner', component: ScannerComponent, canActivate: [myAuthGuard], data: myAuthData({ requireScanner: true }) },
       // default → /client
