@@ -1,0 +1,106 @@
+﻿@use '../client-page';
+
+.report-page {
+  @include client-page.page;
+  max-width: 1200px;
+}
+
+.page-title {
+  @include client-page.page-title;
+  margin-bottom: 8px;
+}
+
+.hint {
+  margin: 0 0 16px;
+  color: client-page.$text-light;
+  font-size: 14px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+
+  .search-field {
+    flex: 1 1 240px;
+  }
+
+  .date-field {
+    flex: 0 0 170px;
+  }
+}
+
+.state-card {
+  @include client-page.state-card;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat {
+  padding: 16px;
+
+  .stat-label {
+    color: client-page.$text-light;
+    font-size: 13px;
+  }
+
+  .stat-value {
+    margin-top: 4px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .stat-note {
+    margin-top: 2px;
+    color: client-page.$text-light;
+    font-size: 12px;
+  }
+}
+
+.table-card {
+  margin-bottom: 8px;
+  overflow-x: auto;
+
+  &.loading {
+    opacity: 0.6;
+  }
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  th {
+    background: client-page.$light-blue;
+    font-weight: 600;
+  }
+
+  .num {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .event-title {
+    font-weight: 600;
+  }
+
+  .event-sub {
+    color: client-page.$text-light;
+    font-size: 12px;
+  }
+}

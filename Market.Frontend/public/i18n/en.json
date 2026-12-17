@@ -611,6 +611,36 @@
       "CANCELLED": "Cancelled"
     }
   },
+  "SALES_REPORT": {
+    "LINK": "Sales report",
+    "TITLE": "Sales report",
+    "HINT_ADMIN": "Sales per event for the chosen period (payment date), for all organizers.",
+    "HINT_ORGANIZER": "Sales per event for the chosen period (payment date), for your events.",
+    "SEARCH": "Search by event title",
+    "FROM": "From",
+    "TO": "To",
+    "CLEAR": "Clear filters",
+    "EXPORT": "Export CSV",
+    "EMPTY": "There are no sales for the chosen filter.",
+    "NOTE": "Amounts are in KM (the saved amounts of the payments). Gross is all payments, net is the payments that were not refunded.",
+    "TOTALS": {
+      "ORDERS": "Orders",
+      "TICKETS": "Tickets (without refunded)",
+      "OF_SOLD": "of {{sold}} sold",
+      "GROSS": "Gross",
+      "REFUNDED": "Refunded",
+      "NET": "Net"
+    },
+    "COLUMNS": {
+      "EVENT": "Event",
+      "ORDERS": "Orders",
+      "TICKETS": "Tickets sold",
+      "TICKETS_REFUNDED": "Tickets refunded",
+      "GROSS": "Gross",
+      "REFUNDED": "Refunded",
+      "NET": "Net"
+    }
+  },
   "SETTINGS": {
     "TITLE": "Application settings",
     "SUBTITLE": "Values used by the whole application. A change applies at once.",
