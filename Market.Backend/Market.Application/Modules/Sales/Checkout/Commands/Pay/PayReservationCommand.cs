@@ -14,4 +14,10 @@ public sealed class PayReservationCommand : IRequest<PaymentResultDto>
     public string CardNumber { get; set; } = string.Empty;
 
     public string CardHolder { get; set; } = string.Empty;
+
+    /// <summary>
+    /// The amount (in the chosen currency) that the buyer saw on the screen. If the exchange rate changed and the amount
+    /// at the current rate is different, the payment is refused. (optional)
+    /// </summary>
+    public decimal? ExpectedAmount { get; set; }
 }

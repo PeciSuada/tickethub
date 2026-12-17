@@ -512,6 +512,7 @@
     "NOT_FOUND": "The reservation is not active.",
     "EXPIRES_IN": "The reservation expires in",
     "PAY_NOW": "Pay",
+    "CURRENCY_HINT": "Changing the currency recalculates the amount at the current rate. After the payment the currency cannot be changed.",
     "PRICE_TITLE": "Amount",
     "CURRENCY": "Payment currency",
     "PROMO": "Promo code",

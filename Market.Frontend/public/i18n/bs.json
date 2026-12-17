@@ -512,6 +512,7 @@
     "NOT_FOUND": "Rezervacija nije aktivna.",
     "EXPIRES_IN": "Rezervacija isti\u010de za",
     "PAY_NOW": "Plati",
+    "CURRENCY_HINT": "Promjena valute prera\u010dunava iznos po trenutnom kursu. Poslije pla\u0107anja valuta se ne mo\u017ee mijenjati.",
     "PRICE_TITLE": "Iznos",
     "CURRENCY": "Valuta pla\u0107anja",
     "PROMO": "Promo kod",
