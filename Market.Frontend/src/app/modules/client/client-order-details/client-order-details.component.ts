@@ -86,7 +86,7 @@ export class ClientOrderDetailsComponent extends BaseComponent implements OnInit
       return;
     }
 
-    const amount = `${(order.currencyAmount ?? order.totalAmount).toFixed(2)} ${order.currency ?? 'KM'}`;
+    const amount = `${(order.currencyAmount ?? order.totalAmount).toFixed(2).replace('.', ',')} ${order.currency ?? 'KM'}`;
 
     this.dialogHelper
       .confirm('REFUND.CONFIRM_TITLE', 'REFUND.CONFIRM_TEXT', { amount }, 'undo')

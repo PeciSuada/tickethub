@@ -110,11 +110,11 @@
           }
 
           <h3>{{ 'CHECKOUT.CARD_TITLE' | translate }}</h3>
+          <p class="card-hint">{{ 'CHECKOUT.CARD_HINT' | translate }}</p>
 
           <mat-form-field appearance="outline">
             <mat-label>{{ 'CHECKOUT.CARD_NUMBER' | translate }}</mat-label>
             <input matInput formControlName="cardNumber" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" />
-            <mat-hint>{{ 'CHECKOUT.CARD_HINT' | translate }}</mat-hint>
             <mat-error>
               @if (form.controls.cardNumber.hasError('cardNumber')) {
                 {{ 'CHECKOUT.CARD_INVALID' | translate }}

@@ -2,7 +2,8 @@
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DashboardApiService } from '../../../api-services/dashboard/dashboard-api.service';
 import { DashboardDto, DashboardEventStatus } from '../../../api-services/dashboard/dashboard-api.model';
-import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
+import { userErrorMessage } from '../../../core/forms/user-error-message';
+import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '../../../core/services/auth/current-user.service';
 
 /**
@@ -17,6 +18,7 @@ import { CurrentUserService } from '../../../core/services/auth/current-user.ser
 })
 export class DashboardComponent implements OnInit {
   private api = inject(DashboardApiService);
+  private i18n = inject(TranslateService);
   private destroyRef = inject(DestroyRef);
 
   protected readonly isAdmin = inject(CurrentUserService).isAdmin;
@@ -43,7 +45,7 @@ export class DashboardComponent implements OnInit {
           this.loading = false;
         },
         error: (err) => {
-          this.errorMessage = getErrorMessage(err);
+          this.errorMessage = userErrorMessage(err, this.i18n);
           this.loading = false;
         }
       });

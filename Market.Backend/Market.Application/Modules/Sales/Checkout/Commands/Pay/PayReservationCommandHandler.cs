@@ -29,7 +29,7 @@ public sealed class PayReservationCommandHandler(
         {
             throw new MarketBusinessRuleException(
                 "payment.rate_changed",
-                $"Kurs se promijenio. Novi iznos je {pricing.Amount.ToString("0.00", CultureInfo.InvariantCulture)} {pricing.Currency}. Provjerite iznos i poku\u0161ajte ponovo.");
+                $"Kurs se promijenio. Novi iznos je {Market.Application.Common.RegionalFormat.Number(pricing.Amount)} {pricing.Currency}. Provjerite iznos i poku\u0161ajte ponovo.");
         }
 
         // 3) Charge the card. A declined card stops here: nothing is saved and the reservation stays active (the buyer can retry).
