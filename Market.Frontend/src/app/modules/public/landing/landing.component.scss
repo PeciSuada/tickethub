@@ -1,389 +1,476 @@
-// Početna (landing) stranica
+// Home page. Colours come from the global tokens (src/styles/_tokens.scss).
 
-// === VARIJABLE ===
-$primary-blue: #4a90e2;
-$light-blue: #e8f4fd;
-$lighter-blue: #f5faff;
-$dark-blue: #2e5c8a;
-$text-dark: #1a1a1a;
-$text-light: #666666;
-$white: #ffffff;
-
-// === MIXINS ===
-@mixin section-padding {
-  padding: 80px 20px;
-
-  @media (max-width: 768px) {
-    padding: 60px 20px;
-  }
+:host {
+  display: block;
 }
 
-@mixin container {
-  max-width: 1200px;
-  margin: 0 auto;
+.home {
+  overflow-x: clip;
 }
 
-// === ANIMATIONS ===
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-}
-
-// === MAIN STYLES ===
-.landing-page {
-  min-height: 100vh;
-  background: linear-gradient(135deg, $lighter-blue 0%, $white 50%, $light-blue 100%);
-}
-
-// === HERO SECTION ===
-.hero-section {
-  @include section-padding;
-  padding-top: 120px;
-  padding-bottom: 120px;
-  background: linear-gradient(135deg, $lighter-blue 0%, $light-blue 100%);
+// ---------- hero ----------
+.hero {
   position: relative;
-  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.12) 1.5px, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(135deg, var(--th-deep), var(--th-teal) 55%, var(--th-emerald));
 
-  &::before {
+  &::after {
     content: '';
     position: absolute;
-    top: -50%;
-    right: -20%;
-    width: 800px;
-    height: 800px;
-    background: radial-gradient(circle, rgba(74, 144, 226, 0.1) 0%, transparent 70%);
+    top: -90px;
+    right: -120px;
+    width: 520px;
+    height: 520px;
     border-radius: 50%;
-    animation: pulse 8s ease-in-out infinite;
+    background: var(--th-yellow);
+    opacity: 0.95;
   }
 }
 
-.hero-content {
-  @include container;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: center;
+.hero-inner {
   position: relative;
   z-index: 1;
-
-  @media (max-width: 968px) {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-}
-
-.hero-text {
-  animation: fadeInUp 0.8s ease-out;
-}
-
-.logo-container {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 32px;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
-
-  @media (max-width: 968px) {
-    justify-content: center;
-  }
+  max-width: 1228px;
+  margin: 0 auto;
+  padding: 56px 24px 120px;
 }
 
-.logo-icon {
-  font-size: 56px;
-  width: 56px;
-  height: 56px;
-  color: $primary-blue;
-  animation: pulse 2s ease-in-out infinite;
-}
-
-.brand-name {
-  font-size: 48px;
+.hero-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--th-yellow);
+  color: var(--th-navy);
+  font-size: 13px;
   font-weight: 700;
-  // vlastiti line-height: naslijeđeni (20px iz Material teme) odsijeca gradient tekst
-  line-height: 1.2;
-  color: $dark-blue;
-  margin: 0;
-  background: linear-gradient(135deg, $primary-blue 0%, $dark-blue 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  transform: rotate(-2deg);
+  box-shadow: 0 3px 0 var(--th-yellow-shadow);
 }
 
-.hero-title {
-  font-size: 42px;
-  font-weight: 600;
-  color: $text-dark;
-  margin: 0 0 20px 0;
-  line-height: 1.3;
-
-  @media (max-width: 768px) {
-    font-size: 32px;
-  }
+.hero-text h1 {
+  margin: 20px 0 16px;
+  color: #fff;
+  font-size: clamp(38px, 5.4vw, 62px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
 }
 
-.hero-description {
-  font-size: 18px;
-  color: $text-light;
-  line-height: 1.8;
-  margin: 0 0 40px 0;
-  max-width: 500px;
+.accent {
+  display: block;
+  color: var(--th-yellow);
+}
 
-  @media (max-width: 968px) {
-    margin: 0 auto 40px auto;
-  }
+.hero-lead {
+  max-width: 460px;
+  margin: 0 0 28px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 17px;
+  line-height: 1.55;
 }
 
 .hero-actions {
   display: flex;
-  gap: 16px;
-
-  @media (max-width: 968px) {
-    justify-content: center;
-  }
-
-  @media (max-width: 480px) {
-    flex-direction: column;
-  }
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
-.cta-button {
-  height: 56px;
-  padding: 0 32px;
-  font-size: 16px;
-  font-weight: 600;
-  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
-  transition: all 0.3s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
-  }
-
-  mat-icon {
-    margin-right: 8px;
-  }
+.cta {
+  --mat-button-filled-container-color: var(--th-yellow);
+  --mat-button-filled-label-text-color: var(--th-navy);
+  box-shadow: 0 5px 0 var(--th-yellow-shadow) !important;
 }
 
-.secondary-button {
-  height: 56px;
-  padding: 0 32px;
-  font-size: 16px;
-  font-weight: 600;
-  border: 2px solid $primary-blue;
-  color: $primary-blue;
-  transition: all 0.3s ease;
-
-  &:hover {
-    background-color: $light-blue;
-    transform: translateY(-2px);
-  }
-
-  mat-icon {
-    margin-right: 8px;
-  }
+.ghost {
+  --mat-button-outlined-label-text-color: #fff;
+  --mat-button-outlined-outline-color: rgba(255, 255, 255, 0.6);
+  --mat-button-outlined-state-layer-color: #fff;
 }
 
-// === FLOATING CARDS ===
-.hero-image {
+.hero-art {
   position: relative;
-  height: 400px;
-  animation: fadeInUp 0.8s ease-out 0.3s both;
+  min-height: 330px;
+}
 
-  @media (max-width: 968px) {
-    display: none;
+.art-ticket {
+  position: absolute;
+  width: 62%;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--th-navy);
+  box-shadow: 0 20px 40px rgba(6, 20, 46, 0.35);
+  border: 6px solid #fff;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
   }
 }
 
-.floating-card {
+.art-ticket-1 {
+  top: 10px;
+  left: 0;
+  transform: rotate(-7deg);
+}
+
+.art-ticket-2 {
+  top: 70px;
+  right: 6px;
+  transform: rotate(5deg);
+}
+
+.art-chip {
   position: absolute;
-  background: $white;
-  padding: 20px 24px;
-  border-radius: 16px;
-  display: flex;
+  bottom: 12px;
+  left: 18%;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  font-weight: 600;
-  color: $text-dark;
-  animation: float 3s ease-in-out infinite;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--th-navy);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  transform: rotate(-2deg);
 
   mat-icon {
-    font-size: 32px;
-    width: 32px;
-    height: 32px;
-    color: $primary-blue;
-  }
-
-  &.card-1 {
-    top: 50px;
-    left: 50px;
-    animation-delay: 0s;
-  }
-
-  &.card-2 {
-    top: 180px;
-    right: 80px;
-    animation-delay: 1s;
-  }
-
-  &.card-3 {
-    bottom: 80px;
-    left: 100px;
-    animation-delay: 2s;
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: var(--th-lime);
   }
 }
 
-// === KATALOG (promocije, kategorije, proizvodi sa /Catalog/home) ===
-.catalog-section {
-  @include container;
-  padding: 48px 20px 0;
-
-  // prijavljen korisnik nema CTA sekciju ispod
-  &:last-child {
-    padding-bottom: 64px;
-  }
+.hero-wave {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 60px;
+  color: var(--th-bg);
 }
 
-.section-header {
-  text-align: center;
-  margin-bottom: 32px;
-}
-
-.section-title {
-  font-size: 36px;
-  font-weight: 700;
-  color: $text-dark;
-  margin: 0 0 16px 0;
-
-  @media (max-width: 768px) {
-    font-size: 28px;
-  }
-}
-
-.section-subtitle {
-  font-size: 18px;
-  color: $text-light;
-  margin: 0;
-}
-
-.category-list {
+// ---------- quick search ----------
+.quick-search {
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
+  align-items: stretch;
+  max-width: 1180px;
+  margin: -76px auto 0;
+  padding: 14px;
+  border-radius: var(--th-radius-l);
+  background: #fff;
+  box-shadow: var(--th-shadow-lift);
 }
 
-.category-chip {
-  border-radius: 24px;
-  background: $white;
+.qs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 180px;
+  padding: 8px 16px;
+  border-radius: var(--th-radius-m);
+  background: var(--th-field);
+
+  span {
+    color: var(--th-ink-soft);
+    font-family: var(--th-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  input,
+  select {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--th-navy);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  &:focus-within {
+    box-shadow: 0 0 0 3px var(--th-emerald);
+  }
 }
 
-.products-grid {
+.qs-grow {
+  flex: 1 1 260px;
+}
+
+.qs-button {
+  align-self: stretch;
+  height: auto !important;
+  min-height: 56px;
+}
+
+// ---------- categories ----------
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 1180px;
+  margin: 24px auto 0;
+  padding: 0 4px;
+}
+
+.chip {
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--th-navy);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 0 rgba(6, 20, 46, 0.12);
+  transition: transform 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.chip-all {
+  background: var(--th-navy);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--th-teal);
+}
+
+// ---------- events ----------
+.section {
+  max-width: 1228px;
+  margin: 0 auto;
+  padding: 40px 24px 56px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: -0.03em;
+  }
+}
+
+.section-link {
+  font-weight: 700;
+}
+
+.events-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 24px;
 }
 
-.section-footer {
-  display: flex;
-  justify-content: center;
-  margin-top: 32px;
-}
-
-.empty-text {
-  text-align: center;
-  color: $text-light;
-}
-
-// učitavanje / greška
-.state-section {
+.state {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  padding: 64px 20px;
-  color: $text-light;
-}
-
-.state-icon {
-  font-size: 48px;
-  width: 48px;
-  height: 48px;
-  color: #c62828;
-}
-
-// === CTA SECTION ===
-.cta-section {
-  @include section-padding;
-  margin-top: 64px;
-  background: $lighter-blue;
-}
-
-.cta-content {
-  @include container;
+  gap: 12px;
+  padding: 40px 16px;
   text-align: center;
-  max-width: 800px;
+  color: var(--th-ink-soft);
 
-  h2 {
-    font-size: 36px;
+  .state-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 48px;
+    color: var(--th-teal);
+  }
+}
+
+// ---------- yellow strip ----------
+.strip {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  margin: 0 -16px;
+  padding: 14px 0;
+  background: var(--th-yellow);
+  border-bottom: 5px solid var(--th-emerald);
+  color: var(--th-navy);
+  transform: rotate(-1.4deg);
+}
+
+.strip-track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  animation: strip-move 40s linear infinite;
+
+  span {
+    font-family: var(--th-mono);
+    font-size: 15px;
     font-weight: 700;
-    color: $text-dark;
-    margin: 0 0 16px 0;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
 
-    @media (max-width: 768px) {
-      font-size: 28px;
+    &::after {
+      content: '\2726';
+      margin-left: 28px;
     }
   }
+}
 
-  p {
-    font-size: 18px;
-    color: $text-light;
-    margin: 0 0 40px 0;
+@keyframes strip-move {
+  to {
+    transform: translateX(-50%);
   }
 }
 
-.cta-large-button {
-  height: 64px;
-  padding: 0 48px;
-  font-size: 18px;
-  font-weight: 600;
-  box-shadow: 0 8px 24px rgba(74, 144, 226, 0.3);
-  transition: all 0.3s ease;
+// ---------- how it works ----------
+.how {
+  margin-top: -20px;
+  padding: 80px 24px 72px;
+  background: var(--th-tint-lime);
+}
 
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(74, 144, 226, 0.4);
+.how-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 32px;
+    letter-spacing: -0.03em;
+  }
+}
+
+.how-lead {
+  margin: 0 0 28px;
+  color: var(--th-ink-soft);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding: 24px 22px;
+    border-radius: var(--th-radius-l);
+    background: #fff;
+    box-shadow: var(--th-shadow-card);
   }
 
   mat-icon {
-    margin-right: 12px;
-    font-size: 24px;
+    box-sizing: content-box;
     width: 24px;
     height: 24px;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--th-tint-green);
+    color: var(--th-teal);
+    font-size: 24px;
+  }
+
+  h3 {
+    margin: 14px 0 6px;
+    font-size: 18px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--th-ink-soft);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+.step-no {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--th-yellow);
+  color: var(--th-navy);
+  font-family: var(--th-mono);
+  font-weight: 700;
+}
+
+// ---------- join ----------
+.join {
+  padding: 56px 24px 72px;
+  background: var(--th-navy);
+  color: #fff;
+  text-align: center;
+
+  h2 {
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: 32px;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    max-width: 520px;
+    margin: 0 auto 24px;
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+// ---------- small screens ----------
+@media (max-width: 860px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    padding-bottom: 110px;
+  }
+
+  .hero-art {
+    min-height: 260px;
+  }
+
+  .hero::after {
+    width: 340px;
+    height: 340px;
+    top: -60px;
+    right: -100px;
+  }
+
+  .quick-search {
+    margin-right: 16px;
+    margin-left: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip-track {
+    animation: none;
+  }
+
+  .chip,
+  .chip:hover {
+    transition: none;
+    transform: none;
   }
 }

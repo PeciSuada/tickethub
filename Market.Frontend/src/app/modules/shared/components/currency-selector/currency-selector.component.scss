@@ -1,5 +1,13 @@
+// The selector sits on the dark header: a translucent navy chip with white text.
 .currency-button {
+  --mat-button-text-label-text-color: #ffffff;
+  --mat-button-text-state-layer-color: #ffffff;
+  --mat-button-text-container-height: 38px;
   min-width: 0;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: rgba(6, 20, 46, 0.28);
+  font-size: 13px;
 
   mat-icon {
     margin-right: 4px;
@@ -11,5 +19,5 @@
 }
 
 .check-icon {
-  color: #4a90e2;
+  color: var(--th-teal);
 }

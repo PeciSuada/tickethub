@@ -1,6 +1,9 @@
-﻿<div class="events-page">
+<div class="events-page">
   <div class="events-header">
-    <h1>{{ 'EVENT_SEARCH.TITLE' | translate }}</h1>
+    <h1 class="page-title">
+      <mat-icon>confirmation_number</mat-icon>
+      {{ 'EVENT_SEARCH.TITLE' | translate }}
+    </h1>
 
     <div class="filters">
       <mat-form-field appearance="outline" class="search-field" subscriptSizing="dynamic">
@@ -93,41 +96,7 @@
     <!-- while the next page loads, the previous results stay visible (no jumping) -->
     <div class="events-grid" [class.loading]="isLoading">
       @for (event of items; track event.id) {
-        <mat-card class="event-card" appearance="outlined">
-          <div class="event-image">
-            @if (event.imageUrl | apiUrl; as src) {
-              <img [src]="src" [alt]="event.title" loading="lazy" />
-            } @else {
-              <mat-icon class="placeholder" aria-hidden="true">event</mat-icon>
-            }
-          </div>
-
-          <mat-card-content class="event-body">
-            <span class="category">{{ event.eventCategoryName }}</span>
-            <h3 class="title"><a class="title-link" [routerLink]="['/events', event.id]">{{ event.title }}</a></h3>
-            <div class="meta">
-              <mat-icon>schedule</mat-icon>
-              <span>{{ event.startsAtUtc | date: 'dd.MM.yyyy HH:mm' }}</span>
-            </div>
-            <div class="meta">
-              <mat-icon>place</mat-icon>
-              <span>{{ event.venueName }}, {{ event.cityName }}</span>
-            </div>
-            <div class="meta">
-              <mat-icon>business</mat-icon>
-              <span>{{ event.organizerName }}</span>
-            </div>
-            @if (event.minPrice != null) {
-              <div class="price">{{ 'EVENT_SEARCH.FROM_PRICE' | translate }} {{ event.minPrice | money }}</div>
-            }
-          </mat-card-content>
-          <mat-card-actions>
-            <a mat-flat-button [routerLink]="['/events', event.id]">
-              <mat-icon>event_seat</mat-icon>
-              {{ 'EVENT_DETAILS.OPEN' | translate }}
-            </a>
-          </mat-card-actions>
-        </mat-card>
+        <app-event-card [event]="event" />
       }
     </div>
   }

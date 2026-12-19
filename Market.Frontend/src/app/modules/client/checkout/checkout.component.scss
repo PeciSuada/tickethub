@@ -1,4 +1,4 @@
-﻿@use '../client-page';
+@use '../client-page';
 
 .checkout-page {
   @include client-page.page;
@@ -35,6 +35,15 @@
   padding: 20px 24px;
 }
 
+// the order summary is a ticket stub: yellow tint, dashed lines between the seats
+.summary-card {
+  --mat-card-outlined-container-color: var(--th-tint-yellow);
+}
+
+.timer mat-icon {
+  color: var(--th-teal);
+}
+
 h2 {
   margin: 0 0 8px;
   font-size: 1.3rem;
@@ -60,9 +69,11 @@ h3 {
   li {
     display: flex;
     justify-content: space-between;
+    font-family: var(--th-mono);
+    font-size: 14px;
     gap: 12px;
     padding: 8px 0;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom: 2px dashed rgba(6, 20, 46, 0.16);
   }
 }
 
@@ -95,7 +106,7 @@ h3 {
 
 .promo-error {
   margin: 0 0 12px;
-  color: #d32f2f;
+  color: #8a1f11;
 }
 
 .promo-ok {
@@ -104,7 +115,7 @@ h3 {
   flex-wrap: wrap;
   gap: 6px;
   margin: 0 0 12px;
-  color: #2e7d32;
+  color: #0b5a2b;
 }
 
 .price-lines {

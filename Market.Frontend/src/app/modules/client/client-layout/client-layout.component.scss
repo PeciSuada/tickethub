@@ -1,10 +1,76 @@
+// Client layout: header + links of the client area + page + footer.
+
 .client-shell {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: linear-gradient(135deg, #f5faff 0%, #e8f4fd 100%);
 }
 
 .client-content {
   flex: 1;
+}
+
+// pill links under the header; the bar scrolls sideways on narrow screens
+.client-subnav {
+  display: flex;
+  gap: 10px;
+  align-self: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1228px; // 1180px content + 2 x 24px padding, aligned with the header
+  padding: 16px 24px 6px;
+  flex-wrap: wrap;
+  gap: 12px 10px;
+
+  // phones: one scrolling row instead of wrapped lines
+  @media (max-width: 700px) {
+    flex-wrap: nowrap;
+    padding: 12px 12px 6px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+}
+
+.sub-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 3px 0 rgba(6, 20, 46, 0.12);
+  color: var(--th-navy);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.15s ease,
+    transform 0.12s ease;
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    color: var(--th-teal);
+  }
+
+  &:hover {
+    background: var(--th-tint-green);
+  }
+
+  // current page: navy pill with yellow text
+  &.active {
+    background: var(--th-navy);
+    box-shadow: 0 3px 0 var(--th-emerald);
+    color: var(--th-yellow);
+
+    mat-icon {
+      color: var(--th-yellow);
+    }
+
+    &:focus-visible {
+      outline-color: var(--th-yellow);
+    }
+  }
 }

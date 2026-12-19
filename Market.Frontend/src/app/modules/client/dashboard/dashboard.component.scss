@@ -1,8 +1,8 @@
-﻿@use '../client-page';
+@use '../client-page';
 
 .dashboard-page {
   @include client-page.page;
-  max-width: 1200px;
+  max-width: 1228px;
 }
 
 .page-title {
@@ -20,34 +20,66 @@
   @include client-page.state-card;
 }
 
+// ---------- coloured KPI cards ----------
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 12px;
-  margin-bottom: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
 .stat {
-  padding: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 5px 0 rgba(6, 20, 46, 0.16);
 
   .stat-label {
-    color: client-page.$text-light;
-    font-size: 13px;
+    font-family: var(--th-mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.85;
   }
 
   .stat-value {
-    margin-top: 4px;
-    font-size: 28px;
+    margin-top: 6px;
+    font-size: 32px;
     font-weight: 700;
+    letter-spacing: -0.03em;
   }
 
   .stat-note {
     margin-top: 2px;
-    color: client-page.$text-light;
     font-size: 12px;
+    opacity: 0.85;
+  }
+
+  &:nth-child(5n + 1) {
+    --mat-card-outlined-container-color: var(--th-yellow);
+    color: var(--th-navy);
+  }
+
+  &:nth-child(5n + 2) {
+    --mat-card-outlined-container-color: var(--th-lime);
+    color: var(--th-navy);
+  }
+
+  &:nth-child(5n + 3) {
+    --mat-card-outlined-container-color: var(--th-teal);
+    color: #fff;
+  }
+
+  &:nth-child(5n + 4) {
+    --mat-card-outlined-container-color: var(--th-navy);
+    color: #fff;
+  }
+
+  &:nth-child(5n) {
+    --mat-card-outlined-container-color: var(--th-tint-blue);
+    color: var(--th-navy);
   }
 }
 
+// ---------- events table ----------
 .table-card {
   overflow-x: auto;
 }
@@ -58,25 +90,35 @@
 
   th,
   td {
-    padding: 12px 16px;
-    border-bottom: 1px solid #e0e0e0;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--th-line);
     text-align: left;
     vertical-align: middle;
   }
 
   th {
-    background: client-page.$light-blue;
-    font-weight: 600;
+    background: var(--th-navy);
+    color: #fff;
+    font-family: var(--th-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
     white-space: nowrap;
+  }
+
+  tbody tr:hover td {
+    background: var(--th-field);
   }
 
   .num {
     text-align: right;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
 
   .event-title {
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .event-sub {
@@ -85,24 +127,25 @@
   }
 
   .occupancy {
-    min-width: 160px;
+    min-width: 170px;
 
     span {
+      font-family: var(--th-mono);
       font-size: 12px;
     }
   }
 
   .bar {
-    height: 8px;
+    height: 10px;
     margin-bottom: 4px;
     overflow: hidden;
-    border-radius: 4px;
-    background: #e0e0e0;
+    border-radius: 999px;
+    background: #e3ebe7;
   }
 
   .bar-fill {
     height: 100%;
-    border-radius: 4px;
-    background: client-page.$primary-blue;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--th-teal), var(--th-emerald));
   }
 }

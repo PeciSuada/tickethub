@@ -20,7 +20,7 @@
         @if (details.imageUrl | apiUrl; as src) {
           <img [src]="src" [alt]="details.title" />
         } @else {
-          <mat-icon class="placeholder" aria-hidden="true">event</mat-icon>
+          <img [src]="details.eventCategoryName | eventIllustration" [alt]="details.title" />
         }
       </div>
 

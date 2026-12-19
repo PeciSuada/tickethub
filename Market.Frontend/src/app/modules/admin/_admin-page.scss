@@ -3,13 +3,13 @@
 //   @use '../../admin-page';      .container { @include admin-page.container; }
 // Mixini (a ne gotove klase) → u CSS komponente ulazi samo ono što komponenta koristi.
 
-$primary-color: #4976b5;
-$primary-dark: #3a5e91;
-$primary-lighter: #e8f0f9;
-$text-primary: #2c3e50;
+$primary-color: #007284;
+$primary-dark: #004162;
+$primary-lighter: #e6f3f0;
+$text-primary: #06142e;
 $text-secondary: #546e7a;
-$border-color: rgba(73, 118, 181, 0.15);
-$card-shadow: 0 2px 8px rgba(73, 118, 181, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+$border-color: rgba(0, 114, 132, 0.15);
+$card-shadow: 0 2px 8px rgba(0, 114, 132, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
 
 @mixin container($max-width: 1200px) {
   padding: 24px;
@@ -17,7 +17,7 @@ $card-shadow: 0 2px 8px rgba(73, 118, 181, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
   margin: 0 auto;
   min-height: 100vh;
   box-sizing: border-box;
-  background: linear-gradient(135deg, #f0f5fb 0%, #e3ecf7 100%);
+  background: linear-gradient(135deg, #e6f3f0 0%, #cfe6ee 100%);
 }
 
 @mixin card {

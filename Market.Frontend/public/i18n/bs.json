@@ -1,4 +1,39 @@
 {
+  "HOME": {
+    "BADGE": "Rezervacija sjedi\u0161ta u\u017eivo",
+    "TITLE_1": "Tvoje mjesto \u010deka.",
+    "TITLE_2": "Uzmi ga.",
+    "LEAD": "Odaberi ta\u010dno sjedi\u0161te na planu dvorane, plati u KM ili EUR i ulaznicu s QR kodom ima\u0161 odmah u telefonu.",
+    "BROWSE": "Pregledaj doga\u0111aje",
+    "HOW_LINK": "Kako funkcioni\u0161e",
+    "QR_READY": "QR ulaznica spremna",
+    "SEARCH_LABEL": "Doga\u0111aj ili izvo\u0111a\u010d",
+    "SEARCH_PLACEHOLDER": "Pretra\u017ei doga\u0111aje",
+    "CITY_LABEL": "Grad",
+    "SEARCH_BUTTON": "Tra\u017ei",
+    "ALL_EVENTS": "Svi doga\u0111aji",
+    "NEXT_TITLE": "Uskoro u tvom gradu",
+    "ALL_EVENTS_LINK": "Svi doga\u0111aji \u2192",
+    "HOW_TITLE": "Kako funkcioni\u0161e",
+    "HOW_LEAD": "\u010cetiri koraka od ideje do ulaza.",
+    "STEP_1_TITLE": "Prona\u0111i doga\u0111aj",
+    "STEP_1_TEXT": "Filtriraj po gradu, datumu i kategoriji doga\u0111aja.",
+    "STEP_2_TITLE": "Biraj sjedi\u0161ta",
+    "STEP_2_TEXT": "Ta\u010dno mjesto na planu dvorane, svaka kategorija ima svoju boju i cijenu.",
+    "STEP_3_TITLE": "Plati u KM ili EUR",
+    "STEP_3_TEXT": "Rezervacija te dr\u017ei ograni\u010deno vrijeme dok zavr\u0161i\u0161 pla\u0107anje.",
+    "STEP_4_TITLE": "Skeniraj na ulazu",
+    "STEP_4_TEXT": "QR ulaznica va\u017ei za jedan ulaz i provjerava se odmah.",
+    "JOIN_TITLE": "Spreman za prvi doga\u0111aj?",
+    "JOIN_TEXT": "Prijavi se, odaberi sjedi\u0161te i ulaznica je tvoja.",
+    "JOIN_BUTTON": "Prijava"
+  },
+  "LAYOUT": {
+    "NAV_MAIN": "Glavna navigacija",
+    "NAV_SECTIONS": "Moj prostor",
+    "NAV_FOOTER": "Podno\u017eje",
+    "TAGLINE": "Odaberi doga\u0111aj, sjedi\u0161te i plati. Ulaznica sa QR kodom je odmah tvoja."
+  },
   "APP": {
     "TITLE": "Dobrodošli u našu aplikaciju",
     "DESCRIPTION": "Ovo je primjer lokalizacije."

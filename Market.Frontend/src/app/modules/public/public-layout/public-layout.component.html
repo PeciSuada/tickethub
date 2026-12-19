@@ -1,12 +1,31 @@
 <div class="public-shell">
-  <!-- Header (shared: isti header ima i klijentski dio /client) -->
+  <!-- Header (shared: the client area uses the same header) -->
   <app-store-header />
 
-  <!-- Stranica (landing, pretraga, korpa, checkout, konvertor) -->
+  <!-- Page (home, events, event details, converter) -->
   <main class="public-content">
     <router-outlet></router-outlet>
   </main>
 
-  <!-- Footer -->
-  <footer class="public-footer">© {{ currentYear }} TicketHub</footer>
+  <!-- Footer (global styles: .site-footer in src/styles/_layout.scss) -->
+  <footer class="site-footer">
+    <svg class="site-footer-wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 24C240 54 420 0 700 22S1160 52 1440 12V48H0z" fill="currentColor" />
+    </svg>
+    <div class="site-footer-body">
+      <div class="site-footer-inner">
+        <a routerLink="/" class="footer-brand">
+          <img src="favicon.svg" alt="" width="34" height="34" />
+          <span>TicketHub</span>
+        </a>
+        <p class="footer-tagline">{{ 'LAYOUT.TAGLINE' | translate }}</p>
+        <nav class="footer-links" [attr.aria-label]="'LAYOUT.NAV_FOOTER' | translate">
+          <a routerLink="/events">{{ 'EVENT_SEARCH.NAV' | translate }}</a>
+          <a routerLink="/converter">{{ 'PUBLIC.NAV.CONVERTER' | translate }}</a>
+          <a routerLink="/client/tickets">{{ 'TICKETS.LINK' | translate }}</a>
+        </nav>
+        <p class="footer-copy">&copy; {{ currentYear }} TicketHub</p>
+      </div>
+    </div>
+  </footer>
 </div>

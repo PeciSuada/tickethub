@@ -1,73 +1,164 @@
-$primary-blue: #4a90e2;
+// Header of the public and the client area: deep blue to teal bar with a solid emerald edge.
+// Colours come from the design tokens in src/styles/_tokens.scss.
 
 .store-header {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
+  background: linear-gradient(135deg, #004162 0%, #007284 100%);
+  box-shadow: 0 3px 0 var(--th-emerald);
+  color: #ffffff;
+
+  a:focus-visible,
+  button:focus-visible {
+    outline-color: var(--th-yellow);
+  }
+}
+
+.header-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 24px;
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  gap: 20px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 24px;
 
   @media (max-width: 600px) {
-    padding: 8px 12px;
     gap: 8px;
+    padding: 8px 12px;
   }
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: $primary-blue;
-  font-size: 20px;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 22px;
   font-weight: 700;
+  letter-spacing: -0.03em;
   text-decoration: none;
 
-  mat-icon {
-    font-size: 28px;
-    width: 28px;
-    height: 28px;
-  }
-
-  @media (max-width: 600px) {
-    span {
+  @media (max-width: 520px) {
+    .brand-name {
       display: none;
     }
   }
 }
 
+.brand-logo {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  transform: rotate(-4deg);
+  transition: transform 0.2s ease;
+}
+
+.brand:hover .brand-logo {
+  transform: rotate(4deg) scale(1.06);
+}
+
 .store-nav {
   display: flex;
+  flex: 1;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+}
 
-  .active {
-    color: $primary-blue;
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
   }
 
-  // na uskom ekranu ostaju samo ikone
-  @media (max-width: 840px) {
-    .nav-label {
-      display: none;
-    }
+  // current page: yellow underline
+  &.active::after {
+    content: '';
+    position: absolute;
+    right: 12px;
+    bottom: 2px;
+    left: 12px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--th-yellow);
   }
 
-  @media (max-width: 600px) {
-    gap: 0;
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+}
 
-    .nav-button {
-      min-width: 0;
-      padding: 0 10px;
-    }
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+// yellow "sticker" button: account menu and login
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--th-yellow);
+  box-shadow: 0 3px 0 var(--th-yellow-shadow);
+  color: var(--th-navy);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+
+  &:hover {
+    transform: translateY(1px);
+    box-shadow: 0 2px 0 var(--th-yellow-shadow);
+  }
+
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--th-yellow-shadow);
+  }
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+}
+
+// narrow screens: only icons stay (the links have an aria-label)
+@media (max-width: 840px) {
+  .nav-label {
+    display: none;
+  }
+
+  .nav-link,
+  .header-cta {
+    padding: 9px 10px;
   }
 }
 
 .account-email {
   padding: 8px 16px;
   font-size: 13px;
-  color: #666666;
+  color: var(--th-ink-soft);
 }

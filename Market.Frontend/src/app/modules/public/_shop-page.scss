@@ -1,30 +1,43 @@
-// Zajednički stilovi stranica prodavnice (korpa, checkout, konvertor).
-// Koristi se kao: @use '../shop-page';  pa  .cart-page { @include shop-page.page; }
-// Mixini (a ne gotove klase) → u CSS komponente ulazi samo ono što komponenta koristi.
+// Shared styles of the public shop pages (checkout, converter).
+// Usage: @use '../shop-page';  then  .cart-page { @include shop-page.page; }
+// Mixins (not ready-made classes): only what a component uses ends up in its CSS.
+// The colour variables keep their old names so existing component stylesheets still compile;
+// the values follow the TicketHub palette (see src/styles/_tokens.scss).
 
-$primary-blue: #4a90e2;
-$light-blue: #e8f4fd;
-$text-light: #666666;
+$primary-blue: #007284;
+$light-blue: #e3f1ee;
+$text-light: #4f6e78;
 
 @mixin page($max-width: 1100px) {
   max-width: $max-width;
   margin: 0 auto;
-  padding: 32px 20px 64px;
+  padding: 24px 20px 64px;
 }
 
+// Page title: a tilted yellow badge with the icon, then the heading.
 @mixin page-title {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   margin: 0 0 24px;
-  font-size: 32px;
+  color: var(--th-navy);
+  font-size: 34px;
   font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 
   mat-icon {
-    font-size: 32px;
-    width: 32px;
-    height: 32px;
-    color: $primary-blue;
+    box-sizing: content-box;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    padding: 10px;
+    border-radius: 14px;
+    background: var(--th-yellow);
+    box-shadow: 0 4px 0 var(--th-yellow-shadow);
+    color: var(--th-navy);
+    font-size: 26px;
+    transform: rotate(-4deg);
   }
 }
 
@@ -37,10 +50,14 @@ $text-light: #666666;
   text-align: center;
 
   mat-icon:first-child {
-    font-size: 64px;
-    width: 64px;
-    height: 64px;
-    color: $primary-blue;
+    box-sizing: content-box;
+    width: 48px;
+    height: 48px;
+    padding: 18px;
+    border-radius: 50%;
+    background: var(--th-tint-green);
+    color: var(--th-teal);
+    font-size: 48px;
   }
 
   h2 {
@@ -53,23 +70,24 @@ $text-light: #666666;
   }
 }
 
-// napomena "Narudžba se obračunava u KM ..."
+// note such as "The order is charged in KM ..."
 @mixin km-note {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: 10px;
   margin: 16px 0 0;
-  padding: 12px;
-  border-radius: 8px;
-  background: $light-blue;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--th-tint-yellow);
+  color: var(--th-navy);
   font-size: 13px;
 
   mat-icon {
     flex-shrink: 0;
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
-    color: $primary-blue;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    color: var(--th-teal);
   }
 }
 
@@ -79,8 +97,8 @@ $text-light: #666666;
   gap: 12px;
   margin-bottom: 16px;
   padding: 12px 16px;
-  border: 1px solid #ef9a9a;
-  border-radius: 8px;
-  background: #ffebee;
-  color: #c62828;
+  border: 1px solid #f2b8b0;
+  border-radius: 14px;
+  background: var(--th-bad-bg);
+  color: var(--th-bad-fg);
 }
