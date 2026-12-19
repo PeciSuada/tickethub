@@ -1,0 +1,58 @@
+// Base element styles: page background, text, links, focus ring, selection, reduced motion.
+
+@mixin base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    // light theme only
+    color-scheme: light;
+    margin: 0;
+    background-color: var(--th-bg);
+    color: var(--th-ink);
+    font: var(--mat-sys-body-medium);
+    font-family: var(--th-font);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--th-font);
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    color: var(--th-teal);
+    text-underline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--th-yellow);
+    color: var(--th-navy);
+  }
+
+  // Keyboard focus: a navy ring is visible on white and mint; dark zones (header, footer) switch to yellow.
+  :focus-visible {
+    outline: 3px solid var(--th-navy);
+    outline-offset: 2px;
+  }
+
+  .mat-mdc-form-field :focus-visible {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

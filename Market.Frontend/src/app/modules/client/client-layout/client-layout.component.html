@@ -1,45 +1,71 @@
-﻿<div class="client-shell">
+<div class="client-shell">
   <app-store-header />
 
-  <main class="client-content">
-    <a mat-stroked-button routerLink="/client/tickets" style="margin-bottom: 16px; margin-right: 8px">
+  <!-- Links of the client area (the backend also enforces the Scanner and Organizer policies) -->
+  <nav class="client-subnav" [attr.aria-label]="'LAYOUT.NAV_SECTIONS' | translate">
+    <a class="sub-link" routerLink="/client/tickets" routerLinkActive="active">
       <mat-icon>confirmation_number</mat-icon>
-      {{ 'TICKETS.LINK' | translate }}
+      <span>{{ 'TICKETS.LINK' | translate }}</span>
     </a>
-    <a mat-stroked-button routerLink="/client/reservations" style="margin-bottom: 16px; margin-right: 8px">
+    <a class="sub-link" routerLink="/client/reservations" routerLinkActive="active">
       <mat-icon>event_seat</mat-icon>
-      {{ 'CLIENT.RESERVATIONS.LINK' | translate }}
+      <span>{{ 'CLIENT.RESERVATIONS.LINK' | translate }}</span>
     </a>
     @if (currentUser.isScanner()) {
-      <!-- Only scanners see this link (the backend also enforces the Scanner policy) -->
-      <a mat-stroked-button routerLink="/client/scanner" style="margin-bottom: 16px; margin-right: 8px">
+      <!-- Only scanners see this link -->
+      <a class="sub-link" routerLink="/client/scanner" routerLinkActive="active">
         <mat-icon>qr_code_scanner</mat-icon>
-        {{ 'SCANNER.LINK' | translate }}
+        <span>{{ 'SCANNER.LINK' | translate }}</span>
       </a>
     }
     @if (currentUser.isOrganizer()) {
-      <!-- Only organizers see these links (the backend also enforces the Organizer policy) -->
-      <a mat-stroked-button routerLink="/client/dashboard" style="margin-bottom: 16px; margin-right: 8px">
+      <!-- Only organizers see these links -->
+      <a class="sub-link" routerLink="/client/dashboard" routerLinkActive="active">
         <mat-icon>insights</mat-icon>
-        {{ 'DASHBOARD.LINK' | translate }}
+        <span>{{ 'DASHBOARD.LINK' | translate }}</span>
       </a>
-      <a mat-stroked-button routerLink="/client/sales-report" style="margin-bottom: 16px; margin-right: 8px">
+      <a class="sub-link" routerLink="/client/sales-report" routerLinkActive="active">
         <mat-icon>assessment</mat-icon>
-        {{ 'SALES_REPORT.LINK' | translate }}
+        <span>{{ 'SALES_REPORT.LINK' | translate }}</span>
       </a>
-      <a mat-stroked-button routerLink="/client/organizer-profile" style="margin-bottom: 16px">
+      <a class="sub-link" routerLink="/client/organizer-profile" routerLinkActive="active">
         <mat-icon>business</mat-icon>
-        {{ 'ORGANIZER_PROFILE.LINK' | translate }}
+        <span>{{ 'ORGANIZER_PROFILE.LINK' | translate }}</span>
       </a>
-      <a mat-stroked-button routerLink="/client/my-events" style="margin-bottom: 16px; margin-left: 8px">
+      <a class="sub-link" routerLink="/client/my-events" routerLinkActive="active">
         <mat-icon>event</mat-icon>
-        {{ 'EVENTS.LINK' | translate }}
+        <span>{{ 'EVENTS.LINK' | translate }}</span>
       </a>
-      <a mat-stroked-button routerLink="/client/promo-codes" style="margin-bottom: 16px; margin-left: 8px">
+      <a class="sub-link" routerLink="/client/promo-codes" routerLinkActive="active">
         <mat-icon>sell</mat-icon>
-        {{ 'PROMO_CODES.LINK' | translate }}
+        <span>{{ 'PROMO_CODES.LINK' | translate }}</span>
       </a>
     }
+  </nav>
+
+  <main class="client-content">
     <router-outlet></router-outlet>
   </main>
+
+  <!-- Footer (global styles: .site-footer in src/styles/_layout.scss) -->
+  <footer class="site-footer">
+    <svg class="site-footer-wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 24C240 54 420 0 700 22S1160 52 1440 12V48H0z" fill="currentColor" />
+    </svg>
+    <div class="site-footer-body">
+      <div class="site-footer-inner">
+        <a routerLink="/" class="footer-brand">
+          <img src="favicon.svg" alt="" width="34" height="34" />
+          <span>TicketHub</span>
+        </a>
+        <p class="footer-tagline">{{ 'LAYOUT.TAGLINE' | translate }}</p>
+        <nav class="footer-links" [attr.aria-label]="'LAYOUT.NAV_FOOTER' | translate">
+          <a routerLink="/events">{{ 'EVENT_SEARCH.NAV' | translate }}</a>
+          <a routerLink="/converter">{{ 'PUBLIC.NAV.CONVERTER' | translate }}</a>
+          <a routerLink="/client/tickets">{{ 'TICKETS.LINK' | translate }}</a>
+        </nav>
+        <p class="footer-copy">&copy; {{ currentYear }} TicketHub</p>
+      </div>
+    </div>
+  </footer>
 </div>

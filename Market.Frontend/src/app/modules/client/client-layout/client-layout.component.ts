@@ -13,4 +13,5 @@ import { CurrentUserService } from '../../../core/services/auth/current-user.ser
 })
 export class ClientLayoutComponent {
   protected currentUser = inject(CurrentUserService);
+  protected readonly currentYear = new Date().getFullYear();
 }

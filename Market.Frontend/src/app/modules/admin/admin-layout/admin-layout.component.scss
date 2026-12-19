@@ -1,20 +1,20 @@
 @use 'sass:color';
 
 // Colors
-$primary-color: #4976b5;
-$primary-light: #6b92c9;
-$primary-dark: #365a8f;
-$accent-color: #5b9bd5;
+$primary-color: #007284;
+$primary-light: #2c97a5;
+$primary-dark: #004162;
+$accent-color: #007284;
 $success-color: #66bb6a;
 $error-color: #ef5350;
 $warning-color: #ffa726;
 $text-primary: #212121;
 $text-secondary: #757575;
 $text-light: #9e9e9e;
-$background-page: linear-gradient(135deg, #f0f5fb 0%, #e3ecf7 100%);
+$background-page: linear-gradient(135deg, #e6f3f0 0%, #cfe6ee 100%);
 $background-card: #ffffff;
-$border-color: #e3e8ef;
-$hover-color: #f5f8fc;
+$border-color: #cfe6ee;
+$hover-color: #f3f9f7;
 $sidebar-bg: #ffffff;
 $sidebar-width: 280px;
 
@@ -29,7 +29,7 @@ $sidebar-width: 280px;
     width: $sidebar-width;
     background: $sidebar-bg;
     border-right: 1px solid $border-color;
-    box-shadow: 4px 0 16px rgba(73, 118, 181, 0.08);
+    box-shadow: 4px 0 16px rgba(0, 114, 132, 0.08);
     display: flex;
     flex-direction: column;
 
@@ -328,7 +328,7 @@ $sidebar-width: 280px;
 
   // Main Content
   .main-content {
-    background: linear-gradient(135deg, #f0f5fb 0%, #e3ecf7 100%);
+    background: linear-gradient(135deg, #e6f3f0 0%, #cfe6ee 100%);
     min-height: 100vh;
     overflow-y: auto;
 
@@ -338,7 +338,7 @@ $sidebar-width: 280px;
     }
 
     &::-webkit-scrollbar-track {
-      background: #e3ecf7;
+      background: #cfe6ee;
     }
 
     &::-webkit-scrollbar-thumb {
@@ -356,7 +356,7 @@ $sidebar-width: 280px;
 .mat-mdc-menu-panel {
   max-width: 240px !important;
   border-radius: 12px !important;
-  box-shadow: 0 8px 24px rgba(73, 118, 181, 0.15) !important;
+  box-shadow: 0 8px 24px rgba(0, 114, 132, 0.15) !important;
 
   .mat-mdc-menu-content {
     padding: 8px !important;
@@ -482,7 +482,7 @@ $sidebar-width: 280px;
 // Dark Mode Support (optional)
 @media (prefers-color-scheme: dark) {
   .sidenav-container {
-    background: linear-gradient(135deg, #1a1f2e 0%, #242b3d 100%);
+    background: linear-gradient(135deg, #06142e 0%, #06142e 100%);
 
     .sidenav {
       background: #1e2530;
@@ -520,7 +520,7 @@ $sidebar-width: 280px;
     }
 
     .main-content {
-      background: linear-gradient(135deg, #1a1f2e 0%, #242b3d 100%);
+      background: linear-gradient(135deg, #06142e 0%, #06142e 100%);
     }
   }
 }

@@ -1,0 +1,163 @@
+// Angular Material (M3) re-pointed to the TicketHub palette.
+// 1) system colour roles, 2) component tokens (buttons, cards, form fields, dialogs, menus),
+// 3) the "3D" bottom edge of filled buttons.
+
+@mixin overrides {
+  html {
+    // ----- colour roles -----
+    --mat-sys-primary: #007284;
+    --mat-sys-on-primary: #ffffff;
+    --mat-sys-primary-container: #cdefe6;
+    --mat-sys-on-primary-container: #004162;
+    --mat-sys-secondary: #004162;
+    --mat-sys-on-secondary: #ffffff;
+    --mat-sys-secondary-container: #cfe6ee;
+    --mat-sys-on-secondary-container: #06142e;
+    --mat-sys-tertiary: #00a58a;
+    --mat-sys-on-tertiary: #06142e;
+    --mat-sys-tertiary-container: #f6f6c4;
+    --mat-sys-on-tertiary-container: #06142e;
+    --mat-sys-surface-tint: #007284;
+    --mat-sys-background: #e6f3f0;
+    --mat-sys-on-background: #06142e;
+    --mat-sys-surface: #ffffff;
+    --mat-sys-on-surface: #06142e;
+    --mat-sys-surface-variant: #e3eeea;
+    --mat-sys-on-surface-variant: #4f6e78;
+    --mat-sys-surface-dim: #d3e4df;
+    --mat-sys-surface-bright: #ffffff;
+    --mat-sys-surface-container-lowest: #ffffff;
+    --mat-sys-surface-container-low: #ffffff;
+    --mat-sys-surface-container: #ffffff;
+    --mat-sys-surface-container-high: #ffffff;
+    --mat-sys-surface-container-highest: #eaf4f1;
+    --mat-sys-outline: #709489;
+    --mat-sys-outline-variant: #dde8e2;
+    --mat-sys-inverse-surface: #06142e;
+    --mat-sys-inverse-on-surface: #e6f3f0;
+    --mat-sys-inverse-primary: #7dd37b;
+
+    // ----- buttons: emerald with navy text, rounded, bold -----
+    --mat-button-filled-container-color: #00a58a;
+    --mat-button-filled-label-text-color: #06142e;
+    --mat-button-filled-state-layer-color: #06142e;
+    --mat-button-filled-ripple-color: rgba(6, 20, 46, 0.12);
+    --mat-button-protected-container-color: #00a58a;
+    --mat-button-protected-label-text-color: #06142e;
+    --mat-button-protected-state-layer-color: #06142e;
+    --mat-button-protected-ripple-color: rgba(6, 20, 46, 0.12);
+    --mat-button-protected-container-elevation-shadow: 0 4px 0 #007284;
+    --mat-button-protected-hover-container-elevation-shadow: 0 2px 0 #007284;
+    --mat-button-protected-focus-container-elevation-shadow: 0 4px 0 #007284;
+    --mat-button-protected-pressed-container-elevation-shadow: 0 0 0 #007284;
+    --mat-button-outlined-outline-width: 2px;
+    --mat-button-outlined-outline-color: #06142e;
+    --mat-button-outlined-label-text-color: #06142e;
+    --mat-button-outlined-state-layer-color: #06142e;
+    --mat-button-text-label-text-color: #007284;
+    --mat-button-text-state-layer-color: #007284;
+    --mat-button-tonal-container-color: #cfe6ee;
+    --mat-button-tonal-label-text-color: #06142e;
+    --mat-button-tonal-state-layer-color: #06142e;
+
+    @each $variant in (filled, protected, outlined, tonal) {
+      --mat-button-#{$variant}-container-shape: 14px;
+      --mat-button-#{$variant}-container-height: 44px;
+      --mat-button-#{$variant}-horizontal-padding: 22px;
+      --mat-button-#{$variant}-label-text-weight: 700;
+      --mat-button-#{$variant}-label-text-tracking: 0;
+    }
+    --mat-button-text-container-shape: 12px;
+    --mat-button-text-label-text-weight: 700;
+    --mat-button-text-label-text-tracking: 0;
+
+    // ----- cards: white, rounded, soft shadow instead of a border -----
+    --mat-card-elevated-container-color: #ffffff;
+    --mat-card-elevated-container-shape: 22px;
+    --mat-card-elevated-container-elevation: 0 8px 24px rgba(6, 20, 46, 0.08);
+    --mat-card-outlined-container-color: #ffffff;
+    --mat-card-outlined-container-shape: 22px;
+    --mat-card-outlined-container-elevation: 0 8px 24px rgba(6, 20, 46, 0.08);
+    --mat-card-outlined-outline-width: 0px;
+    --mat-card-filled-container-shape: 22px;
+
+    // ----- form fields (outline appearance) -----
+    --mat-form-field-outlined-container-shape: 14px;
+    --mat-form-field-outlined-outline-color: #709489;
+    --mat-form-field-outlined-hover-outline-color: #06142e;
+    --mat-form-field-outlined-focus-outline-color: #00a58a;
+    --mat-form-field-outlined-outline-width: 2px;
+    --mat-form-field-outlined-focus-outline-width: 3px;
+    --mat-form-field-outlined-label-text-color: #4f6e78;
+    --mat-form-field-outlined-focus-label-text-color: #007284;
+
+    // ----- dialogs, menus, snackbars -----
+    --mat-dialog-container-color: #ffffff;
+    --mat-dialog-container-shape: 24px;
+    --mat-dialog-subhead-weight: 700;
+    --mat-dialog-subhead-tracking: -0.02em;
+    --mat-dialog-subhead-color: #06142e;
+    --mat-menu-container-color: #ffffff;
+    --mat-menu-container-shape: 16px;
+    --mat-snack-bar-container-shape: 14px;
+  }
+
+  // color="warn" (cancel and delete actions) keeps a red meaning
+  .mat-mdc-button.mat-warn,
+  .mat-mdc-outlined-button.mat-warn,
+  .mat-mdc-icon-button.mat-warn {
+    --mat-button-text-label-text-color: #ba1a1a;
+    --mat-button-text-state-layer-color: #ba1a1a;
+    --mat-button-outlined-label-text-color: #ba1a1a;
+    --mat-button-outlined-outline-color: #ba1a1a;
+    --mat-button-outlined-state-layer-color: #ba1a1a;
+    --mat-icon-button-icon-color: #ba1a1a;
+    --mat-icon-button-state-layer-color: #ba1a1a;
+  }
+
+  .mat-mdc-unelevated-button.mat-warn,
+  .mat-mdc-raised-button.mat-warn {
+    --mat-button-filled-container-color: #ba1a1a;
+    --mat-button-filled-label-text-color: #ffffff;
+    --mat-button-filled-state-layer-color: #ffffff;
+    --mat-button-protected-container-color: #ba1a1a;
+    --mat-button-protected-label-text-color: #ffffff;
+    --mat-button-protected-state-layer-color: #ffffff;
+    --mat-button-protected-container-elevation-shadow: 0 4px 0 #8a1f11;
+    --mat-button-protected-hover-container-elevation-shadow: 0 2px 0 #8a1f11;
+    --mat-button-protected-focus-container-elevation-shadow: 0 4px 0 #8a1f11;
+    --th-emerald-shadow: #8a1f11;
+  }
+
+  // The filled / raised buttons get a solid bottom edge that "presses in" on hover and click.
+  .mat-mdc-unelevated-button:not(.mat-mdc-button-disabled) {
+    box-shadow: 0 4px 0 var(--th-emerald-shadow);
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease;
+
+    &:hover {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--th-emerald-shadow);
+    }
+
+    &:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 var(--th-emerald-shadow);
+    }
+  }
+
+  .mat-mdc-raised-button:not(.mat-mdc-button-disabled) {
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease;
+
+    &:hover {
+      transform: translateY(2px);
+    }
+
+    &:active {
+      transform: translateY(4px);
+    }
+  }
+}

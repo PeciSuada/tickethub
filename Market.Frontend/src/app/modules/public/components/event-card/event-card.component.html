@@ -1,0 +1,40 @@
+<article class="ev" [class]="'ev tint-' + scene">
+  <a class="ev-media" [routerLink]="['/events', event.id]" tabindex="-1" aria-hidden="true">
+    @if (event.imageUrl | apiUrl; as src) {
+      <img [src]="src" alt="" loading="lazy" />
+    } @else {
+      <img [src]="illustration" alt="" loading="lazy" />
+    }
+    <span class="ev-date">
+      <strong>{{ event.startsAtUtc | date: 'dd' }}</strong>
+      <small>{{ event.startsAtUtc | date: 'MMM' | uppercase }}</small>
+    </span>
+    <span class="ev-tag">{{ event.eventCategoryName }}</span>
+  </a>
+
+  <div class="ev-body">
+    <h3 class="ev-title">
+      <a [routerLink]="['/events', event.id]">{{ event.title }}</a>
+    </h3>
+    <p class="ev-meta">
+      <mat-icon aria-hidden="true">place</mat-icon>
+      <span>{{ event.venueName }}, {{ event.cityName }}</span>
+    </p>
+    <p class="ev-meta">
+      <mat-icon aria-hidden="true">schedule</mat-icon>
+      <span>{{ event.startsAtUtc | date: 'dd.MM.yyyy HH:mm' }}</span>
+    </p>
+  </div>
+
+  <div class="ev-foot">
+    <div class="ev-price">
+      @if (event.minPrice != null) {
+        <small>{{ 'EVENT_SEARCH.FROM_PRICE' | translate }}</small>
+        <strong>{{ event.minPrice | money }}</strong>
+      }
+    </div>
+    <a mat-flat-button [routerLink]="['/events', event.id]">
+      {{ 'EVENT_DETAILS.OPEN' | translate }}
+    </a>
+  </div>
+</article>

@@ -1,60 +1,59 @@
 <header class="store-header">
-  <a routerLink="/" class="brand">
-    <mat-icon>storefront</mat-icon>
-    <span>TicketHub</span>
-  </a>
-
-  <nav class="store-nav">
-    <a mat-button class="nav-button" routerLink="/events" routerLinkActive="active">
-      <mat-icon>event</mat-icon>
-      <span class="nav-label">{{ 'EVENT_SEARCH.NAV' | translate }}</span>
+  <div class="header-inner">
+    <a routerLink="/" class="brand" aria-label="TicketHub">
+      <img class="brand-logo" src="favicon.svg" alt="" width="36" height="36" />
+      <span class="brand-name">TicketHub</span>
     </a>
 
-    <a mat-button class="nav-button" routerLink="/search" routerLinkActive="active">
-      <mat-icon>search</mat-icon>
-      <span class="nav-label">{{ 'PUBLIC.NAV.SEARCH_PRODUCTS' | translate }}</span>
-    </a>
-
-    <a mat-button class="nav-button" routerLink="/converter" routerLinkActive="active">
-      <mat-icon>currency_exchange</mat-icon>
-      <span class="nav-label">{{ 'PUBLIC.NAV.CONVERTER' | translate }}</span>
-    </a>
-
-    <app-currency-selector />
-
-    @if (currentUser.isAuthenticated()) {
-      <button mat-flat-button class="nav-button" type="button" [matMenuTriggerFor]="accountMenu">
-        <mat-icon>account_circle</mat-icon>
-        <span class="nav-label">{{ 'PUBLIC.NAV.MY_ACCOUNT' | translate }}</span>
-      </button>
-
-      <mat-menu #accountMenu="matMenu">
-        <div class="account-email">{{ currentUser.currentUser()?.email }}</div>
-        <a mat-menu-item routerLink="/client/orders">
-          <mat-icon>receipt_long</mat-icon>
-          <span>{{ 'PUBLIC.NAV.MY_ORDERS' | translate }}</span>
-        </a>
-        <a mat-menu-item routerLink="/client/profile">
-          <mat-icon>manage_accounts</mat-icon>
-          <span>{{ 'PUBLIC.NAV.MY_PROFILE' | translate }}</span>
-        </a>
-        @if (currentUser.isAdmin()) {
-          <a mat-menu-item routerLink="/admin">
-            <mat-icon>admin_panel_settings</mat-icon>
-            <span>{{ 'PUBLIC.NAV.ADMIN_PANEL' | translate }}</span>
-          </a>
-        }
-        <mat-divider></mat-divider>
-        <a mat-menu-item routerLink="/auth/logout">
-          <mat-icon>logout</mat-icon>
-          <span>{{ 'PUBLIC.NAV.LOGOUT' | translate }}</span>
-        </a>
-      </mat-menu>
-    } @else {
-      <a mat-flat-button class="nav-button" routerLink="/auth/login">
-        <mat-icon>login</mat-icon>
-        <span class="nav-label">{{ 'PUBLIC.NAV.LOGIN' | translate }}</span>
+    <nav class="store-nav" [attr.aria-label]="'LAYOUT.NAV_MAIN' | translate">
+      <a class="nav-link" routerLink="/events" routerLinkActive="active" [attr.aria-label]="'EVENT_SEARCH.NAV' | translate">
+        <mat-icon>event</mat-icon>
+        <span class="nav-label">{{ 'EVENT_SEARCH.NAV' | translate }}</span>
       </a>
-    }
-  </nav>
+
+      <a class="nav-link" routerLink="/converter" routerLinkActive="active" [attr.aria-label]="'PUBLIC.NAV.CONVERTER' | translate">
+        <mat-icon>currency_exchange</mat-icon>
+        <span class="nav-label">{{ 'PUBLIC.NAV.CONVERTER' | translate }}</span>
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <app-currency-selector />
+
+      @if (currentUser.isAuthenticated()) {
+        <button type="button" class="header-cta" [matMenuTriggerFor]="accountMenu" [attr.aria-label]="'PUBLIC.NAV.MY_ACCOUNT' | translate">
+          <mat-icon>account_circle</mat-icon>
+          <span class="nav-label">{{ 'PUBLIC.NAV.MY_ACCOUNT' | translate }}</span>
+        </button>
+
+        <mat-menu #accountMenu="matMenu">
+          <div class="account-email">{{ currentUser.currentUser()?.email }}</div>
+          <a mat-menu-item routerLink="/client/orders">
+            <mat-icon>receipt_long</mat-icon>
+            <span>{{ 'PUBLIC.NAV.MY_ORDERS' | translate }}</span>
+          </a>
+          <a mat-menu-item routerLink="/client/profile">
+            <mat-icon>manage_accounts</mat-icon>
+            <span>{{ 'PUBLIC.NAV.MY_PROFILE' | translate }}</span>
+          </a>
+          @if (currentUser.isAdmin()) {
+            <a mat-menu-item routerLink="/admin">
+              <mat-icon>admin_panel_settings</mat-icon>
+              <span>{{ 'PUBLIC.NAV.ADMIN_PANEL' | translate }}</span>
+            </a>
+          }
+          <mat-divider></mat-divider>
+          <a mat-menu-item routerLink="/auth/logout">
+            <mat-icon>logout</mat-icon>
+            <span>{{ 'PUBLIC.NAV.LOGOUT' | translate }}</span>
+          </a>
+        </mat-menu>
+      } @else {
+        <a class="header-cta" routerLink="/auth/login">
+          <mat-icon>login</mat-icon>
+          <span class="nav-label">{{ 'PUBLIC.NAV.LOGIN' | translate }}</span>
+        </a>
+      }
+    </div>
+  </div>
 </header>

@@ -2,27 +2,27 @@
 @use '../../shared/styles/order-status';
 
 // Main colors
-$primary-color: #4976b5;
-$primary-light: #6b96d1;
-$primary-lighter: #e8f0f9;
-$primary-dark: #3a5e91;
+$primary-color: #007284;
+$primary-light: #2c97a5;
+$primary-lighter: #e6f3f0;
+$primary-dark: #004162;
 
-$text-primary: #2c3e50;
+$text-primary: #06142e;
 $text-secondary: #546e7a;
 $text-muted: #90a4ae;
 
 $success-color: #66bb6a;
 $error-color: #ef5350;
 
-$border-color: rgba(73, 118, 181, 0.15);
-$hover-bg: rgba(73, 118, 181, 0.04);
+$border-color: rgba(0, 114, 132, 0.15);
+$hover-bg: rgba(0, 114, 132, 0.04);
 
 // Container
 .container {
   padding: 24px;
   max-width: 1600px;
   margin: 0 auto;
-  background: linear-gradient(135deg, #f0f5fb 0%, #e3ecf7 100%);
+  background: linear-gradient(135deg, #e6f3f0 0%, #cfe6ee 100%);
   min-height: 100vh;
 }
 
@@ -32,7 +32,7 @@ $hover-bg: rgba(73, 118, 181, 0.04);
   border-radius: 16px;
   padding: 24px 32px;
   margin-bottom: 24px;
-  box-shadow: 0 2px 8px rgba(73, 118, 181, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 114, 132, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
   border: 1px solid $border-color;
 
   .header-card-content {
@@ -55,7 +55,7 @@ $hover-bg: rgba(73, 118, 181, 0.04);
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 12px rgba(73, 118, 181, 0.25);
+        box-shadow: 0 4px 12px rgba(0, 114, 132, 0.25);
 
         mat-icon {
           color: white;
@@ -113,7 +113,7 @@ $hover-bg: rgba(73, 118, 181, 0.04);
         }
 
         &:hover:not(:disabled) {
-          background-color: rgba(73, 118, 181, 0.08);
+          background-color: rgba(0, 114, 132, 0.08);
         }
 
         &:disabled {
@@ -175,14 +175,14 @@ $hover-bg: rgba(73, 118, 181, 0.04);
   background: white;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(73, 118, 181, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 114, 132, 0.08);
   border: 1px solid $border-color;
 
   .orders-table {
     width: 100%;
 
     th {
-      background: linear-gradient(135deg, $primary-lighter 0%, #f5f9fd 100%);
+      background: linear-gradient(135deg, $primary-lighter 0%, #f3f9f7 100%);
       border-bottom: 2px solid $primary-color;
       font-weight: 600;
       color: $primary-dark;
@@ -265,7 +265,7 @@ $hover-bg: rgba(73, 118, 181, 0.04);
 
         &.view-btn {
           color: $primary-color;
-          background: rgba(73, 118, 181, 0.08);
+          background: rgba(0, 114, 132, 0.08);
 
           &:hover:not(:disabled) {
             background: $primary-lighter;
@@ -321,7 +321,7 @@ $hover-bg: rgba(73, 118, 181, 0.04);
             font-size: 72px;
             width: 72px;
             height: 72px;
-            color: rgba(73, 118, 181, 0.3);
+            color: rgba(0, 114, 132, 0.3);
           }
 
           p {

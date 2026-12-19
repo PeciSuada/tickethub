@@ -1,0 +1,55 @@
+// TicketHub design tokens as CSS custom properties (usable from every component stylesheet).
+// Palette: navy / deep blue / teal / emerald / lime / yellow on soft mint backgrounds.
+// Rules of use: emerald = main action (navy text on it), teal = text and links on light surfaces,
+// yellow = accent only (badges, active states, highlights).
+
+@mixin root {
+  :root {
+    // brand colours
+    --th-navy: #06142e;
+    --th-deep: #004162;
+    --th-teal: #007284;
+    --th-emerald: #00a58a;
+    --th-lime: #7dd37b;
+    --th-yellow: #f9f871;
+
+    // darker shades used as the "bottom edge" of the 3D buttons
+    --th-emerald-shadow: #007284;
+    --th-yellow-shadow: #c9c23a;
+
+    // surfaces
+    --th-bg: #e6f3f0;
+    --th-surface: #ffffff;
+    --th-field: #f6fbf9;
+    --th-line: #dde8e2;
+    --th-tint-blue: #cfe6ee;
+    --th-tint-green: #cdefe6;
+    --th-tint-yellow: #f6f6c4;
+    --th-tint-lime: #dcf3d6;
+
+    // text
+    --th-ink: #06142e;
+    --th-ink-soft: #4f6e78;
+
+    // status chips (background / text), all pairs above 4.5:1
+    --th-ok-bg: #d5f2d6;
+    --th-ok-fg: #0b5a2b;
+    --th-wait-bg: #f9f871;
+    --th-wait-fg: #06142e;
+    --th-info-bg: #d3e8ee;
+    --th-info-fg: #004162;
+    --th-bad-bg: #ffe0dc;
+    --th-bad-fg: #8a1f11;
+
+    // shape and depth
+    --th-radius-s: 10px;
+    --th-radius-m: 14px;
+    --th-radius-l: 22px;
+    --th-shadow-card: 0 8px 24px rgba(6, 20, 46, 0.08);
+    --th-shadow-lift: 0 18px 32px rgba(6, 20, 46, 0.16);
+
+    // type
+    --th-font: 'Space Grotesk', system-ui, 'Segoe UI', sans-serif;
+    --th-mono: 'Space Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  }
+}

@@ -1,4 +1,39 @@
 {
+  "HOME": {
+    "BADGE": "Live seat reservation",
+    "TITLE_1": "Your seat is waiting.",
+    "TITLE_2": "Take it.",
+    "LEAD": "Pick the exact seat on the venue plan, pay in KM or EUR and get your QR ticket on your phone right away.",
+    "BROWSE": "Browse events",
+    "HOW_LINK": "How it works",
+    "QR_READY": "QR ticket ready",
+    "SEARCH_LABEL": "Event or performer",
+    "SEARCH_PLACEHOLDER": "Search events",
+    "CITY_LABEL": "City",
+    "SEARCH_BUTTON": "Search",
+    "ALL_EVENTS": "All events",
+    "NEXT_TITLE": "Coming up in your city",
+    "ALL_EVENTS_LINK": "All events \u2192",
+    "HOW_TITLE": "How it works",
+    "HOW_LEAD": "Four steps from idea to entrance.",
+    "STEP_1_TITLE": "Find an event",
+    "STEP_1_TEXT": "Filter by city, date and event category.",
+    "STEP_2_TITLE": "Choose seats",
+    "STEP_2_TEXT": "The exact place on the venue plan, every category has its own colour and price.",
+    "STEP_3_TITLE": "Pay in KM or EUR",
+    "STEP_3_TEXT": "The reservation is held for a limited time while you finish the payment.",
+    "STEP_4_TITLE": "Scan at the door",
+    "STEP_4_TEXT": "The QR ticket is valid for one entry and is checked instantly.",
+    "JOIN_TITLE": "Ready for your first event?",
+    "JOIN_TEXT": "Log in, pick a seat and the ticket is yours.",
+    "JOIN_BUTTON": "Log in"
+  },
+  "LAYOUT": {
+    "NAV_MAIN": "Main navigation",
+    "NAV_SECTIONS": "My area",
+    "NAV_FOOTER": "Footer",
+    "TAGLINE": "Pick an event and a seat, then pay. Your QR ticket is ready right away."
+  },
   "APP": {
     "TITLE": "Welcome to our app",
     "DESCRIPTION": "This is an example of localization."

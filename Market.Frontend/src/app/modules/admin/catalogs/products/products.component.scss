@@ -1,16 +1,16 @@
-// Glavne boje - teget paleta #4976b5
-$primary-color: #4976b5;
-$primary-light: #6b96d1;
-$primary-lighter: #e8f0f9;
-$primary-dark: #3a5e91;
+// Glavne boje - teget paleta #007284
+$primary-color: #007284;
+$primary-light: #2c97a5;
+$primary-lighter: #e6f3f0;
+$primary-dark: #004162;
 
-$secondary-color: #5a8ac9;
-$accent-color: #7ba7db;
+$secondary-color: #007284;
+$accent-color: #2c97a5;
 
-$bg-gradient-start: #f0f5fb;
-$bg-gradient-end: #e3ecf7;
+$bg-gradient-start: #e6f3f0;
+$bg-gradient-end: #cfe6ee;
 
-$text-primary: #2c3e50;
+$text-primary: #06142e;
 $text-secondary: #546e7a;
 $text-disabled: #90a4ae;
 
@@ -18,8 +18,8 @@ $success-color: #66bb6a;
 $error-color: #ef5350;
 $warning-color: #ffa726;
 
-$border-color: rgba(73, 118, 181, 0.15);
-$hover-bg: rgba(73, 118, 181, 0.04);
+$border-color: rgba(0, 114, 132, 0.15);
+$hover-bg: rgba(0, 114, 132, 0.04);
 
 // Container
 .container {
@@ -36,12 +36,12 @@ $hover-bg: rgba(73, 118, 181, 0.04);
   border-radius: 16px;
   padding: 24px 32px;
   margin-bottom: 24px;
-  box-shadow: 0 2px 8px rgba(73, 118, 181, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 114, 132, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
   border: 1px solid $border-color;
   transition: all 0.3s ease;
 
   &:hover {
-    box-shadow: 0 4px 16px rgba(73, 118, 181, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 114, 132, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08);
   }
 
   .header-card-content {
@@ -70,7 +70,7 @@ $hover-bg: rgba(73, 118, 181, 0.04);
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 12px rgba(73, 118, 181, 0.25);
+        box-shadow: 0 4px 12px rgba(0, 114, 132, 0.25);
         flex-shrink: 0;
       }
 
@@ -110,7 +110,7 @@ $hover-bg: rgba(73, 118, 181, 0.04);
           .mdc-notched-outline__leading,
           .mdc-notched-outline__notch,
           .mdc-notched-outline__trailing {
-            border-color: rgba(73, 118, 181, 0.3) !important;
+            border-color: rgba(0, 114, 132, 0.3) !important;
           }
 
           .mat-mdc-form-field.mat-focused {
@@ -147,7 +147,7 @@ $hover-bg: rgba(73, 118, 181, 0.04);
         padding: 0 24px;
         height: 44px;
         border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(73, 118, 181, 0.25);
+        box-shadow: 0 4px 12px rgba(0, 114, 132, 0.25);
         transition: all 0.3s ease;
 
         mat-icon {
@@ -156,7 +156,7 @@ $hover-bg: rgba(73, 118, 181, 0.04);
 
         &:hover {
           transform: translateY(-2px);
-          box-shadow: 0 6px 20px rgba(73, 118, 181, 0.35);
+          box-shadow: 0 6px 20px rgba(0, 114, 132, 0.35);
         }
 
         &:active {
@@ -176,7 +176,7 @@ $hover-bg: rgba(73, 118, 181, 0.04);
   padding: 80px 20px;
   background: white;
   border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(73, 118, 181, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 114, 132, 0.08);
   border: 1px solid $border-color;
   color: $text-secondary;
   font-size: 16px;
@@ -225,14 +225,14 @@ $hover-bg: rgba(73, 118, 181, 0.04);
   background: white;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(73, 118, 181, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 114, 132, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
   border: 1px solid $border-color;
 
   table {
     width: 100%;
 
     th {
-      background: linear-gradient(135deg, $primary-lighter 0%, #f5f9fd 100%);
+      background: linear-gradient(135deg, $primary-lighter 0%, #f3f9f7 100%);
       border-bottom: 2px solid $primary-color;
       font-weight: 600;
       color: $primary-dark;
@@ -319,7 +319,7 @@ $hover-bg: rgba(73, 118, 181, 0.04);
           content: 'inbox';
           font-family: 'Material Icons';
           font-size: 64px;
-          color: rgba(73, 118, 181, 0.3);
+          color: rgba(0, 114, 132, 0.3);
           display: block;
           margin-bottom: 16px;
         }
@@ -463,7 +463,7 @@ $hover-bg: rgba(73, 118, 181, 0.04);
   height: 48px;
   border-radius: 8px;
   overflow: hidden;
-  background: #e8f0f9;
+  background: #e6f3f0;
   color: #90a4ae;
 
   img {

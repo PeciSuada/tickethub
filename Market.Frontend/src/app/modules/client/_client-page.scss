@@ -1,29 +1,42 @@
-// Zajednički stilovi stranica klijentskog dijela (narudžbe, detalji narudžbe).
-// Koristi se kao: @use '../client-page';  pa  .orders-page { @include client-page.page; }
+// Shared styles of the client area pages (orders, order details, tickets, dashboard ...).
+// Usage: @use '../client-page';  then  .orders-page { @include client-page.page; }
+// The colour variables keep their old names so existing component stylesheets still compile;
+// the values follow the TicketHub palette (see src/styles/_tokens.scss).
 
-$primary-blue: #4a90e2;
-$light-blue: #e8f4fd;
-$text-light: #666666;
+$primary-blue: #007284;
+$light-blue: #e3f1ee;
+$text-light: #4f6e78;
 
 @mixin page {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 32px 20px 64px;
+  padding: 24px 20px 64px;
 }
 
+// Page title: a tilted yellow badge with the icon, then the heading.
 @mixin page-title {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   margin: 0;
-  font-size: 28px;
+  color: var(--th-navy);
+  font-size: 32px;
   font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 
   mat-icon {
-    font-size: 32px;
-    width: 32px;
-    height: 32px;
-    color: $primary-blue;
+    box-sizing: content-box;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    padding: 10px;
+    border-radius: 14px;
+    background: var(--th-yellow);
+    box-shadow: 0 4px 0 var(--th-yellow-shadow);
+    color: var(--th-navy);
+    font-size: 26px;
+    transform: rotate(-4deg);
   }
 }
 
@@ -37,32 +50,39 @@ $text-light: #666666;
   color: $text-light;
 
   .state-icon {
-    font-size: 56px;
-    width: 56px;
-    height: 56px;
-    color: $primary-blue;
+    box-sizing: content-box;
+    width: 44px;
+    height: 44px;
+    padding: 16px;
+    border-radius: 50%;
+    background: var(--th-tint-green);
+    color: var(--th-teal);
+    font-size: 44px;
 
     &.error {
-      color: #c62828;
+      background: var(--th-bad-bg);
+      color: var(--th-bad-fg);
     }
   }
 }
 
+// note such as "The order is charged in KM ..."
 @mixin km-note {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: 10px;
   margin: 16px;
-  padding: 12px;
-  border-radius: 8px;
-  background: $light-blue;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--th-tint-yellow);
+  color: var(--th-navy);
   font-size: 13px;
 
   mat-icon {
     flex-shrink: 0;
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
-    color: $primary-blue;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    color: var(--th-teal);
   }
 }

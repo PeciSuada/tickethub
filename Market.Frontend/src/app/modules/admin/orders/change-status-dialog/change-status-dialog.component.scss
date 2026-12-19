@@ -1,10 +1,10 @@
 @use '../../../shared/styles/order-status';
 
-$primary-color: #4976b5;
-$text-primary: #2c3e50;
+$primary-color: #007284;
+$text-primary: #06142e;
 $text-secondary: #546e7a;
 $text-muted: #90a4ae;
-$border-color: rgba(73, 118, 181, 0.15);
+$border-color: rgba(0, 114, 132, 0.15);
 
 .dialog-container {
   display: flex;
@@ -51,7 +51,7 @@ $border-color: rgba(73, 118, 181, 0.15);
   flex-direction: column;
   gap: 8px;
   padding: 16px;
-  background: rgba(73, 118, 181, 0.05);
+  background: rgba(0, 114, 132, 0.05);
   border-radius: 8px;
 
   .order-ref,
@@ -123,8 +123,8 @@ $border-color: rgba(73, 118, 181, 0.15);
     transition: all 0.2s ease;
 
     &:hover {
-      background-color: rgba(73, 118, 181, 0.03);
-      border-color: rgba(73, 118, 181, 0.3);
+      background-color: rgba(0, 114, 132, 0.03);
+      border-color: rgba(0, 114, 132, 0.3);
     }
 
     ::ng-deep {
@@ -139,7 +139,7 @@ $border-color: rgba(73, 118, 181, 0.15);
     }
 
     &.mat-radio-checked {
-      background-color: rgba(73, 118, 181, 0.08);
+      background-color: rgba(0, 114, 132, 0.08);
       border-color: $primary-color;
     }
   }

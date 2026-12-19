@@ -1,10 +1,12 @@
-
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
+// TicketHub global styles.
+// 1) Angular Material M3 theme (system tokens), 2) the TicketHub design system in src/styles/*.
+// The partials only define mixins, so the order of the includes below is the order in the CSS:
+// the Material theme comes first and our tokens override it afterwards.
 @use '@angular/material' as mat;
+@use 'styles/tokens';
+@use 'styles/material';
+@use 'styles/base';
+@use 'styles/layout';
 
 html {
   @include mat.theme((
@@ -12,98 +14,50 @@ html {
       primary: mat.$azure-palette,
       tertiary: mat.$blue-palette,
     ),
-    typography: Roboto,
+    typography: (
+      plain-family: 'Space Grotesk, system-ui, Segoe UI, sans-serif',
+      brand-family: 'Space Grotesk, system-ui, Segoe UI, sans-serif',
+      bold-weight: 700,
+      medium-weight: 600,
+      regular-weight: 400,
+    ),
     density: 0,
   ));
 }
 
-body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: light;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
-  margin: 0;
-}
-
-
-html, body {
-  height: 100%;
-}
-
-body {
-  margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
-}
-
-
-
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
-
-
-// Add this to your global styles.scss
+@include tokens.root;
+@include material.overrides;
+@include base.base;
+@include layout.site-footer;
 
 // ===========================
 // TOASTER / SNACKBAR STYLES
+// (classes are set by ToasterService)
 // ===========================
+.snackbar-success,
+.snackbar-error,
+.snackbar-warning,
+.snackbar-info {
+  --mat-snack-bar-button-color: currentColor;
+  font-weight: 600;
+}
 
 .snackbar-success {
-  background-color: #4caf50 !important;
-  color: white !important;
-
-  .mat-mdc-snack-bar-label {
-    color: white !important;
-  }
-
-  .mat-mdc-button {
-    color: white !important;
-  }
+  --mat-snack-bar-container-color: #0b5a2b;
+  --mat-snack-bar-supporting-text-color: #ffffff;
 }
 
 .snackbar-error {
-  background-color: #f44336 !important;
-  color: white !important;
-
-  .mat-mdc-snack-bar-label {
-    color: white !important;
-  }
-
-  .mat-mdc-button {
-    color: white !important;
-  }
+  --mat-snack-bar-container-color: #8a1f11;
+  --mat-snack-bar-supporting-text-color: #ffffff;
 }
 
 .snackbar-warning {
-  background-color: #ff9800 !important;
-  color: white !important;
-
-  .mat-mdc-snack-bar-label {
-    color: white !important;
-  }
-
-  .mat-mdc-button {
-    color: white !important;
-  }
+  --mat-snack-bar-container-color: #f9f871;
+  --mat-snack-bar-supporting-text-color: #06142e;
 }
 
 .snackbar-info {
-  background-color: #2196f3 !important;
-  color: white !important;
-
-  .mat-mdc-snack-bar-label {
-    color: white !important;
-  }
-
-  .mat-mdc-button {
-    color: white !important;
-  }
+  --mat-snack-bar-container-color: #004162;
+  --mat-snack-bar-supporting-text-color: #ffffff;
 }

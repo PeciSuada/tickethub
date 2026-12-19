@@ -1,128 +1,154 @@
-<!-- Početna (landing) stranica – prikazuje se u <router-outlet> javnog layouta -->
-<div class="landing-page">
-  <!-- Hero Section -->
-  <section class="hero-section">
-    <div class="hero-content">
+<!-- Home page: hero with quick search, categories, next events, how it works -->
+<div class="home">
+  <section class="hero">
+    <div class="hero-inner">
       <div class="hero-text">
-        <div class="logo-container">
-          <mat-icon class="logo-icon">storefront</mat-icon>
-          <h1 class="brand-name">TicketHub</h1>
-        </div>
-        <h2 class="hero-title">{{ 'LANDING.HERO_TITLE' | translate }}</h2>
-        <p class="hero-description">{{ 'LANDING.HERO_DESCRIPTION' | translate }}</p>
+        <span class="hero-badge">{{ 'HOME.BADGE' | translate }}</span>
+        <h1>
+          {{ 'HOME.TITLE_1' | translate }}
+          <span class="accent">{{ 'HOME.TITLE_2' | translate }}</span>
+        </h1>
+        <p class="hero-lead">{{ 'HOME.LEAD' | translate }}</p>
         <div class="hero-actions">
-          <a mat-raised-button color="primary" class="cta-button" routerLink="/search">
-            <mat-icon>shopping_bag</mat-icon>
-            {{ 'LANDING.BROWSE_PRODUCTS' | translate }}
+          <a mat-flat-button class="cta" routerLink="/events">
+            {{ 'HOME.BROWSE' | translate }}
+            <mat-icon iconPositionEnd>arrow_forward</mat-icon>
           </a>
-          @if (currentUser.isAuthenticated()) {
-            <a mat-stroked-button class="secondary-button" routerLink="/client/orders">
-              <mat-icon>receipt_long</mat-icon>
-              {{ 'PUBLIC.NAV.MY_ORDERS' | translate }}
-            </a>
-          } @else {
-            <a mat-stroked-button class="secondary-button" routerLink="/auth/login">
-              <mat-icon>login</mat-icon>
-              {{ 'PUBLIC.NAV.LOGIN' | translate }}
-            </a>
-          }
+          <a mat-stroked-button class="ghost" href="#how">{{ 'HOME.HOW_LINK' | translate }}</a>
         </div>
       </div>
-      <div class="hero-image">
-        <div class="floating-card card-1">
-          <mat-icon>inventory_2</mat-icon>
-          <span>{{ 'LANDING.STATS_PRODUCTS' | translate: { count: home?.stats?.totalProducts ?? 0 } }}</span>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-ticket art-ticket-1">
+          <img src="illustrations/sport.svg" alt="" />
         </div>
-        <div class="floating-card card-2">
-          <mat-icon>category</mat-icon>
-          <span>{{ 'LANDING.STATS_CATEGORIES' | translate: { count: home?.stats?.totalCategories ?? 0 } }}</span>
+        <div class="art-ticket art-ticket-2">
+          <img src="illustrations/koncert.svg" alt="" />
         </div>
-        <div class="floating-card card-3">
-          <mat-icon>currency_exchange</mat-icon>
-          <span>{{ 'LANDING.STATS_CURRENCIES' | translate }}</span>
-        </div>
+        <span class="art-chip">
+          <mat-icon>qr_code_2</mat-icon>
+          {{ 'HOME.QR_READY' | translate }}
+        </span>
       </div>
+    </div>
+
+    <svg class="hero-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 30C260 68 520 0 800 28S1220 58 1440 14V60H0z" fill="currentColor" />
+    </svg>
+  </section>
+
+  <form class="quick-search" (submit)="$event.preventDefault(); search()" role="search">
+    <label class="qs-field qs-grow">
+      <span>{{ 'HOME.SEARCH_LABEL' | translate }}</span>
+      <input type="search" [formControl]="searchControl" [placeholder]="'HOME.SEARCH_PLACEHOLDER' | translate" autocomplete="off" />
+    </label>
+    <label class="qs-field">
+      <span>{{ 'HOME.CITY_LABEL' | translate }}</span>
+      <select [formControl]="cityControl">
+        <option [ngValue]="null">{{ 'EVENT_SEARCH.ALL_CITIES' | translate }}</option>
+        @for (city of cities; track city.id) {
+          <option [ngValue]="city.id">{{ city.name }}</option>
+        }
+      </select>
+    </label>
+    <button mat-flat-button type="submit" class="qs-button">
+      <mat-icon>search</mat-icon>
+      {{ 'HOME.SEARCH_BUTTON' | translate }}
+    </button>
+  </form>
+
+  @if (categories.length > 0) {
+    <nav class="chips" [attr.aria-label]="'EVENT_SEARCH.CATEGORY_LABEL' | translate">
+      <a class="chip chip-all" routerLink="/events">{{ 'HOME.ALL_EVENTS' | translate }}</a>
+      @for (category of categories; track category.id) {
+        <a class="chip" routerLink="/events" [queryParams]="{ categoryId: category.id }">{{ category.name }}</a>
+      }
+    </nav>
+  }
+
+  <section class="section">
+    <div class="section-head">
+      <h2>{{ 'HOME.NEXT_TITLE' | translate }}</h2>
+      <a class="section-link" routerLink="/events">{{ 'HOME.ALL_EVENTS_LINK' | translate }}</a>
+    </div>
+
+    @if (isLoading) {
+      <div class="state">
+        <mat-spinner diameter="48"></mat-spinner>
+        <p>{{ 'EVENT_SEARCH.LOADING' | translate }}</p>
+      </div>
+    } @else if (errorMessage) {
+      <div class="state">
+        <mat-icon class="state-icon">error_outline</mat-icon>
+        <p>{{ errorMessage }}</p>
+        <button mat-stroked-button type="button" (click)="loadEvents()">
+          <mat-icon>refresh</mat-icon>
+          {{ 'COMMON.RETRY' | translate }}
+        </button>
+      </div>
+    } @else if (events.length === 0) {
+      <div class="state">
+        <mat-icon class="state-icon">event_busy</mat-icon>
+        <p>{{ 'EVENT_SEARCH.NO_RESULTS' | translate }}</p>
+      </div>
+    } @else {
+      <div class="events-grid">
+        @for (event of events; track event.id) {
+          <app-event-card [event]="event" />
+        }
+      </div>
+    }
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      @for (word of marqueeWords; track $index) {
+        <span>{{ word }}</span>
+      }
+    </div>
+  </div>
+
+  <section class="how" id="how">
+    <div class="how-inner">
+      <h2>{{ 'HOME.HOW_TITLE' | translate }}</h2>
+      <p class="how-lead">{{ 'HOME.HOW_LEAD' | translate }}</p>
+      <ol class="steps">
+        <li>
+          <span class="step-no">1</span>
+          <mat-icon aria-hidden="true">search</mat-icon>
+          <h3>{{ 'HOME.STEP_1_TITLE' | translate }}</h3>
+          <p>{{ 'HOME.STEP_1_TEXT' | translate }}</p>
+        </li>
+        <li>
+          <span class="step-no">2</span>
+          <mat-icon aria-hidden="true">event_seat</mat-icon>
+          <h3>{{ 'HOME.STEP_2_TITLE' | translate }}</h3>
+          <p>{{ 'HOME.STEP_2_TEXT' | translate }}</p>
+        </li>
+        <li>
+          <span class="step-no">3</span>
+          <mat-icon aria-hidden="true">payments</mat-icon>
+          <h3>{{ 'HOME.STEP_3_TITLE' | translate }}</h3>
+          <p>{{ 'HOME.STEP_3_TEXT' | translate }}</p>
+        </li>
+        <li>
+          <span class="step-no">4</span>
+          <mat-icon aria-hidden="true">qr_code_2</mat-icon>
+          <h3>{{ 'HOME.STEP_4_TITLE' | translate }}</h3>
+          <p>{{ 'HOME.STEP_4_TEXT' | translate }}</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  @if (isLoading) {
-    <section class="state-section">
-      <mat-spinner diameter="48"></mat-spinner>
-      <p>{{ 'LANDING.LOADING' | translate }}</p>
-    </section>
-  } @else if (errorMessage) {
-    <section class="state-section">
-      <mat-icon class="state-icon">error_outline</mat-icon>
-      <p>{{ 'LANDING.ERROR' | translate }}</p>
-      <button mat-stroked-button color="primary" type="button" (click)="loadHome()">
-        <mat-icon>refresh</mat-icon>
-        {{ 'COMMON.RETRY' | translate }}
-      </button>
-    </section>
-  } @else if (home) {
-    <!-- Promocije (baneri) -->
-    @if (home.promotions.length > 0) {
-      <section class="catalog-section">
-        <app-promotions-carousel [promotions]="home.promotions" />
-      </section>
-    }
-
-    <!-- Kategorije → pretraga filtrirana po kategoriji -->
-    @if (home.categories.length > 0) {
-      <section class="catalog-section">
-        <div class="section-header">
-          <h2 class="section-title">{{ 'LANDING.CATEGORIES_TITLE' | translate }}</h2>
-        </div>
-        <div class="category-list">
-          @for (category of home.categories; track category.id) {
-            <a
-              mat-stroked-button
-              class="category-chip"
-              routerLink="/search"
-              [queryParams]="{ categoryId: category.id }"
-            >
-              <mat-icon>category</mat-icon>
-              {{ category.name }}
-            </a>
-          }
-        </div>
-      </section>
-    }
-
-    <!-- Najnoviji proizvodi -->
-    <section class="catalog-section">
-      <div class="section-header">
-        <h2 class="section-title">{{ 'LANDING.NEWEST_TITLE' | translate }}</h2>
-        <p class="section-subtitle">{{ 'LANDING.NEWEST_SUBTITLE' | translate }}</p>
-      </div>
-
-      @if (home.newestProducts.length > 0) {
-        <div class="products-grid">
-          @for (product of home.newestProducts; track product.id) {
-            <app-product-card [product]="product" />
-          }
-        </div>
-        <div class="section-footer">
-          <a mat-stroked-button color="primary" routerLink="/search">
-            {{ 'LANDING.ALL_PRODUCTS' | translate }}
-            <mat-icon iconPositionEnd>arrow_forward</mat-icon>
-          </a>
-        </div>
-      } @else {
-        <p class="empty-text">{{ 'LANDING.NO_PRODUCTS' | translate }}</p>
-      }
-    </section>
-  }
-
-  <!-- CTA Section (samo za neprijavljene) -->
   @if (!currentUser.isAuthenticated()) {
-    <section class="cta-section">
-      <div class="cta-content">
-        <h2>{{ 'LANDING.CTA_TITLE' | translate }}</h2>
-        <p>{{ 'LANDING.CTA_TEXT' | translate }}</p>
-        <a mat-raised-button color="primary" class="cta-large-button" routerLink="/auth/login">
+    <section class="join">
+      <div class="join-inner">
+        <h2>{{ 'HOME.JOIN_TITLE' | translate }}</h2>
+        <p>{{ 'HOME.JOIN_TEXT' | translate }}</p>
+        <a mat-flat-button class="cta" routerLink="/auth/login">
           <mat-icon>login</mat-icon>
-          {{ 'LANDING.CTA_BUTTON' | translate }}
+          {{ 'HOME.JOIN_BUTTON' | translate }}
         </a>
       </div>
     </section>
