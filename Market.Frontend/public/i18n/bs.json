@@ -666,6 +666,8 @@
     "CURRENCY": "KM",
     "SAVE": "Sa\u010duvaj",
     "REMOVE": "Ukloni cijenu",
+    "CONFIRM_TITLE": "Ukloniti cijenu?",
+    "CONFIRM_REMOVE": "Kategorija vi\u0161e ne\u0107e biti u prodaji za ovaj doga\u0111aj dok ponovo ne postavite cijenu. Nastaviti?",
     "NO_CATEGORIES": "Dvorana ovog doga\u0111aja jo\u0161 nema sjedi\u0161ta. Prvo dodajte sjedi\u0161ta u dvorani.",
     "TABLE": {
       "CATEGORY": "Kategorija sjedi\u0161ta",

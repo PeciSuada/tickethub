@@ -7,6 +7,8 @@ import { EventPriceItemDto } from '../../../../api-services/event-prices/event-p
 import { EventsApiService } from '../../../../api-services/events/events-api.service';
 import { getErrorMessage } from '../../../../core/interceptors/error-logging-interceptor.service';
 import { ToasterService } from '../../../../core/services/toaster.service';
+import { DialogHelperService } from '../../../shared/services/dialog-helper.service';
+import { DialogButton } from '../../../shared/models/dialog-config.model';
 
 /** One row of the price list: the server data + the value being edited. */
 interface PriceRow extends EventPriceItemDto {
@@ -30,6 +32,7 @@ export class EventPricesComponent implements OnInit {
   private eventsApi = inject(EventsApiService);
   private toaster = inject(ToasterService);
   private translate = inject(TranslateService);
+  private dialogHelper = inject(DialogHelperService);
   private destroyRef = inject(DestroyRef);
 
   /** same as EventPriceEntity.Constraints.MaxPrice on the backend */
@@ -100,6 +103,21 @@ export class EventPricesComponent implements OnInit {
   }
 
   remove(row: PriceRow): void {
+    if (row.isBusy) {
+      return;
+    }
+
+    this.dialogHelper
+      .confirm('EVENT_PRICES.CONFIRM_TITLE', 'EVENT_PRICES.CONFIRM_REMOVE', undefined, 'delete')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((result) => {
+        if (result?.button === DialogButton.YES) {
+          this.doRemove(row);
+        }
+      });
+  }
+
+  private doRemove(row: PriceRow): void {
     if (row.isBusy) {
       return;
     }

@@ -666,6 +666,8 @@
     "CURRENCY": "KM",
     "SAVE": "Save",
     "REMOVE": "Remove price",
+    "CONFIRM_TITLE": "Remove the price?",
+    "CONFIRM_REMOVE": "The category will not be on sale for this event until you set a price again. Continue?",
     "NO_CATEGORIES": "The venue of this event has no seats yet. Add seats to the venue first.",
     "TABLE": {
       "CATEGORY": "Seat category",

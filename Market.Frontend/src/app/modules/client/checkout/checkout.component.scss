@@ -148,3 +148,13 @@ h3 {
 .pay-button {
   margin-top: 16px;
 }
+
+.card-hint {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: client-page.$text-light;
+}
+
+.pay-form mat-form-field {
+  margin-bottom: 4px;
+}

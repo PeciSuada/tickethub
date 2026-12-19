@@ -11,6 +11,8 @@ import {
 } from '../../../api-services/sales-report/sales-report-api.model';
 import { BaseListPagedComponent } from '../../../core/components/base-classes/base-list-paged-component';
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
+import { userErrorMessage } from '../../../core/forms/user-error-message';
+import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '../../../core/services/auth/current-user.service';
 import { ToasterService } from '../../../core/services/toaster.service';
 
@@ -29,15 +31,16 @@ export class SalesReportComponent
   implements OnInit
 {
   private api = inject(SalesReportApiService);
+  private i18n = inject(TranslateService);
   private destroyRef = inject(DestroyRef);
   private toaster = inject(ToasterService);
 
   protected readonly isAdmin = inject(CurrentUserService).isAdmin;
 
   readonly searchControl = new FormControl('', { nonNullable: true });
-  /** day, yyyy-MM-dd (the value of <input type="date">), empty = no limit */
-  readonly fromControl = new FormControl('', { nonNullable: true });
-  readonly toControl = new FormControl('', { nonNullable: true });
+  /** day chosen in the datepicker, null = no limit (the API gets yyyy-MM-dd) */
+  readonly fromControl = new FormControl<Date | null>(null);
+  readonly toControl = new FormControl<Date | null>(null);
 
   totals: SalesReportTotalsDto | null = null;
   exporting = false;
@@ -66,8 +69,8 @@ export class SalesReportComponent
 
   clearFilters(): void {
     this.searchControl.setValue('', { emitEvent: false });
-    this.fromControl.setValue('', { emitEvent: false });
-    this.toControl.setValue('', { emitEvent: false });
+    this.fromControl.setValue(null, { emitEvent: false });
+    this.toControl.setValue(null, { emitEvent: false });
     this.filterChanged();
   }
 
@@ -105,16 +108,26 @@ export class SalesReportComponent
           this.handlePageResult(response);
           this.stopLoading();
         },
-        error: (err) => this.stopLoading(getErrorMessage(err))
+        error: (err) => this.stopLoading(userErrorMessage(err, this.i18n))
       });
   }
 
   private currentFilter(): SalesReportFilter {
     return {
-      from: this.fromControl.value || null,
-      to: this.toControl.value || null,
+      from: this.toDay(this.fromControl.value),
+      to: this.toDay(this.toControl.value),
       search: this.searchControl.value.trim() || null
     };
+  }
+
+  /** The calendar day the user picked, as yyyy-MM-dd (local day, no time zone shift). */
+  private toDay(value: Date | null): string | null {
+    if (!value || Number.isNaN(value.getTime())) {
+      return null;
+    }
+    const month = String(value.getMonth() + 1).padStart(2, '0');
+    const day = String(value.getDate()).padStart(2, '0');
+    return value.getFullYear() + '-' + month + '-' + day;
   }
 
   /** A changed filter: the first page again and new totals. */
